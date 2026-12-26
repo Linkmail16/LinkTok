@@ -1,0 +1,2498 @@
+[
+{
+"id": "7717596276077892097",
+"name": "Amigo de jengibre",
+"group": "new",
+"image": "0db190abdc08266a580307affb4f2381",
+"thumb": "76b5d3882fd4ce9a4ce8406b0bb5a102",
+"w": 55,
+"h": 55,
+"flex": [
+36,
+33,
+16,
+14
+],
+"pad": [
+19,
+18,
+17,
+11
+],
+"color": "#000000",
+"noFlip": false,
+"end": "2027-01-25"
+},
+{
+"id": "7717608194167542273",
+"name": "Reno",
+"group": "new",
+"image": "6527cf554c26c3df578683ba9f045ef8",
+"thumb": "b4c488657e1bb2f8c80be64e9f4f1162",
+"w": 73,
+"h": 56,
+"flex": [
+36,
+17,
+35,
+38
+],
+"pad": [
+28,
+17,
+27,
+18
+],
+"color": "#000000",
+"noFlip": false,
+"end": "2027-01-25"
+},
+{
+"id": "7717614660270166529",
+"name": "Ovillo",
+"group": "new",
+"image": "bdc5cc9ebef45c2873ae6eb735767cd6",
+"thumb": "88b85da2ddaf2cbe4fbe9697a33ae329",
+"w": 74,
+"h": 49,
+"flex": [
+34,
+15,
+35,
+33
+],
+"pad": [
+25,
+10,
+33,
+10
+],
+"color": "#000000",
+"noFlip": false,
+"end": "2027-01-25"
+},
+{
+"id": "7719773808172732934",
+"name": "Árbol de Navidad",
+"group": "new",
+"image": "82bb271935d556bfd78dbe3f304ade86",
+"thumb": "d79fcdb3ef84ff6e45fe799f04c8ecca",
+"w": 59,
+"h": 62,
+"flex": [
+19,
+37,
+38,
+24
+],
+"pad": [
+15,
+17,
+12,
+12
+],
+"color": "#000000",
+"noFlip": false,
+"end": "2027-01-25"
+},
+{
+"id": "7717612654533022260",
+"name": "Regalo",
+"group": "new",
+"image": "678831c29bd4674ce2266d52abc95caa",
+"thumb": "b246d195995d7bf67628cbd5ad75065c",
+"w": 67,
+"h": 59,
+"flex": [
+33,
+18,
+33,
+40
+],
+"pad": [
+28,
+20,
+18,
+15
+],
+"color": "#000000",
+"noFlip": false,
+"end": "2027-01-25"
+},
+{
+"id": "7717599334006526470",
+"name": "Bota acogedora",
+"group": "new",
+"image": "5ed9b085a3a11c84c662d9c6b3e0afc0",
+"thumb": "095fa292840721a739aa16fe59e320e6",
+"w": 60,
+"h": 54,
+"flex": [
+35,
+33,
+24,
+20
+],
+"pad": [
+22,
+19,
+20,
+10
+],
+"color": "#000000",
+"noFlip": false,
+"end": "2027-01-25"
+},
+{
+"id": "7717599988473139720",
+"name": "Reno abrigado",
+"group": "new",
+"image": "e878a5edd23e8e4f9b5fc0c779e7ad9a",
+"thumb": "97ec5baf3b26b7a11ff3d720392d75c8",
+"w": 50,
+"h": 56,
+"flex": [
+29,
+27,
+18,
+28
+],
+"pad": [
+17,
+18,
+13,
+9
+],
+"color": "#000000",
+"noFlip": false,
+"end": "2027-01-25"
+},
+{
+"id": "7717597169103933958",
+"name": "Santa alegre",
+"group": "new",
+"image": "1c285acfc2123b432c3de026f22e8b48",
+"thumb": "7053ad001961fe59145148249d193bcf",
+"w": 72,
+"h": 49,
+"flex": [
+26,
+11,
+38,
+36
+],
+"pad": [
+22,
+11,
+33,
+11
+],
+"color": "#000000",
+"noFlip": false,
+"end": "2027-01-25"
+},
+{
+"id": "7716839996463780353",
+"name": "Wakanda",
+"group": "new",
+"image": "50a5987368e875d34da45e6960fcde8d",
+"thumb": "272068798c2c1b3c17ed52a1f066a132",
+"w": 72,
+"h": 61,
+"flex": [
+35,
+42,
+36,
+18
+],
+"pad": [
+25,
+15,
+20,
+14
+],
+"color": "#FFFFFF",
+"noFlip": false,
+"end": "2027-01-11"
+},
+{
+"id": "7716843876555690497",
+"name": "Fantastic 4",
+"group": "new",
+"image": "f6be712b38e7b533317a5a5dcfb2e0a6",
+"thumb": "a8153bd62c9e1f23dcbbf479f9d4cac3",
+"w": 72,
+"h": 61,
+"flex": [
+35,
+30,
+36,
+30
+],
+"pad": [
+22,
+14,
+22,
+14
+],
+"color": "#000000",
+"noFlip": true,
+"end": "2027-01-11"
+},
+{
+"id": "7716856189434204724",
+"name": "Thor",
+"group": "new",
+"image": "678d1fe293dc409bce77157f498ae0eb",
+"thumb": "cb432db703ed2c278c7d4a67c8018776",
+"w": 72,
+"h": 61,
+"flex": [
+40,
+43,
+26,
+17
+],
+"pad": [
+26,
+15,
+22,
+15
+],
+"color": "#000000",
+"noFlip": false,
+"end": "2027-01-11"
+},
+{
+"id": "7716841960140444166",
+"name": "Doom",
+"group": "new",
+"image": "74224100eb31a776ba97ea463ab3c6ae",
+"thumb": "be3bba778ec034e2e12893e80f0612bc",
+"w": 63,
+"h": 57,
+"flex": [
+31,
+40,
+31,
+16
+],
+"pad": [
+26,
+13,
+13,
+9
+],
+"color": "#000000",
+"noFlip": false,
+"end": "2027-01-11"
+},
+{
+"id": "7716841085267350022",
+"name": "Cap",
+"group": "new",
+"image": "a04c9779b22f03ea64f2cbaae96c4c1d",
+"thumb": "91dcd7473dfde9a672a9d2a0f048e299",
+"w": 72,
+"h": 61,
+"flex": [
+36,
+30,
+35,
+30
+],
+"pad": [
+20,
+20,
+19,
+15
+],
+"color": "#000000",
+"noFlip": false,
+"end": "2027-01-11"
+},
+{
+"id": "7716856835973583412",
+"name": "X-Men",
+"group": "new",
+"image": "8aa24c6c3e68502f883f36e85a08f84b",
+"thumb": "158bb705578854421c6777576679c2dd",
+"w": 72,
+"h": 61,
+"flex": [
+46,
+40,
+25,
+20
+],
+"pad": [
+28,
+16,
+20,
+13
+],
+"color": "#000000",
+"noFlip": false,
+"end": "2027-01-11"
+},
+{
+"id": "7711601910221902388",
+"name": "Cangrejo tenazas",
+"group": "main",
+"image": "5c43c196b807187905557b700729d069",
+"thumb": "0388b608973ee8d3059f4164a6634963",
+"w": 62,
+"h": 54,
+"flex": [
+30,
+26,
+30,
+20
+],
+"pad": [
+22,
+19,
+22,
+11
+],
+"color": "#FFFFFF",
+"noFlip": false,
+"end": ""
+},
+{
+"id": "7711634148380643841",
+"name": "Camello curioso",
+"group": "main",
+"image": "ec7753db3e4cb8a38d6fac2cb965034e",
+"thumb": "b0aa503b586193976f7b86b21444fcb7",
+"w": 61,
+"h": 56,
+"flex": [
+31,
+32,
+22,
+17
+],
+"pad": [
+27,
+20,
+16,
+15
+],
+"color": "#000000",
+"noFlip": false,
+"end": ""
+},
+{
+"id": "7711635210298724916",
+"name": "Vaca con fideos",
+"group": "main",
+"image": "7186b5685a88a59f868c9608bccf0985",
+"thumb": "298196b623bc81932f1dce70da52fc8c",
+"w": 71,
+"h": 56,
+"flex": [
+36,
+15,
+21,
+36
+],
+"pad": [
+32,
+12,
+21,
+14
+],
+"color": "#000000",
+"noFlip": false,
+"end": ""
+},
+{
+"id": "7680503575545385473",
+"name": "Cocodrilo cool",
+"group": "main",
+"image": "9bbf5253665c09c4d857a4c2a34404d8",
+"thumb": "6c2aa6d0fa73a28ced274aeea7da6c05",
+"w": 88,
+"h": 55,
+"flex": [
+35,
+34,
+50,
+20
+],
+"pad": [
+8,
+26,
+15,
+16
+],
+"color": "#FFFFFF",
+"noFlip": false,
+"end": ""
+},
+{
+"id": "7680502023430607377",
+"name": "Diva total",
+"group": "main",
+"image": "e38bac78fbb811e55b0dee1978ef332d",
+"thumb": "7f5ff05c1f04be5a93f22b1123a25a2a",
+"w": 88,
+"h": 59,
+"flex": [
+50,
+30,
+35,
+28
+],
+"pad": [
+40,
+15,
+20,
+10
+],
+"color": "#000000",
+"noFlip": false,
+"end": ""
+},
+{
+"id": "7680768661967082001",
+"name": "Nutria con burbuja",
+"group": "main",
+"image": "927ac0bf4cea08355f14b2da4d6b8d13",
+"thumb": "445979a6ea6b4699a521a0fab2e8e5d4",
+"w": 88,
+"h": 53,
+"flex": [
+45,
+15,
+40,
+37
+],
+"pad": [
+32,
+10,
+10,
+10
+],
+"color": "#000000",
+"noFlip": false,
+"end": ""
+},
+{
+"id": "7649654097720644113",
+"name": "Olivia Rodrigo",
+"group": "main",
+"image": "7ebab388976b62f30b8b1c7272dcb86b",
+"thumb": "1d31fbad39c37f3855af55626625a1ea",
+"w": 88,
+"h": 68,
+"flex": [
+33,
+32,
+34,
+22
+],
+"pad": [
+28,
+25,
+26,
+18
+],
+"color": "#000000",
+"noFlip": false,
+"end": ""
+},
+{
+"id": "7630784731595936257",
+"name": "Rana y pato",
+"group": "main",
+"image": "50a748b4c9c9e5f69d333381ea442f4f",
+"thumb": "54f7f228ae6289c1c297d1d8c836e948",
+"w": 73,
+"h": 55,
+"flex": [
+26,
+29,
+32,
+14
+],
+"pad": [
+26,
+22,
+26,
+12
+],
+"color": "#000000",
+"noFlip": false,
+"end": ""
+},
+{
+"id": "7630779169772671504",
+"name": "Gato musculoso",
+"group": "main",
+"image": "0d80ccfdc85196464ab84c75a49b7be3",
+"thumb": "f91ad67671a9d25eed38e36207e64bd4",
+"w": 65,
+"h": 53,
+"flex": [
+22,
+26,
+22,
+12
+],
+"pad": [
+22,
+20,
+26,
+12
+],
+"color": "#000000",
+"noFlip": false,
+"end": ""
+},
+{
+"id": "7610608236764336657",
+"name": "Rana hambrienta",
+"group": "main",
+"image": "792e11acbc694f4bdd63dc9a1645fdc7",
+"thumb": "c994a86b1d8da6f608e741549cb62b4d",
+"w": 66,
+"h": 50,
+"flex": [
+32,
+16,
+26,
+25
+],
+"pad": [
+25,
+10,
+15,
+16
+],
+"color": "#000000",
+"noFlip": false,
+"end": ""
+},
+{
+"id": "7610608138621817345",
+"name": "Gritón",
+"group": "main",
+"image": "9229ad1d16d2c5cf1ddc52384d3e5736",
+"thumb": "3093ff955d49a2c4fc6a2e8c2e741c9b",
+"w": 80,
+"h": 49,
+"flex": [
+36,
+24,
+30,
+20
+],
+"pad": [
+28,
+7,
+21,
+10
+],
+"color": "#000000",
+"noFlip": false,
+"end": ""
+},
+{
+"id": "7606251570908369409",
+"name": "Capibara",
+"group": "main",
+"image": "56619daff9ee6efa7e92ebb56fc904a3",
+"thumb": "f4620975cc55909c71ed5cf48d08fc56",
+"w": 70,
+"h": 45,
+"flex": [
+41,
+27,
+21,
+15
+],
+"pad": [
+30,
+10,
+14,
+11
+],
+"color": "#000000",
+"noFlip": false,
+"end": ""
+},
+{
+"id": "7606253238932738577",
+"name": "Perro salchicha",
+"group": "main",
+"image": "b73dc1652dc93aad6a4077e8c54fe9e5",
+"thumb": "8a8fc08244154292823a0114dd4b668c",
+"w": 68,
+"h": 58,
+"flex": [
+43,
+25,
+21,
+27
+],
+"pad": [
+24,
+18,
+18,
+16
+],
+"color": "#FFFFFF",
+"noFlip": false,
+"end": ""
+},
+{
+"id": "7606251955723178512",
+"name": "Dinosaurio",
+"group": "main",
+"image": "38de86e9845a20a7500771681eecf7f2",
+"thumb": "d1aed9ca09ed9722629679359e9f28b4",
+"w": 67,
+"h": 53,
+"flex": [
+30,
+21,
+25,
+21
+],
+"pad": [
+24,
+15,
+17,
+14
+],
+"color": "#000000",
+"noFlip": false,
+"end": ""
+},
+{
+"id": "7606252049843360273",
+"name": "Perro hambriento",
+"group": "main",
+"image": "f202e8f5d6a2bce2aafada4628b26fc5",
+"thumb": "12efc49b4282a214f79673a3ae51ae24",
+"w": 73,
+"h": 64,
+"flex": [
+42,
+25,
+25,
+33
+],
+"pad": [
+24,
+15,
+17,
+15
+],
+"color": "#FFFFFF",
+"noFlip": false,
+"end": ""
+},
+{
+"id": "7606252172946182672",
+"name": "Rana y pollito",
+"group": "main",
+"image": "5c150cd1743c7f3d411df94a0db69cb1",
+"thumb": "ec2d1fd2a401cc6a2e5933b1c28b9abe",
+"w": 61,
+"h": 57,
+"flex": [
+28,
+20,
+27,
+18
+],
+"pad": [
+18,
+20,
+17,
+13
+],
+"color": "#000000",
+"noFlip": false,
+"end": ""
+},
+{
+"id": "7610607952428274192",
+"name": "Doge",
+"group": "main",
+"image": "60e9a2410a08b3bafa54ee442bd2ff8d",
+"thumb": "c7d12acdc64c92deb2bee9fd7ca99ab2",
+"w": 75,
+"h": 59,
+"flex": [
+34,
+38,
+41,
+16
+],
+"pad": [
+30,
+24,
+23,
+11
+],
+"color": "#000000",
+"noFlip": false,
+"end": ""
+},
+{
+"id": "7610608507108200977",
+"name": "Cerdo y tiburón",
+"group": "main",
+"image": "b866d4a214e9a46b025d846bf53154ef",
+"thumb": "f1693587ad5cc28b7a4b1b7f747a819b",
+"w": 79,
+"h": 44,
+"flex": [
+36,
+15,
+29,
+21
+],
+"pad": [
+28,
+10,
+27,
+10
+],
+"color": "#000000",
+"noFlip": false,
+"end": ""
+},
+{
+"id": "7606252248728867329",
+"name": "Pepe con corazones",
+"group": "main",
+"image": "6b83dcf9efea15919a2b47b1494638d7",
+"thumb": "0874946d6af6d66fbec87de7725b0da9",
+"w": 64,
+"h": 47,
+"flex": [
+30,
+14,
+26,
+31
+],
+"pad": [
+25,
+10,
+14,
+13
+],
+"color": "#000000",
+"noFlip": false,
+"end": ""
+},
+{
+"id": "7606252412386415121",
+"name": "Mano en la cara",
+"group": "main",
+"image": "9c0cac704c0399d462a6980dbc99e4f3",
+"thumb": "6374a1f53e9f92c01615567564246065",
+"w": 73,
+"h": 57,
+"flex": [
+32,
+14,
+24,
+39
+],
+"pad": [
+23,
+18,
+24,
+15
+],
+"color": "#000000",
+"noFlip": false,
+"end": ""
+},
+{
+"id": "7610608362920612353",
+"name": "Gato y perro",
+"group": "main",
+"image": "5ae717713f34614cc5bac2ba6c2db998",
+"thumb": "84d3e285e2bb60d9ddcaa240410d12ad",
+"w": 59,
+"h": 56,
+"flex": [
+28,
+25,
+29,
+25
+],
+"pad": [
+17,
+20,
+16,
+12
+],
+"color": "#000000",
+"noFlip": false,
+"end": ""
+},
+{
+"id": "7610608058594497041",
+"name": "Rana",
+"group": "main",
+"image": "3deb3320398a6ebe6823c5b05976927f",
+"thumb": "9e0cd42c12f7b7bb5172d6b7b1522791",
+"w": 52,
+"h": 60,
+"flex": [
+21,
+23,
+21,
+14
+],
+"pad": [
+13,
+19,
+13,
+17
+],
+"color": "#FFFFFF",
+"noFlip": false,
+"end": ""
+},
+{
+"id": "7663037526998782481",
+"name": "España",
+"group": "other",
+"image": "ff91525644051075229b7f4544ea7b31",
+"thumb": "498b0c7a28ae0bfce3a23d9d16300b92",
+"w": 105,
+"h": 81,
+"flex": [
+52,
+30,
+52,
+49
+],
+"pad": [
+40,
+21,
+30,
+25
+],
+"color": "#000000",
+"noFlip": true,
+"end": ""
+},
+{
+"id": "7663033854197764609",
+"name": "Argentina",
+"group": "other",
+"image": "3cc0aa8d09261ba3f513dc6ac8518bed",
+"thumb": "7608a0ce738b53afb4f2295bd7223aff",
+"w": 105,
+"h": 81,
+"flex": [
+50,
+30,
+30,
+46
+],
+"pad": [
+40,
+21,
+30,
+25
+],
+"color": "#000000",
+"noFlip": true,
+"end": ""
+},
+{
+"id": "7600636621129519633",
+"name": "Pepino",
+"group": "other",
+"image": "63e996198e1300d18471df9c9cd53f2c",
+"thumb": "5d9e4325e01aa9032de6bcda7f770b10",
+"w": 88,
+"h": 42,
+"flex": [
+22,
+22,
+19,
+14
+],
+"pad": [
+27,
+9,
+18,
+9
+],
+"color": "#FFFFFF",
+"noFlip": false,
+"end": ""
+},
+{
+"id": "7600643865502028289",
+"name": "Cocodrilo con gorra",
+"group": "other",
+"image": "f88ad145de7d79da80a02aef61243d30",
+"thumb": "3ef4448496dce4d195b56126ce7a6a97",
+"w": 76,
+"h": 50,
+"flex": [
+21,
+23,
+47,
+11
+],
+"pad": [
+13,
+21,
+21,
+5
+],
+"color": "#FFFFFF",
+"noFlip": false,
+"end": ""
+},
+{
+"id": "7604758138117427728",
+"name": "Pingüino",
+"group": "other",
+"image": "dffbabebbb6a62f72df7f6ef354bbb8e",
+"thumb": "d1db70b480891114b1fce68a11c7c481",
+"w": 69,
+"h": 44,
+"flex": [
+9,
+34.5,
+33,
+9.5
+],
+"pad": [
+9,
+15,
+38,
+8
+],
+"color": "#FFFFFF",
+"noFlip": false,
+"end": ""
+},
+{
+"id": "7698603113388708404",
+"name": "Calabaza",
+"group": "past",
+"image": "daf499d15635861a46215eb79dfcc8c9",
+"thumb": "9ea052187a56d873c0f19c6dd1fffa53",
+"w": 74,
+"h": 52,
+"flex": [
+36,
+25,
+36,
+26
+],
+"pad": [
+26,
+17,
+27,
+14
+],
+"color": "#FFFFFF",
+"noFlip": false,
+"end": "2026-11-06"
+},
+{
+"id": "7698603528800965172",
+"name": "Fantasma",
+"group": "past",
+"image": "96e24b6a34486d8acd9ff15ea6bd4511",
+"thumb": "7a8d1bb83653f0167be3325b2566c6ad",
+"w": 76,
+"h": 39,
+"flex": [
+26,
+19,
+32,
+19
+],
+"pad": [
+29,
+9,
+26,
+9
+],
+"color": "#000000",
+"noFlip": false,
+"end": "2026-11-06"
+},
+{
+"id": "7698604062828139014",
+"name": "Araña",
+"group": "past",
+"image": "4fce6dc051fed7c59306fcad23b35cf0",
+"thumb": "c7b2062dc92cc567f9dc00f11dcb41a2",
+"w": 65,
+"h": 53,
+"flex": [
+25,
+27,
+38,
+25
+],
+"pad": [
+21,
+17,
+23,
+16
+],
+"color": "#FFFFFF",
+"noFlip": false,
+"end": "2026-11-06"
+},
+{
+"id": "7606252325933421057",
+"name": "Lengua de oso",
+"group": "past",
+"image": "cab23ac76a6fe23a3f5c468ab1fa216d",
+"thumb": "84fe93374efbcfb6d2e310c39424313e",
+"w": 65,
+"h": 48,
+"flex": [
+32,
+13,
+26,
+28
+],
+"pad": [
+25,
+10,
+14,
+15
+],
+"color": "#000000",
+"noFlip": false,
+"end": "2026-11-02"
+},
+{
+"id": "7688202590730850833",
+"name": "Luna 2",
+"group": "past",
+"image": "520ba36cb79fe817961241a73e2825fe",
+"thumb": "a847767ec346f907549145cc67c92f02",
+"w": 83,
+"h": 52,
+"flex": [
+42,
+29,
+40,
+22
+],
+"pad": [
+30,
+23,
+25,
+10
+],
+"color": "#000000",
+"noFlip": false,
+"end": "2026-10-06"
+},
+{
+"id": "7688201854026519057",
+"name": "Luna 1",
+"group": "past",
+"image": "8953a95e98a9ec0b9db24dda2670b1af",
+"thumb": "83add613fadf94c2bb9e0818c16c7dc8",
+"w": 82,
+"h": 52,
+"flex": [
+40,
+21,
+39,
+30
+],
+"pad": [
+31,
+12,
+30,
+19
+],
+"color": "#000000",
+"noFlip": false,
+"end": "2026-10-06"
+},
+{
+"id": "7631782769349104129",
+"name": "LABUBU verde",
+"group": "past",
+"image": "e4cf56fa1d323ee3531440db67c875fd",
+"thumb": "9b1a517783c6fca8bf34a51412c16ac4",
+"w": 79,
+"h": 64,
+"flex": [
+28,
+21,
+33,
+43
+],
+"pad": [
+27,
+22,
+31,
+21
+],
+"color": "#FFFFFF",
+"noFlip": true,
+"end": "2026-07-21"
+},
+{
+"id": "7641827239092294145",
+"name": "Argelia",
+"group": "past",
+"image": "d55f4aed55943496003988244e7d5d9d",
+"thumb": "71fe50bbb14efce6d725ec037555b531",
+"w": 96,
+"h": 53,
+"flex": [
+37,
+40,
+31,
+11
+],
+"pad": [
+40,
+20,
+35,
+13
+],
+"color": "#000000",
+"noFlip": true,
+"end": "2026-07-21"
+},
+{
+"id": "7639592563535516161",
+"name": "Uzbekistán",
+"group": "past",
+"image": "6742915fbcb60f1edd15812d215d3bfc",
+"thumb": "c301708efd3608a2a922f56ba66539cb",
+"w": 94,
+"h": 53,
+"flex": [
+36,
+40,
+30,
+12
+],
+"pad": [
+40,
+19,
+33,
+13
+],
+"color": "#000000",
+"noFlip": true,
+"end": "2026-07-21"
+},
+{
+"id": "7637092890652447249",
+"name": "Senegal",
+"group": "past",
+"image": "ef0a9cde884b00960ce55c58173ea76a",
+"thumb": "57f3658279e230c7165d12781214b217",
+"w": 95,
+"h": 55,
+"flex": [
+36,
+42,
+31,
+11
+],
+"pad": [
+40,
+21,
+34,
+13
+],
+"color": "#000000",
+"noFlip": true,
+"end": "2026-07-21"
+},
+{
+"id": "7641838430862709265",
+"name": "Arabia Saudita",
+"group": "past",
+"image": "f8cd305564ac3bf8ce2036c576424307",
+"thumb": "0d3e062823b47b0f09eb08f024df5497",
+"w": 95,
+"h": 55,
+"flex": [
+36,
+42,
+31,
+11
+],
+"pad": [
+40,
+21,
+34,
+13
+],
+"color": "#000000",
+"noFlip": true,
+"end": "2026-07-21"
+},
+{
+"id": "7641842728145261073",
+"name": "Jordania",
+"group": "past",
+"image": "7cebb5291b68f34d0af7a0250fcb0d9c",
+"thumb": "659c2feb784fb4059af93342532f21f2",
+"w": 95,
+"h": 55,
+"flex": [
+36,
+42,
+31,
+11
+],
+"pad": [
+40,
+21,
+34,
+13
+],
+"color": "#000000",
+"noFlip": true,
+"end": "2026-07-21"
+},
+{
+"id": "7641773410837598721",
+"name": "Estados Unidos",
+"group": "past",
+"image": "4d696b13912bfb5f5e302af5b9c5e3b7",
+"thumb": "72b46b8a4944ecdd0f23759cb2f38314",
+"w": 95,
+"h": 55,
+"flex": [
+36,
+42,
+31,
+11
+],
+"pad": [
+40,
+21,
+34,
+13
+],
+"color": "#000000",
+"noFlip": true,
+"end": "2026-07-21"
+},
+{
+"id": "7641772155352388113",
+"name": "Canadá",
+"group": "past",
+"image": "a7feb11e970ea72f4336f082d80386b4",
+"thumb": "ad83f78c860d5240ad29bb4e0b8675ca",
+"w": 95,
+"h": 55,
+"flex": [
+36,
+42,
+31,
+11
+],
+"pad": [
+40,
+21,
+34,
+13
+],
+"color": "#000000",
+"noFlip": true,
+"end": "2026-07-21"
+},
+{
+"id": "7633319497956332033",
+"name": "México",
+"group": "past",
+"image": "ffac1db4ba254f6077bed3feb4954ab7",
+"thumb": "b6a392aeda230c5f47739c44b4376bae",
+"w": 86,
+"h": 55,
+"flex": [
+35,
+40,
+24,
+14
+],
+"pad": [
+40,
+21,
+26,
+14
+],
+"color": "#FFFFFF",
+"noFlip": true,
+"end": "2026-07-21"
+},
+{
+"id": "7641777304405807617",
+"name": "Argentina",
+"group": "past",
+"image": "e70d2c2744e7b18a4418e8c15566def4",
+"thumb": "8786684c80c01953c43c1afb6412a2bc",
+"w": 95,
+"h": 55,
+"flex": [
+36,
+42,
+31,
+11
+],
+"pad": [
+40,
+21,
+34,
+13
+],
+"color": "#000000",
+"noFlip": true,
+"end": "2026-07-21"
+},
+{
+"id": "7641788881976693249",
+"name": "Australia",
+"group": "past",
+"image": "231500846c9007b6380d2427c6e981a3",
+"thumb": "ca71dfdf59ed92e1beb0506fc07cd493",
+"w": 95,
+"h": 55,
+"flex": [
+36,
+42,
+31,
+11
+],
+"pad": [
+40,
+21,
+34,
+13
+],
+"color": "#000000",
+"noFlip": true,
+"end": "2026-07-21"
+},
+{
+"id": "7641839163062358545",
+"name": "Austria",
+"group": "past",
+"image": "8abdd41ebfee2b98dee8b87bec8db09b",
+"thumb": "f8fb9bceb2215f3000df96d19759210d",
+"w": 96,
+"h": 53,
+"flex": [
+37,
+40,
+31,
+11
+],
+"pad": [
+40,
+20,
+35,
+13
+],
+"color": "#000000",
+"noFlip": true,
+"end": "2026-07-21"
+},
+{
+"id": "7637083508082479632",
+"name": "Bélgica",
+"group": "past",
+"image": "692bb70d4d07e81beafa5f3203a8d8d8",
+"thumb": "eb8f3282f13c52c443a6d11698797ce2",
+"w": 94,
+"h": 53,
+"flex": [
+36,
+39,
+30,
+12
+],
+"pad": [
+39,
+19,
+34,
+13
+],
+"color": "#000000",
+"noFlip": true,
+"end": "2026-07-21"
+},
+{
+"id": "7641787146415641105",
+"name": "BIH",
+"group": "past",
+"image": "6eaaeed1fea45c23498933659dfe1d9a",
+"thumb": "c800f826bf0b0127b5e5f97e92cac81c",
+"w": 95,
+"h": 55,
+"flex": [
+36,
+42,
+31,
+11
+],
+"pad": [
+40,
+21,
+34,
+13
+],
+"color": "#000000",
+"noFlip": true,
+"end": "2026-07-21"
+},
+{
+"id": "7630790173134950929",
+"name": "Brasil",
+"group": "past",
+"image": "170804a96412b1fa285628b5578f1c80",
+"thumb": "485c9bbb1d79ea16aa9072f021783452",
+"w": 88,
+"h": 52,
+"flex": [
+38,
+39,
+24,
+11
+],
+"pad": [
+42,
+18,
+25,
+13
+],
+"color": "#000000",
+"noFlip": true,
+"end": "2026-07-21"
+},
+{
+"id": "7641818326284374529",
+"name": "Cabo Verde",
+"group": "past",
+"image": "8b634673458bf15f5c8905d0c2aefbb3",
+"thumb": "06ce19d4909e276f62e01d282d91620a",
+"w": 95,
+"h": 55,
+"flex": [
+36,
+42,
+31,
+11
+],
+"pad": [
+40,
+21,
+34,
+13
+],
+"color": "#000000",
+"noFlip": true,
+"end": "2026-07-21"
+},
+{
+"id": "7641771542723957249",
+"name": "Colombia",
+"group": "past",
+"image": "49f763c98cc932446c102bf9b3444635",
+"thumb": "c453775338ae058f0d4ac81b975f9106",
+"w": 95,
+"h": 55,
+"flex": [
+36,
+42,
+31,
+11
+],
+"pad": [
+40,
+21,
+34,
+13
+],
+"color": "#000000",
+"noFlip": true,
+"end": "2026-07-21"
+},
+{
+"id": "7637094088021381648",
+"name": "República Democrática del Congo",
+"group": "past",
+"image": "147233094ddd2b47649f851537734bc6",
+"thumb": "a93dea4368202c2459aa16367d9e4267",
+"w": 95,
+"h": 55,
+"flex": [
+37,
+42,
+31,
+11
+],
+"pad": [
+40,
+20,
+35,
+13
+],
+"color": "#000000",
+"noFlip": true,
+"end": "2026-07-21"
+},
+{
+"id": "7639589481095369233",
+"name": "Costa de Marfil",
+"group": "past",
+"image": "6106687ad2ed14a24249f08b6f652446",
+"thumb": "15452c3069cf18919b341371ff3587dc",
+"w": 95,
+"h": 55,
+"flex": [
+36,
+40,
+30,
+11
+],
+"pad": [
+40,
+19,
+34,
+13
+],
+"color": "#000000",
+"noFlip": true,
+"end": "2026-07-21"
+},
+{
+"id": "7641835299076575745",
+"name": "Croacia",
+"group": "past",
+"image": "8ad9fc2ad672273b33dc7d9e968e6d18",
+"thumb": "6af778b7dc58f914a3ae2a0b6783f34c",
+"w": 95,
+"h": 55,
+"flex": [
+36,
+42,
+31,
+11
+],
+"pad": [
+40,
+21,
+34,
+13
+],
+"color": "#000000",
+"noFlip": true,
+"end": "2026-07-21"
+},
+{
+"id": "7637090654060810768",
+"name": "Curazao",
+"group": "past",
+"image": "c6e10382df76b3539c234abafd1c8e12",
+"thumb": "ec96c719dbc8133f29b4e13685fde2e2",
+"w": 97,
+"h": 53,
+"flex": [
+39,
+40,
+30,
+11
+],
+"pad": [
+42,
+19,
+34,
+13
+],
+"color": "#000000",
+"noFlip": true,
+"end": "2026-07-21"
+},
+{
+"id": "7630789174194344464",
+"name": "República Checa",
+"group": "past",
+"image": "8cb067c6f490d5c9faefaecc3e33fe01",
+"thumb": "f05b3ec7418fe31352f1aa00e1383bfa",
+"w": 95,
+"h": 53,
+"flex": [
+36,
+40,
+30,
+12
+],
+"pad": [
+40,
+18,
+34,
+14
+],
+"color": "#000000",
+"noFlip": true,
+"end": "2026-07-21"
+},
+{
+"id": "7641768873980596753",
+"name": "Ecuador",
+"group": "past",
+"image": "a431ec2faba96c9364d98ba5c8dd9f6d",
+"thumb": "c218f7e7d1dc24d1798b21d682ab025e",
+"w": 95,
+"h": 55,
+"flex": [
+36,
+42,
+31,
+11
+],
+"pad": [
+40,
+21,
+34,
+13
+],
+"color": "#000000",
+"noFlip": true,
+"end": "2026-07-21"
+},
+{
+"id": "7637091773130478096",
+"name": "Egipto",
+"group": "past",
+"image": "f995800f82ea1eb9d5ed7deaa2b3192e",
+"thumb": "5b914cfb7913db9570b90591af7d99d1",
+"w": 96,
+"h": 53,
+"flex": [
+37,
+40,
+30,
+11
+],
+"pad": [
+41,
+19,
+34,
+13
+],
+"color": "#000000",
+"noFlip": true,
+"end": "2026-07-21"
+},
+{
+"id": "7641778022382572048",
+"name": "Inglaterra",
+"group": "past",
+"image": "f2a2a8c753244c6c88b562261c4f4427",
+"thumb": "0395e14bac9f900f8555bf08399da350",
+"w": 96,
+"h": 53,
+"flex": [
+37,
+40,
+31,
+11
+],
+"pad": [
+40,
+20,
+35,
+13
+],
+"color": "#000000",
+"noFlip": true,
+"end": "2026-07-21"
+},
+{
+"id": "7637085119743791632",
+"name": "Francia",
+"group": "past",
+"image": "d1b64e03d71aa66bfefba7a0123017c8",
+"thumb": "5f12997e3e6419b7ef464b7039832235",
+"w": 95,
+"h": 55,
+"flex": [
+36,
+41,
+31,
+12
+],
+"pad": [
+40,
+21,
+34,
+13
+],
+"color": "#000000",
+"noFlip": true,
+"end": "2026-07-21"
+},
+{
+"id": "7633320371600495121",
+"name": "Alemania",
+"group": "past",
+"image": "9bb0d161c915a7beab423c2ead6abf77",
+"thumb": "eb1272d286afcb0d89f782be3105c217",
+"w": 93,
+"h": 52,
+"flex": [
+36,
+38,
+30,
+12
+],
+"pad": [
+39,
+17,
+34,
+14
+],
+"color": "#000000",
+"noFlip": true,
+"end": "2026-07-21"
+},
+{
+"id": "7641839597571281409",
+"name": "Ghana",
+"group": "past",
+"image": "5a8f4cb19816cc5e361b7de6f0857bd6",
+"thumb": "fbeea8ed57be9b4e7db712b25051f62a",
+"w": 95,
+"h": 55,
+"flex": [
+36,
+42,
+31,
+11
+],
+"pad": [
+40,
+21,
+34,
+13
+],
+"color": "#000000",
+"noFlip": true,
+"end": "2026-07-21"
+},
+{
+"id": "7637326999224062480",
+"name": "Haití",
+"group": "past",
+"image": "6f27d21d70f510de8a96193db872f594",
+"thumb": "1a773b8d9f03bb00ce1e52da2ce54424",
+"w": 95,
+"h": 53,
+"flex": [
+36,
+39,
+31,
+11
+],
+"pad": [
+40,
+19,
+34,
+13
+],
+"color": "#000000",
+"noFlip": true,
+"end": "2026-07-21"
+},
+{
+"id": "7639590076179026433",
+"name": "Irán",
+"group": "past",
+"image": "2002dbae8fe7c4a458717239a8dd5704",
+"thumb": "52baa41e9f4465ece523d84dc35e4285",
+"w": 95,
+"h": 53,
+"flex": [
+36,
+39,
+30,
+11
+],
+"pad": [
+40,
+19,
+34,
+13
+],
+"color": "#000000",
+"noFlip": true,
+"end": "2026-07-21"
+},
+{
+"id": "7639591117163336193",
+"name": "Irak",
+"group": "past",
+"image": "ff99621ce747acb40385a815f7e53118",
+"thumb": "8f9b0b9bff9275e9cbfdd2fd7f478a34",
+"w": 95,
+"h": 53,
+"flex": [
+37,
+40,
+30,
+12
+],
+"pad": [
+40,
+19,
+34,
+13
+],
+"color": "#000000",
+"noFlip": true,
+"end": "2026-07-21"
+},
+{
+"id": "7641790253514101265",
+"name": "Japón",
+"group": "past",
+"image": "e2ab3d40ad08a62c131c0c0e8516b49d",
+"thumb": "4d0ab192fe3d4af4eabae099fa97a4e1",
+"w": 96,
+"h": 53,
+"flex": [
+37,
+40,
+31,
+11
+],
+"pad": [
+40,
+20,
+35,
+13
+],
+"color": "#000000",
+"noFlip": true,
+"end": "2026-07-21"
+},
+{
+"id": "7637319349560152593",
+"name": "Corea del Sur",
+"group": "past",
+"image": "ef1ca79a11796c21522de20f91bcbb1f",
+"thumb": "a2b606ad5423ebeb0197c57040b5dda6",
+"w": 95,
+"h": 52,
+"flex": [
+37,
+39,
+30,
+12
+],
+"pad": [
+40,
+19,
+34,
+13
+],
+"color": "#000000",
+"noFlip": true,
+"end": "2026-07-21"
+},
+{
+"id": "7637088283385664001",
+"name": "Marruecos",
+"group": "past",
+"image": "4dae0a78747f60d417b203c7f3d0b65a",
+"thumb": "e4590195687feabb428857a9381c97ea",
+"w": 95,
+"h": 53,
+"flex": [
+38,
+39,
+31,
+12
+],
+"pad": [
+40,
+19,
+34,
+13
+],
+"color": "#000000",
+"noFlip": true,
+"end": "2026-07-21"
+},
+{
+"id": "7641775226887344656",
+"name": "Países Bajos",
+"group": "past",
+"image": "296c20d4fbe49ff12616ca455f58f613",
+"thumb": "0036b718b6c96630d11ddb835b2ed829",
+"w": 96,
+"h": 53,
+"flex": [
+37,
+40,
+31,
+11
+],
+"pad": [
+40,
+20,
+35,
+13
+],
+"color": "#000000",
+"noFlip": true,
+"end": "2026-07-21"
+},
+{
+"id": "7641769899483730433",
+"name": "Nueva Zelanda",
+"group": "past",
+"image": "7204906b96b009be6447058e8fa2560e",
+"thumb": "fb6b68ba83fcc4c5318b7acf3706a256",
+"w": 95,
+"h": 55,
+"flex": [
+36,
+42,
+31,
+11
+],
+"pad": [
+40,
+21,
+34,
+13
+],
+"color": "#FFFFFF",
+"noFlip": true,
+"end": "2026-07-21"
+},
+{
+"id": "7641770512481260033",
+"name": "Noruega",
+"group": "past",
+"image": "34438281836226c61918ba6a4b34ff56",
+"thumb": "fcbb9e491bd897e730fba32fe0952a49",
+"w": 96,
+"h": 53,
+"flex": [
+37,
+41,
+31,
+11
+],
+"pad": [
+40,
+20,
+35,
+13
+],
+"color": "#000000",
+"noFlip": true,
+"end": "2026-07-21"
+},
+{
+"id": "7641843304866255377",
+"name": "Panamá",
+"group": "past",
+"image": "0e674ca8230e33672a45239bffec8621",
+"thumb": "d85af6f3566e82a98b8a562124bb6c97",
+"w": 96,
+"h": 53,
+"flex": [
+37,
+40,
+31,
+11
+],
+"pad": [
+40,
+20,
+35,
+13
+],
+"color": "#000000",
+"noFlip": true,
+"end": "2026-07-21"
+},
+{
+"id": "7641837174605746705",
+"name": "Paraguay",
+"group": "past",
+"image": "753b9acb79d992f921053afc4ea6b766",
+"thumb": "c97ab00b7b18765fbd530d4a55802743",
+"w": 95,
+"h": 55,
+"flex": [
+36,
+42,
+31,
+11
+],
+"pad": [
+40,
+21,
+34,
+13
+],
+"color": "#000000",
+"noFlip": true,
+"end": "2026-07-21"
+},
+{
+"id": "7637087246213976592",
+"name": "Portugal",
+"group": "past",
+"image": "4f8099fee33c4c2fdf44f8e9738d66c2",
+"thumb": "44a3f0e8e40efdd5fe396612f962d6f2",
+"w": 96,
+"h": 55,
+"flex": [
+38,
+42,
+30,
+11
+],
+"pad": [
+42,
+22,
+34,
+12
+],
+"color": "#000000",
+"noFlip": true,
+"end": "2026-07-21"
+},
+{
+"id": "7641836722476552721",
+"name": "Catar",
+"group": "past",
+"image": "d89b03e0654ebb708a09cb746ef08693",
+"thumb": "f8292555d9a57198bbd5cd0ad396a8d7",
+"w": 95,
+"h": 55,
+"flex": [
+36,
+42,
+31,
+11
+],
+"pad": [
+40,
+21,
+24,
+13
+],
+"color": "#000000",
+"noFlip": true,
+"end": "2026-07-21"
+},
+{
+"id": "7641564065717817857",
+"name": "Escocia",
+"group": "past",
+"image": "ccb9b8724d9216ce829cc499267270b6",
+"thumb": "e60f0e064bbab1d4ca875d2f3b253fc4",
+"w": 95,
+"h": 53,
+"flex": [
+36,
+40,
+30,
+11
+],
+"pad": [
+40,
+19,
+34,
+13
+],
+"color": "#000000",
+"noFlip": true,
+"end": "2026-07-21"
+},
+{
+"id": "7637087733952811536",
+"name": "Sudáfrica",
+"group": "past",
+"image": "ad65d3cdb95f04a7de6168938fc534eb",
+"thumb": "d4c14863f441cc9391400a735539c483",
+"w": 95,
+"h": 53,
+"flex": [
+36,
+39,
+30,
+12
+],
+"pad": [
+40,
+19,
+34,
+13
+],
+"color": "#000000",
+"noFlip": true,
+"end": "2026-07-21"
+},
+{
+"id": "7641776300725637649",
+"name": "España",
+"group": "past",
+"image": "758615116eae23578fd1a44c16258ff1",
+"thumb": "363b254d4290e99296e18341526c903a",
+"w": 95,
+"h": 55,
+"flex": [
+36,
+42,
+31,
+11
+],
+"pad": [
+40,
+21,
+34,
+13
+],
+"color": "#000000",
+"noFlip": true,
+"end": "2026-07-21"
+},
+{
+"id": "7641837788890927617",
+"name": "Suecia",
+"group": "past",
+"image": "8f29a698c41abbda2031e5fd2c75ec54",
+"thumb": "62dcd2cd9210177df6c34b2f7d5fa8fa",
+"w": 96,
+"h": 53,
+"flex": [
+37,
+40,
+31,
+11
+],
+"pad": [
+40,
+20,
+35,
+13
+],
+"color": "#000000",
+"noFlip": true,
+"end": "2026-07-21"
+},
+{
+"id": "7641840213953614337",
+"name": "Suiza",
+"group": "past",
+"image": "5ae64f305ac1c3e1d036f470e5a51c69",
+"thumb": "761a7bbcfc0db3e0a4c98c5614b7e863",
+"w": 96,
+"h": 53,
+"flex": [
+37,
+40,
+31,
+11
+],
+"pad": [
+40,
+20,
+35,
+13
+],
+"color": "#000000",
+"noFlip": true,
+"end": "2026-07-21"
+},
+{
+"id": "7641841554931323408",
+"name": "Túnez",
+"group": "past",
+"image": "86b5108edbdf4e62732599cf269d5734",
+"thumb": "7e3771f1410fe499cc66df86010a360f",
+"w": 95,
+"h": 55,
+"flex": [
+36,
+42,
+31,
+11
+],
+"pad": [
+40,
+21,
+34,
+13
+],
+"color": "#000000",
+"noFlip": true,
+"end": "2026-07-21"
+},
+{
+"id": "7641841028336456208",
+"name": "Turquía",
+"group": "past",
+"image": "3d54e4742d010bd9596c30492e05c047",
+"thumb": "6bc578a06742841f2b517d69576a7d54",
+"w": 95,
+"h": 55,
+"flex": [
+36,
+42,
+31,
+11
+],
+"pad": [
+40,
+21,
+34,
+13
+],
+"color": "#000000",
+"noFlip": true,
+"end": "2026-07-21"
+},
+{
+"id": "7641842201986601489",
+"name": "Uruguay",
+"group": "past",
+"image": "55f352df5c3450ca15124dc3e8cf3b16",
+"thumb": "7bb3688c83e932b449311d3979c4be22",
+"w": 96,
+"h": 53,
+"flex": [
+37,
+40,
+31,
+11
+],
+"pad": [
+40,
+20,
+35,
+13
+],
+"color": "#000000",
+"noFlip": true,
+"end": "2026-07-21"
+},
+{
+"id": "7631784591220544016",
+"name": "LABUBU azul",
+"group": "past",
+"image": "90849f19a029c933839cc063bd5e8537",
+"thumb": "c9f7c576caf217da5b657d46b53cca80",
+"w": 88,
+"h": 66,
+"flex": [
+31,
+25,
+36,
+41
+],
+"pad": [
+31,
+26,
+28,
+19
+],
+"color": "#FFFFFF",
+"noFlip": true,
+"end": "2026-07-21"
+},
+{
+"id": "7716838168770646535",
+"name": "Duende navideño",
+"group": "locked",
+"image": "a422736191ec75b753262c88dced4510",
+"thumb": "12708314978a0f131a9733794db7b9b6",
+"w": 90,
+"h": 61,
+"flex": [
+39,
+29,
+49,
+30
+],
+"pad": [
+28,
+23,
+25,
+24
+],
+"color": "#000000",
+"noFlip": true,
+"end": "2027-01-25"
+},
+{
+"id": "7716838833991455233",
+"name": "Papá Noel en la chimenea",
+"group": "locked",
+"image": "146662cc1dbc2f2535df3b2c8888f5af",
+"thumb": "92093f436ebd8457336339e59c56560f",
+"w": 82,
+"h": 60,
+"flex": [
+35,
+39,
+45,
+20
+],
+"pad": [
+16,
+26,
+46,
+12
+],
+"color": "#000000",
+"noFlip": true,
+"end": "2027-01-25"
+},
+{
+"id": "7651864249718804993",
+"name": "Boceto de Whee",
+"group": "locked",
+"image": "6b227962275eae6fb2c8c5a2b17d0cb3",
+"thumb": "b916e3468fc2fd2508f7f106a2867da6",
+"w": 70,
+"h": 50,
+"flex": [
+36,
+17,
+24,
+17
+],
+"pad": [
+23,
+18,
+23,
+15
+],
+"color": "#000000",
+"noFlip": false,
+"end": ""
+},
+{
+"id": "7676442201412342288",
+"name": "nf_bubble",
+"group": "hidden",
+"image": "25209dbbc2e9b60efba576ec9025fb44",
+"thumb": "25209dbbc2e9b60efba576ec9025fb44",
+"w": 54,
+"h": 54,
+"flex": [
+20,
+20,
+20,
+20
+],
+"pad": [
+16,
+12,
+16,
+12
+],
+"color": "#000000",
+"noFlip": false,
+"end": ""
+},
+{
+"id": "7676442947235090945",
+"name": "sp_bubble",
+"group": "hidden",
+"image": "147cd901022f0ec19243c9299270f304",
+"thumb": "147cd901022f0ec19243c9299270f304",
+"w": 54,
+"h": 54,
+"flex": [
+20,
+20,
+20,
+20
+],
+"pad": [
+16,
+12,
+16,
+12
+],
+"color": "#000000",
+"noFlip": false,
+"end": ""
+},
+{
+"id": "7676443906652770833",
+"name": "nt_bubble",
+"group": "hidden",
+"image": "412e69335b596134c1938488c92b77d2",
+"thumb": "412e69335b596134c1938488c92b77d2",
+"w": 54,
+"h": 54,
+"flex": [
+20,
+20,
+20,
+20
+],
+"pad": [
+16,
+12,
+16,
+12
+],
+"color": "#000000",
+"noFlip": false,
+"end": ""
+},
+{
+"id": "7676444306588045840",
+"name": "sj_bubble",
+"group": "hidden",
+"image": "5245c061d61f386dc64a3acfe60190d1",
+"thumb": "5245c061d61f386dc64a3acfe60190d1",
+"w": 54,
+"h": 54,
+"flex": [
+20,
+20,
+20,
+20
+],
+"pad": [
+16,
+12,
+16,
+12
+],
+"color": "#000000",
+"noFlip": false,
+"end": ""
+}
+]

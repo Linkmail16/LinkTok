@@ -1,0 +1,3241 @@
+[
+ {
+  "op": "enter",
+  "name": "enter",
+  "id": "7600000000000000001",
+  "anchor": "42",
+  "sent": [
+   "320270623a0d696d5f656e7465725f726f6f6d421f088180e0a7bcf7a7bc69200c2a0861756469656e6365320038004a01305000",
+   "320270623a026862420a088180e0a7bcf7a7bc69"
+  ],
+  "signals": [],
+  "state": [
+   0,
+   0,
+   "",
+   "",
+   "wss://webcast-ws.tiktok.com/webcast/im/ws_proxy/ws_reuse_supplement/",
+   "",
+   1000,
+   false
+  ],
+  "url": "wss://webcast-ws.tiktok.com/webcast/im/ws_proxy/ws_reuse_supplement/?version_code=180800&device_platform=web&cookie_enabled=true&screen_width=1920&screen_height=1080&browser_language=es-419&browser_platform=Win32&browser_name=Mozilla&browser_version=5.0%20%28Windows%20NT%2010.0%3B%20Win64%3B%20x64%29%20AppleWebKit%2F537.36%20%28KHTML%2C%20like%20Gecko%29%20Chrome%2F150.0.0.0%20Safari%2F537.36&browser_online=true&tz_name=America%2FBogota&app_name=tiktok_web&sup_ws_ds_opt=1&update_version_code=2.0.0&compress=gzip&webcast_language=es&ws_direct=1&aid=1988&live_id=12&version_code=270000&app_language=es&client_enter=1&room_id=7600000000000000001&identity=audience&history_comment_count=6&last_rtt=0&heartbeat_duration=10000&resp_content_type=protobuf&did_rule=3"
+ },
+ {
+  "op": "ws",
+  "name": "hb",
+  "hex": "0803100018b84520b845320270623a02686242141f8b080000000000020a03000000000000000000",
+  "sent": [],
+  "signals": [],
+  "state": [
+   0,
+   0,
+   "",
+   "",
+   "wss://webcast-ws.tiktok.com/webcast/im/ws_proxy/ws_reuse_supplement/",
+   "",
+   1000,
+   false
+  ]
+ },
+ {
+  "op": "ws",
+  "name": "enter_resp",
+  "hex": "0803100518b84520b845320270623a12696d5f656e7465725f726f6f6d5f72657370423d1f8b080000000000020a1362492e2d3294b8c3adc59a5a51626568c5c6c5982dc45816c45d5e5c6ca5af9f5f5294af9fc494610800973e96b429000000",
+  "sent": [],
+  "signals": [
+   [
+    "ready",
+    true
+   ]
+  ],
+  "state": [
+   0,
+   0,
+   "cur1",
+   "ext:1",
+   "wss://otro/",
+   "h1",
+   1500,
+   true
+  ]
+ },
+ {
+  "op": "ws",
+  "name": "msg_ack",
+  "hex": "080310ffffffffffffffff7f18b84520b845320270623a036d736742e8011f8b080000000000020ae3bacdc825149e9a949c585ce29c9158e29b5a5c9c989e2a7490918b4b60358bc2ef63b3f66c35169acdc8c12dc5ed9897a87078a3c287f97d8d5eca5c8219252505c556fafa05fa86867ae5a949055c7c08a1fc92a2c44d4ccc8979899f98d87c834dca0d0d9b583425387631aa080971092014e694e915e4a52b315a44710b712a5b5a9aba591ab8ba35b1c84a70ed62941012e4e247a84d032b65f68d706f62e10499c5a2c4646929259a919f93a870687f61e9e1950a258939f640274eec9678c92ec4925c5a64a4c59a5a51626594c4946104003869f34fef000000",
+  "sent": [
+   "10ffffffffffffffff7f320270623a0361636b42056578743a32"
+  ],
+  "signals": [
+   [
+    "chat",
+    "7600000000000000001",
+    [
+     {
+      "id": "1001",
+      "kind": "chat",
+      "text": "hola ¿qué tal? 👋",
+      "time": 1766700000123,
+      "user": {
+       "avatar": "https://p/11.webp",
+       "fans": {
+        "color": "",
+        "icon": "https://p/f.png",
+        "text": "MXG"
+       },
+       "id": "11",
+       "level": {
+        "color": "#995F90EF",
+        "icon": "https://p/lv.png",
+        "text": "8"
+       },
+       "nickname": "Ana ñ 🎁",
+       "secUid": "MS4w11",
+       "username": "ana"
+      }
+     }
+    ],
+    false
+   ]
+  ],
+  "state": [
+   0,
+   0,
+   "cur2",
+   "ext:2",
+   "wss://otro/",
+   "h1",
+   1500,
+   true
+  ]
+ },
+ {
+  "op": "ws",
+  "name": "msg_sin_gzip_ni_log",
+  "hex": "0803100018b84520b845320270623a036d7367428d010a8a010a1257656263617374436861744d65737361676512710a0a10ab0420fbc69abcb5331259080c1a034c656f4a230a1168747470733a2f2f702f31322e776562700a0e68747470733a2f2f702f6f747261b202036c656ff202064d53347731328204081803ba01032201788204051808ba0100820408180aba01032201201a0873696e20677a697018ea07",
+  "sent": [],
+  "signals": [
+   [
+    "chat",
+    "7600000000000000001",
+    [
+     {
+      "id": "1002",
+      "kind": "chat",
+      "text": "sin gzip",
+      "time": 1766700000123,
+      "user": {
+       "avatar": "https://p/12.webp",
+       "fans": {
+        "color": "",
+        "icon": "",
+        "text": " "
+       },
+       "id": "12",
+       "level": {},
+       "nickname": "Leo",
+       "secUid": "MS4w12",
+       "username": "leo"
+      }
+     }
+    ],
+    false
+   ]
+  ],
+  "state": [
+   0,
+   0,
+   "cur2",
+   "ext:2",
+   "wss://otro/",
+   "h1",
+   1500,
+   true
+  ]
+ },
+ {
+  "op": "im",
+  "name": "repetidos",
+  "history": false,
+  "hex": "0ace010a1257656263617374436861744d65737361676512b4010a0a10ab0420fbc69abcb533129b01080b1a0b416e6120c3b120f09f8e814a230a1168747470733a2f2f702f31312e776562700a0e68747470733a2f2f702f6f747261b20203616e61f202064d53347731318204291808ba012412120a1068747470733a2f2f702f6c762e706e672201385a0b120923393935463930454682041d180aba011812110a0f68747470733a2f2f702f662e706e6722034d58478204091808ba0104220239391a08726570657469646f18eb070ace010a1257656263617374436861744d65737361676512b4010a0a10ab0420fbc69abcb533129b01080b1a0b416e6120c3b120f09f8e814a230a1168747470733a2f2f702f31312e776562700a0e68747470733a2f2f702f6f747261b20203616e61f202064d53347731318204291808ba012412120a1068747470733a2f2f702f6c762e706e672201385a0b120923393935463930454682041d180aba011812110a0f68747470733a2f2f702f662e706e6722034d58478204091808ba0104220239391a08726570657469646f18eb070ac7010a1257656263617374436861744d65737361676512ae010a0a10ab0420fbc69abcb533129b01080b1a0b416e6120c3b120f09f8e814a230a1168747470733a2f2f702f31312e776562700a0e68747470733a2f2f702f6f747261b20203616e61f202064d53347731318204291808ba012412120a1068747470733a2f2f702f6c762e706e672201385a0b120923393935463930454682041d180aba011812110a0f68747470733a2f2f702f662e706e6722034d58478204091808ba0104220239391a0220201805",
+  "sent": [],
+  "signals": [
+   [
+    "chat",
+    "7600000000000000001",
+    [
+     {
+      "id": "1003",
+      "kind": "chat",
+      "text": "repetido",
+      "time": 1766700000123,
+      "user": {
+       "avatar": "https://p/11.webp",
+       "fans": {
+        "color": "",
+        "icon": "https://p/f.png",
+        "text": "MXG"
+       },
+       "id": "11",
+       "level": {
+        "color": "#995F90EF",
+        "icon": "https://p/lv.png",
+        "text": "8"
+       },
+       "nickname": "Ana ñ 🎁",
+       "secUid": "MS4w11",
+       "username": "ana"
+      }
+     }
+    ],
+    false
+   ]
+  ],
+  "state": [
+   0,
+   0,
+   "cur2",
+   "ext:2",
+   "wss://otro/",
+   "h1",
+   1500,
+   true
+  ]
+ },
+ {
+  "op": "im",
+  "name": "id_cero",
+  "history": false,
+  "hex": "0abe010a1257656263617374436861744d65737361676512a5010a022009129b01080b1a0b416e6120c3b120f09f8e814a230a1168747470733a2f2f702f31312e776562700a0e68747470733a2f2f702f6f747261b20203616e61f202064d53347731318204291808ba012412120a1068747470733a2f2f702f6c762e706e672201385a0b120923393935463930454682041d180aba011812110a0f68747470733a2f2f702f662e706e6722034d58478204091808ba0104220239391a016118000abe010a1257656263617374436861744d65737361676512a5010a022009129b01080b1a0b416e6120c3b120f09f8e814a230a1168747470733a2f2f702f31312e776562700a0e68747470733a2f2f702f6f747261b20203616e61f202064d53347731318204291808ba012412120a1068747470733a2f2f702f6c762e706e672201385a0b120923393935463930454682041d180aba011812110a0f68747470733a2f2f702f662e706e6722034d58478204091808ba0104220239391a016218000ad2010a1257656263617374436861744d65737361676512b9010a0a10ab0420fbc69abcb533129b01080b1a0b416e6120c3b120f09f8e814a230a1168747470733a2f2f702f31312e776562700a0e68747470733a2f2f702f6f747261b20203616e61f202064d53347731318204291808ba012412120a1068747470733a2f2f702f6c762e706e672201385a0b120923393935463930454682041d180aba011812110a0f68747470733a2f2f702f662e706e6722034d58478204091808ba0104220239391a0d69642064656c20636f6d6d6f6e18000acd010a1257656263617374436861744d65737361676512b4010a0a10ab0420fbc69abcb533129b01080b1a0b416e6120c3b120f09f8e814a230a1168747470733a2f2f702f31312e776562700a0e68747470733a2f2f702f6f747261b20203616e61f202064d53347731318204291808ba012412120a1068747470733a2f2f702f6c762e706e672201385a0b120923393935463930454682041d180aba011812110a0f68747470733a2f2f702f662e706e6722034d58478204091808ba0104220239391a086f7472612076657a1800",
+  "sent": [],
+  "signals": [
+   [
+    "chat",
+    "7600000000000000001",
+    [
+     {
+      "id": "0",
+      "kind": "chat",
+      "text": "a",
+      "time": 9,
+      "user": {
+       "avatar": "https://p/11.webp",
+       "fans": {
+        "color": "",
+        "icon": "https://p/f.png",
+        "text": "MXG"
+       },
+       "id": "11",
+       "level": {
+        "color": "#995F90EF",
+        "icon": "https://p/lv.png",
+        "text": "8"
+       },
+       "nickname": "Ana ñ 🎁",
+       "secUid": "MS4w11",
+       "username": "ana"
+      }
+     },
+     {
+      "id": "0",
+      "kind": "chat",
+      "text": "b",
+      "time": 9,
+      "user": {
+       "avatar": "https://p/11.webp",
+       "fans": {
+        "color": "",
+        "icon": "https://p/f.png",
+        "text": "MXG"
+       },
+       "id": "11",
+       "level": {
+        "color": "#995F90EF",
+        "icon": "https://p/lv.png",
+        "text": "8"
+       },
+       "nickname": "Ana ñ 🎁",
+       "secUid": "MS4w11",
+       "username": "ana"
+      }
+     },
+     {
+      "id": "555",
+      "kind": "chat",
+      "text": "id del common",
+      "time": 1766700000123,
+      "user": {
+       "avatar": "https://p/11.webp",
+       "fans": {
+        "color": "",
+        "icon": "https://p/f.png",
+        "text": "MXG"
+       },
+       "id": "11",
+       "level": {
+        "color": "#995F90EF",
+        "icon": "https://p/lv.png",
+        "text": "8"
+       },
+       "nickname": "Ana ñ 🎁",
+       "secUid": "MS4w11",
+       "username": "ana"
+      }
+     }
+    ],
+    false
+   ]
+  ],
+  "state": [
+   0,
+   0,
+   "cur2",
+   "ext:2",
+   "wss://otro/",
+   "h1",
+   1500,
+   true
+  ]
+ },
+ {
+  "op": "im",
+  "name": "entradas",
+  "history": false,
+  "hex": "1f8b080000000000020ae34ae112094f4d4a4e2c2ef14dcd4d4a2df24d2d2e4e4c4f15f2e4e21258cda2f0fbd8ac3d5b8d85cc3918a598bc0cbd94b804324a4a0a8aadf4f50bf40df5ca53930ab8f81022f92545899b9898b20c3f31b1fa069b941b4a3004304abc61e7ea62e412825ae39c915802b3a410c592480e1e29669fd47c2f652e41245b8c7058c39c939aff89890d6c8f51130b8704f32e466625c68a261656098e5d8c0c20212eb0908214476a9e426e6a4a66bec45b76ae541c5ef642f33213d0cb46a85e36c2e96523a8978d240e3201fdfc8e9d8bd89065065a638c6a8d314e6b8ca1d6180343564ae23df1b6b0006d3141b5c504a72d26505b4cc0f1f7819dab13117f3e99d9a9304b0a902d11e09798b2e5c997d3cc5ab48b48898fec003344cf34b2020000",
+  "sent": [],
+  "signals": [
+   [
+    "stats"
+   ],
+   [
+    "stats"
+   ],
+   [
+    "chat",
+    "7600000000000000001",
+    [
+     {
+      "id": "1005",
+      "kind": "chat",
+      "text": "en medio",
+      "time": 1766700000123,
+      "user": {
+       "avatar": "https://p/12.webp",
+       "fans": {
+        "color": "",
+        "icon": "",
+        "text": " "
+       },
+       "id": "12",
+       "level": {},
+       "nickname": "Leo",
+       "secUid": "MS4w12",
+       "username": "leo"
+      }
+     },
+     {
+      "id": "1008",
+      "kind": "join",
+      "time": 1766700000123,
+      "user": {
+       "avatar": "https://p/4.webp",
+       "fans": {},
+       "id": "4",
+       "level": {},
+       "nickname": "J4",
+       "secUid": "MS4w4",
+       "username": "j4"
+      }
+     },
+     {
+      "count": 15,
+      "id": "1009",
+      "kind": "like",
+      "time": 1766700000123,
+      "user": {
+       "avatar": "https://p/12.webp",
+       "fans": {
+        "color": "",
+        "icon": "",
+        "text": " "
+       },
+       "id": "12",
+       "level": {},
+       "nickname": "Leo",
+       "secUid": "MS4w12",
+       "username": "leo"
+      }
+     }
+    ],
+    false
+   ]
+  ],
+  "state": [
+   321,
+   123456789012,
+   "cur2",
+   "ext:2",
+   "wss://otro/",
+   "h1",
+   1500,
+   true
+  ]
+ },
+ {
+  "op": "im",
+  "name": "me_gusta_sin_total",
+  "history": false,
+  "hex": "0ac6010a12576562636173744c696b654d65737361676512ac010a0a10ab0420fbc69abcb53310032a9b01080b1a0b416e6120c3b120f09f8e814a230a1168747470733a2f2f702f31312e776562700a0e68747470733a2f2f702f6f747261b20203616e61f202064d53347731318204291808ba012412120a1068747470733a2f2f702f6c762e706e672201385a0b120923393935463930454682041d180aba011812110a0f68747470733a2f2f702f662e706e6722034d58478204091808ba01042202393918f207",
+  "sent": [],
+  "signals": [
+   [
+    "chat",
+    "7600000000000000001",
+    [
+     {
+      "count": 3,
+      "id": "1010",
+      "kind": "like",
+      "time": 1766700000123,
+      "user": {
+       "avatar": "https://p/11.webp",
+       "fans": {
+        "color": "",
+        "icon": "https://p/f.png",
+        "text": "MXG"
+       },
+       "id": "11",
+       "level": {
+        "color": "#995F90EF",
+        "icon": "https://p/lv.png",
+        "text": "8"
+       },
+       "nickname": "Ana ñ 🎁",
+       "secUid": "MS4w11",
+       "username": "ana"
+      }
+     }
+    ],
+    false
+   ]
+  ],
+  "state": [
+   321,
+   123456789012,
+   "cur2",
+   "ext:2",
+   "wss://otro/",
+   "h1",
+   1500,
+   true
+  ]
+ },
+ {
+  "op": "im",
+  "name": "combo",
+  "history": false,
+  "hex": "0a85020a1257656263617374476966744d65737361676512eb010a1b10ab0420fbc69abcb5333a0f416e6120656e7669c3b320616c676f10972c28013a9b01080b1a0b416e6120c3b120f09f8e814a230a1168747470733a2f2f702f31312e776562700a0e68747470733a2f2f702f6f747261b20203616e61f202064d53347731318204291808ba012412120a1068747470733a2f2f702f6c762e706e672201385a0b120923393935463930454682041d180aba011812110a0f68747470733a2f2f702f662e706e6722034d58478204091808ba0104220239394800584d7a250a110a0f68747470733a2f2f702f672e706e672889065801601e820108526567616c6f205818f3070a85020a1257656263617374476966744d65737361676512eb010a1b10ab0420fbc69abcb5333a0f416e6120656e7669c3b320616c676f10972c28023a9b01080b1a0b416e6120c3b120f09f8e814a230a1168747470733a2f2f702f31312e776562700a0e68747470733a2f2f702f6f747261b20203616e61f202064d53347731318204291808ba012412120a1068747470733a2f2f702f6c762e706e672201385a0b120923393935463930454682041d180aba011812110a0f68747470733a2f2f702f662e706e6722034d58478204091808ba0104220239394800584d7a250a110a0f68747470733a2f2f702f672e706e672889065801601e820108526567616c6f205818f4070a85020a1257656263617374476966744d65737361676512eb010a1b10ab0420fbc69abcb5333a0f416e6120656e7669c3b320616c676f10972c28023a9b01080b1a0b416e6120c3b120f09f8e814a230a1168747470733a2f2f702f31312e776562700a0e68747470733a2f2f702f6f747261b20203616e61f202064d53347731318204291808ba012412120a1068747470733a2f2f702f6c762e706e672201385a0b120923393935463930454682041d180aba011812110a0f68747470733a2f2f702f662e706e6722034d58478204091808ba0104220239394801584d7a250a110a0f68747470733a2f2f702f672e706e672889065801601e820108526567616c6f205818f507",
+  "sent": [],
+  "signals": [
+   [
+    "chat",
+    "7600000000000000001",
+    [
+     {
+      "combo": "11:5655:77",
+      "count": 1,
+      "describe": "Ana envió algo",
+      "diamonds": 1,
+      "done": false,
+      "gift": "Flor",
+      "id": "1011",
+      "image": "https://p/flor.webp",
+      "kind": "gift",
+      "time": 1766700000123,
+      "user": {
+       "avatar": "https://p/11.webp",
+       "fans": {
+        "color": "",
+        "icon": "https://p/f.png",
+        "text": "MXG"
+       },
+       "id": "11",
+       "level": {
+        "color": "#995F90EF",
+        "icon": "https://p/lv.png",
+        "text": "8"
+       },
+       "nickname": "Ana ñ 🎁",
+       "secUid": "MS4w11",
+       "username": "ana"
+      }
+     },
+     {
+      "combo": "11:5655:77",
+      "count": 2,
+      "describe": "Ana envió algo",
+      "diamonds": 1,
+      "done": false,
+      "gift": "Flor",
+      "id": "1012",
+      "image": "https://p/flor.webp",
+      "kind": "gift",
+      "time": 1766700000123,
+      "user": {
+       "avatar": "https://p/11.webp",
+       "fans": {
+        "color": "",
+        "icon": "https://p/f.png",
+        "text": "MXG"
+       },
+       "id": "11",
+       "level": {
+        "color": "#995F90EF",
+        "icon": "https://p/lv.png",
+        "text": "8"
+       },
+       "nickname": "Ana ñ 🎁",
+       "secUid": "MS4w11",
+       "username": "ana"
+      }
+     },
+     {
+      "combo": "11:5655:77",
+      "count": 2,
+      "describe": "Ana envió algo",
+      "diamonds": 1,
+      "done": true,
+      "gift": "Flor",
+      "id": "1013",
+      "image": "https://p/flor.webp",
+      "kind": "gift",
+      "time": 1766700000123,
+      "user": {
+       "avatar": "https://p/11.webp",
+       "fans": {
+        "color": "",
+        "icon": "https://p/f.png",
+        "text": "MXG"
+       },
+       "id": "11",
+       "level": {
+        "color": "#995F90EF",
+        "icon": "https://p/lv.png",
+        "text": "8"
+       },
+       "nickname": "Ana ñ 🎁",
+       "secUid": "MS4w11",
+       "username": "ana"
+      }
+     }
+    ],
+    false
+   ]
+  ],
+  "state": [
+   321,
+   123456789012,
+   "cur2",
+   "ext:2",
+   "wss://otro/",
+   "h1",
+   1500,
+   true
+  ]
+ },
+ {
+  "op": "im",
+  "name": "regalos",
+  "history": false,
+  "hex": "0ac2010a1257656263617374476966744d65737361676512a8010a1b10ab0420fbc69abcb5333a0f416e6120656e7669c3b320616c676f10b56428003a59080c1a034c656f4a230a1168747470733a2f2f702f31322e776562700a0e68747470733a2f2f702f6f747261b202036c656ff202064d53347731328204081803ba01032201788204051808ba0100820408180aba0103220120480058007a250a110a0f68747470733a2f2f702f672e706e672889065802601e820108526567616c6f205818f6070ac3010a1257656263617374476966744d65737361676512a9010a1b10ab0420fbc69abcb5333a0f416e6120656e7669c3b320616c676f10b2f21928033a59080c1a034c656f4a230a1168747470733a2f2f702f31322e776562700a0e68747470733a2f2f702f6f747261b202036c656ff202064d53347731328204081803ba01032201788204051808ba0100820408180aba0103220120480058017a250a110a0f68747470733a2f2f702f672e706e672889065801601e820108526567616c6f205818f7070ac1010a1257656263617374476966744d65737361676512a7010a1b10ab0420fbc69abcb5333a0f416e6120656e7669c3b320616c676f100028013a59080c1a034c656f4a230a1168747470733a2f2f702f31322e776562700a0e68747470733a2f2f702f6f747261b202036c656ff202064d53347731328204081803ba01032201788204051808ba0100820408180aba0103220120480158097a250a110a0f68747470733a2f2f702f672e706e672889065801601e820108526567616c6f205818f8070a680a1257656263617374476966744d657373616765124f0a1b10ab0420fbc69abcb5333a0f416e6120656e7669c3b320616c676f10972c28013a00480158097a250a110a0f68747470733a2f2f702f672e706e672889065801601e820108526567616c6f205818f907",
+  "sent": [],
+  "signals": [
+   [
+    "chat",
+    "7600000000000000001",
+    [
+     {
+      "combo": "12:12853:0",
+      "count": 1,
+      "describe": "Ana envió algo",
+      "diamonds": 21000,
+      "done": true,
+      "gift": "Nave",
+      "id": "1014",
+      "image": "https://p/nave.webp",
+      "kind": "gift",
+      "time": 1766700000123,
+      "user": {
+       "avatar": "https://p/12.webp",
+       "fans": {
+        "color": "",
+        "icon": "",
+        "text": " "
+       },
+       "id": "12",
+       "level": {},
+       "nickname": "Leo",
+       "secUid": "MS4w12",
+       "username": "leo"
+      }
+     },
+     {
+      "combo": "12:424242:1",
+      "count": 3,
+      "describe": "Ana envió algo",
+      "diamonds": 30,
+      "done": false,
+      "gift": "Regalo X",
+      "id": "1015",
+      "image": "https://p/g.png",
+      "kind": "gift",
+      "time": 1766700000123,
+      "user": {
+       "avatar": "https://p/12.webp",
+       "fans": {
+        "color": "",
+        "icon": "",
+        "text": " "
+       },
+       "id": "12",
+       "level": {},
+       "nickname": "Leo",
+       "secUid": "MS4w12",
+       "username": "leo"
+      }
+     },
+     {
+      "combo": "12:777:9",
+      "count": 1,
+      "describe": "Ana envió algo",
+      "diamonds": 30,
+      "done": true,
+      "gift": "Regalo X",
+      "id": "1016",
+      "image": "https://p/g.png",
+      "kind": "gift",
+      "time": 1766700000123,
+      "user": {
+       "avatar": "https://p/12.webp",
+       "fans": {
+        "color": "",
+        "icon": "",
+        "text": " "
+       },
+       "id": "12",
+       "level": {},
+       "nickname": "Leo",
+       "secUid": "MS4w12",
+       "username": "leo"
+      }
+     },
+     {
+      "combo": "0:5655:9",
+      "count": 1,
+      "describe": "Ana envió algo",
+      "diamonds": 1,
+      "done": true,
+      "gift": "Flor",
+      "id": "1017",
+      "image": "https://p/flor.webp",
+      "kind": "gift",
+      "time": 1766700000123,
+      "user": {
+       "avatar": "",
+       "fans": {},
+       "id": "0",
+       "level": {},
+       "nickname": "",
+       "secUid": "",
+       "username": ""
+      }
+     }
+    ],
+    false
+   ]
+  ],
+  "state": [
+   321,
+   123456789012,
+   "cur2",
+   "ext:2",
+   "wss://otro/",
+   "h1",
+   1500,
+   true
+  ]
+ },
+ {
+  "op": "im",
+  "name": "social",
+  "history": false,
+  "hex": "0ae9010a1457656263617374536f6369616c4d65737361676512cd010a2d10ab0420fbc69abcb53342210a1f706d5f6d61696e5f666f6c6c6f775f6d6573736167655f7669657765725f32129b01080b1a0b416e6120c3b120f09f8e814a230a1168747470733a2f2f702f31312e776562700a0e68747470733a2f2f702f6f747261b20203616e61f202064d53347731318204291808ba012412120a1068747470733a2f2f702f6c762e706e672201385a0b120923393935463930454682041d180aba011812110a0f68747470733a2f2f702f662e706e6722034d58478204091808ba01042202393918fa070a9a010a1457656263617374536f6369616c4d657373616765127f0a2210ab0420fbc69abcb53342160a14706d5f6d745f67756964616e63655f73686172651259080c1a034c656f4a230a1168747470733a2f2f702f31322e776562700a0e68747470733a2f2f702f6f747261b202036c656ff202064d53347731328204081803ba01032201788204051808ba0100820408180aba010322012018fb07",
+  "sent": [],
+  "signals": [
+   [
+    "chat",
+    "7600000000000000001",
+    [
+     {
+      "id": "1018",
+      "kind": "follow",
+      "time": 1766700000123,
+      "user": {
+       "avatar": "https://p/11.webp",
+       "fans": {
+        "color": "",
+        "icon": "https://p/f.png",
+        "text": "MXG"
+       },
+       "id": "11",
+       "level": {
+        "color": "#995F90EF",
+        "icon": "https://p/lv.png",
+        "text": "8"
+       },
+       "nickname": "Ana ñ 🎁",
+       "secUid": "MS4w11",
+       "username": "ana"
+      }
+     },
+     {
+      "id": "1019",
+      "kind": "share",
+      "time": 1766700000123,
+      "user": {
+       "avatar": "https://p/12.webp",
+       "fans": {
+        "color": "",
+        "icon": "",
+        "text": " "
+       },
+       "id": "12",
+       "level": {},
+       "nickname": "Leo",
+       "secUid": "MS4w12",
+       "username": "leo"
+      }
+     }
+    ],
+    false
+   ]
+  ],
+  "state": [
+   321,
+   123456789012,
+   "cur2",
+   "ext:2",
+   "wss://otro/",
+   "h1",
+   1500,
+   true
+  ]
+ },
+ {
+  "op": "im",
+  "name": "contador",
+  "history": false,
+  "hex": "0ac1020a1957656263617374526f6f6d557365725365714d65737361676512a0020a0a10ab0420fbc69abcb53312a301088407129b01080b1a0b416e6120c3b120f09f8e814a230a1168747470733a2f2f702f31312e776562700a0e68747470733a2f2f702f6f747261b20203616e61f202064d53347731318204291808ba012412120a1068747470733a2f2f702f6c762e706e672201385a0b120923393935463930454682041d180aba011812110a0f68747470733a2f2f702f662e706e6722034d58478204091808ba010422023939180112080814120208031802125f080a1259080c1a034c656f4a230a1168747470733a2f2f702f31322e776562700a0e68747470733a2f2f702f6f747261b202036c656ff202064d53347731328204081803ba01032201788204051808ba0100820408180aba0103220120180318e12118fc07",
+  "sent": [],
+  "signals": [
+   [
+    "stats"
+   ],
+   [
+    "viewers",
+    "7600000000000000001",
+    [
+     {
+      "avatar": "https://p/11.webp",
+      "fans": {
+       "color": "",
+       "icon": "https://p/f.png",
+       "text": "MXG"
+      },
+      "id": "11",
+      "level": {
+       "color": "#995F90EF",
+       "icon": "https://p/lv.png",
+       "text": "8"
+      },
+      "nickname": "Ana ñ 🎁",
+      "rank": 1,
+      "score": 900,
+      "secUid": "MS4w11",
+      "username": "ana"
+     },
+     {
+      "avatar": "https://p/12.webp",
+      "fans": {
+       "color": "",
+       "icon": "",
+       "text": " "
+      },
+      "id": "12",
+      "level": {},
+      "nickname": "Leo",
+      "rank": 3,
+      "score": 10,
+      "secUid": "MS4w12",
+      "username": "leo"
+     }
+    ],
+    4321
+   ]
+  ],
+  "state": [
+   4321,
+   123456789012,
+   "cur2",
+   "ext:2",
+   "wss://otro/",
+   "h1",
+   1500,
+   true
+  ]
+ },
+ {
+  "op": "im",
+  "name": "contador_sin_top",
+  "history": false,
+  "hex": "0a2f0a1957656263617374526f6f6d557365725365714d657373616765120f0a0a10ab0420fbc69abcb53318e22118fd07",
+  "sent": [],
+  "signals": [
+   [
+    "stats"
+   ]
+  ],
+  "state": [
+   4322,
+   123456789012,
+   "cur2",
+   "ext:2",
+   "wss://otro/",
+   "h1",
+   1500,
+   true
+  ]
+ },
+ {
+  "op": "im",
+  "name": "presentacion",
+  "history": false,
+  "hex": "0a2e0a17576562636173744c697665496e74726f4d65737361676512100a0a10ab0420fbc69abcb5332202202018fe070a3a0a17576562636173744c697665496e74726f4d657373616765121c0a0a10ab0420fbc69abcb533220e204269656e76656e69646f73200a18ff070a300a17576562636173744c697665496e74726f4d65737361676512120a0a10ab0420fbc69abcb53322046f747261188008",
+  "sent": [],
+  "signals": [
+   [
+    "chat",
+    "7600000000000000001",
+    [
+     {
+      "id": "1023",
+      "kind": "system",
+      "text": "Bienvenidos",
+      "time": 1766700000123
+     }
+    ],
+    false
+   ]
+  ],
+  "state": [
+   4322,
+   123456789012,
+   "cur2",
+   "ext:2",
+   "wss://otro/",
+   "h1",
+   1500,
+   true
+  ]
+ },
+ {
+  "op": "im",
+  "name": "emotes",
+  "history": false,
+  "hex": "0aeb010a1757656263617374456d6f7465436861744d65737361676512cc010a0a10ab0420fbc69abcb533129b01080b1a0b416e6120c3b120f09f8e814a230a1168747470733a2f2f702f31312e776562700a0e68747470733a2f2f702f6f747261b20203616e61f202064d53347731318204291808ba012412120a1068747470733a2f2f702f6c762e706e672201385a0b120923393935463930454682041d180aba011812110a0f68747470733a2f2f702f662e706e6722034d58478204091808ba0104220239391a180a02653112120a1068747470733a2f2f702f652e776562701a0612040a026e6f1881080ac9010a1757656263617374456d6f7465436861744d65737361676512aa010a0a10ab0420fbc69abcb533129b01080b1a0b416e6120c3b120f09f8e814a230a1168747470733a2f2f702f31312e776562700a0e68747470733a2f2f702f6f747261b20203616e61f202064d53347731318204291808ba012412120a1068747470733a2f2f702f6c762e706e672201385a0b120923393935463930454682041d180aba011812110a0f68747470733a2f2f702f662e706e6722034d58478204091808ba010422023939188208",
+  "sent": [],
+  "signals": [
+   [
+    "chat",
+    "7600000000000000001",
+    [
+     {
+      "id": "1025",
+      "image": "https://p/e.webp",
+      "kind": "emote",
+      "time": 1766700000123,
+      "user": {
+       "avatar": "https://p/11.webp",
+       "fans": {
+        "color": "",
+        "icon": "https://p/f.png",
+        "text": "MXG"
+       },
+       "id": "11",
+       "level": {
+        "color": "#995F90EF",
+        "icon": "https://p/lv.png",
+        "text": "8"
+       },
+       "nickname": "Ana ñ 🎁",
+       "secUid": "MS4w11",
+       "username": "ana"
+      }
+     }
+    ],
+    false
+   ]
+  ],
+  "state": [
+   4322,
+   123456789012,
+   "cur2",
+   "ext:2",
+   "wss://otro/",
+   "h1",
+   1500,
+   true
+  ]
+ },
+ {
+  "op": "im",
+  "name": "control",
+  "history": false,
+  "hex": "0a2a0a1557656263617374436f6e74726f6c4d657373616765120e0a0a10ab0420fbc69abcb53310011883080a2a0a1557656263617374436f6e74726f6c4d657373616765120e0a0a10ab0420fbc69abcb53310031884080a2a0a1557656263617374436f6e74726f6c4d657373616765120e0a0a10ab0420fbc69abcb5331004188508",
+  "sent": [],
+  "signals": [
+   [
+    "ended",
+    "7600000000000000001"
+   ],
+   [
+    "ended",
+    "7600000000000000001"
+   ]
+  ],
+  "state": [
+   4322,
+   123456789012,
+   "cur2",
+   "ext:2",
+   "wss://otro/",
+   "h1",
+   1500,
+   true
+  ]
+ },
+ {
+  "op": "im",
+  "name": "sistema",
+  "history": false,
+  "hex": "0a2c0a1257656263617374526f6f6d4d65737361676512130a0a10ab0420fbc69abcb5331205417669736f1886080a200a0b526f6f6d4d657373616765120e0a0a10ab0420fbc69abcb53312001887080a2d0a145765626361737453797374656d4d65737361676512120a0a10ab0420fbc69abcb53312044f74726f1888080a250a0f576562636173744f747261436f7361120f0a0a10ab0420fbc69abcb533120178188908",
+  "sent": [],
+  "signals": [
+   [
+    "chat",
+    "7600000000000000001",
+    [
+     {
+      "id": "1030",
+      "kind": "system",
+      "text": "Aviso",
+      "time": 1766700000123
+     },
+     {
+      "id": "1032",
+      "kind": "system",
+      "text": "Otro",
+      "time": 1766700000123
+     }
+    ],
+    false
+   ]
+  ],
+  "state": [
+   4322,
+   123456789012,
+   "cur2",
+   "ext:2",
+   "wss://otro/",
+   "h1",
+   1500,
+   true
+  ]
+ },
+ {
+  "op": "im",
+  "name": "utf8_roto",
+  "history": false,
+  "hex": "0a620a1257656263617374436861744d65737361676512490a0a10ab0420fbc69abcb533123508051a016e4a220a1068747470733a2f2f702f352e776562700a0e68747470733a2f2f702f6f747261b202016ef202054d533477351a0461fffe62188a08",
+  "sent": [],
+  "signals": [
+   [
+    "chat",
+    "7600000000000000001",
+    [
+     {
+      "id": "1034",
+      "kind": "chat",
+      "text": "a��b",
+      "time": 1766700000123,
+      "user": {
+       "avatar": "https://p/5.webp",
+       "fans": {},
+       "id": "5",
+       "level": {},
+       "nickname": "n",
+       "secUid": "MS4w5",
+       "username": "n"
+      }
+     }
+    ],
+    false
+   ]
+  ],
+  "state": [
+   4322,
+   123456789012,
+   "cur2",
+   "ext:2",
+   "wss://otro/",
+   "h1",
+   1500,
+   true
+  ]
+ },
+ {
+  "op": "im",
+  "name": "cortado",
+  "history": false,
+  "hex": "0ad5010a1257656263617374436861744d65737361676512bb010a0a10ab0420fbc69abcb533129b01080b1a0b416e6120c3b120f09f8e814a230a1168747470733a2f2f702f31312e776562700a0e68747470733a2f2f702f6f747261b20203616e61f202064d53347731318204291808ba012412120a1068747470733a2f2f702f6c762e706e672201385a0b120923393935463930454682041d180aba011812110a0f68747470733a2f2f702f662e706e6722034d58478204091808ba0104220239391a0f616e7465732064656c20636f727465188b080a7f616263",
+  "sent": [],
+  "signals": [
+   [
+    "chat",
+    "7600000000000000001",
+    [
+     {
+      "id": "1035",
+      "kind": "chat",
+      "text": "antes del corte",
+      "time": 1766700000123,
+      "user": {
+       "avatar": "https://p/11.webp",
+       "fans": {
+        "color": "",
+        "icon": "https://p/f.png",
+        "text": "MXG"
+       },
+       "id": "11",
+       "level": {
+        "color": "#995F90EF",
+        "icon": "https://p/lv.png",
+        "text": "8"
+       },
+       "nickname": "Ana ñ 🎁",
+       "secUid": "MS4w11",
+       "username": "ana"
+      }
+     }
+    ],
+    false
+   ]
+  ],
+  "state": [
+   4322,
+   123456789012,
+   "cur2",
+   "ext:2",
+   "wss://otro/",
+   "h1",
+   1500,
+   true
+  ]
+ },
+ {
+  "op": "im",
+  "name": "gzip_cortado",
+  "history": false,
+  "hex": "1f8b080000000000020acdce394bc360000660d354091f22dae9a553d1dd265f6e5737b1938338a6122cd8d26202752eba79d5db7adf473d2b2ec5d91fe4ea22bab838ebbb3ed323e614911a0ff39341140f1782381746513015a6a685e86d26331f6f8dd7173335a175a7d5d1b03c3220fa0a715c8986b2d94ad69083d5305f113d3f548e678256422d86e5f744576eccaa1ab296d4a0b615b55f99ad253ba1b5958e2f12df9449274a3a1634f1ff0d038b0c0d8925868689658686851586868d3a43c3c12a43c3c51a43c3c33a43c3c78626e67f6f14ffaaa1960c1d9b140f035b140f896d8a87891d8a878506c5c3c62ec5c3c11ec5c3c53ec5c3c301c5c3c721c343ea38a2781838a678489c503c4c9c523c2c9c513c6c9c533c1c5c503c5c",
+  "sent": [],
+  "signals": [
+   [
+    "chat",
+    "7600000000000000001",
+    [
+     {
+      "id": "1036",
+      "kind": "chat",
+      "text": "m0",
+      "time": 1766700000123,
+      "user": {
+       "avatar": "https://p/12.webp",
+       "fans": {
+        "color": "",
+        "icon": "",
+        "text": " "
+       },
+       "id": "12",
+       "level": {},
+       "nickname": "Leo",
+       "secUid": "MS4w12",
+       "username": "leo"
+      }
+     },
+     {
+      "id": "1037",
+      "kind": "chat",
+      "text": "m1",
+      "time": 1766700000123,
+      "user": {
+       "avatar": "https://p/12.webp",
+       "fans": {
+        "color": "",
+        "icon": "",
+        "text": " "
+       },
+       "id": "12",
+       "level": {},
+       "nickname": "Leo",
+       "secUid": "MS4w12",
+       "username": "leo"
+      }
+     },
+     {
+      "id": "1038",
+      "kind": "chat",
+      "text": "m2",
+      "time": 1766700000123,
+      "user": {
+       "avatar": "https://p/12.webp",
+       "fans": {
+        "color": "",
+        "icon": "",
+        "text": " "
+       },
+       "id": "12",
+       "level": {},
+       "nickname": "Leo",
+       "secUid": "MS4w12",
+       "username": "leo"
+      }
+     },
+     {
+      "id": "1039",
+      "kind": "chat",
+      "text": "m3",
+      "time": 1766700000123,
+      "user": {
+       "avatar": "https://p/12.webp",
+       "fans": {
+        "color": "",
+        "icon": "",
+        "text": " "
+       },
+       "id": "12",
+       "level": {},
+       "nickname": "Leo",
+       "secUid": "MS4w12",
+       "username": "leo"
+      }
+     },
+     {
+      "id": "1040",
+      "kind": "chat",
+      "text": "m4",
+      "time": 1766700000123,
+      "user": {
+       "avatar": "https://p/12.webp",
+       "fans": {
+        "color": "",
+        "icon": "",
+        "text": " "
+       },
+       "id": "12",
+       "level": {},
+       "nickname": "Leo",
+       "secUid": "MS4w12",
+       "username": "leo"
+      }
+     },
+     {
+      "id": "1041",
+      "kind": "chat",
+      "text": "m5",
+      "time": 1766700000123,
+      "user": {
+       "avatar": "https://p/12.webp",
+       "fans": {
+        "color": "",
+        "icon": "",
+        "text": " "
+       },
+       "id": "12",
+       "level": {},
+       "nickname": "Leo",
+       "secUid": "MS4w12",
+       "username": "leo"
+      }
+     },
+     {
+      "id": "1042",
+      "kind": "chat",
+      "text": "m6",
+      "time": 1766700000123,
+      "user": {
+       "avatar": "https://p/12.webp",
+       "fans": {
+        "color": "",
+        "icon": "",
+        "text": " "
+       },
+       "id": "12",
+       "level": {},
+       "nickname": "Leo",
+       "secUid": "MS4w12",
+       "username": "leo"
+      }
+     },
+     {
+      "id": "1043",
+      "kind": "chat",
+      "text": "m7",
+      "time": 1766700000123,
+      "user": {
+       "avatar": "https://p/12.webp",
+       "fans": {
+        "color": "",
+        "icon": "",
+        "text": " "
+       },
+       "id": "12",
+       "level": {},
+       "nickname": "Leo",
+       "secUid": "MS4w12",
+       "username": "leo"
+      }
+     },
+     {
+      "id": "1044",
+      "kind": "chat",
+      "text": "m8",
+      "time": 1766700000123,
+      "user": {
+       "avatar": "https://p/12.webp",
+       "fans": {
+        "color": "",
+        "icon": "",
+        "text": " "
+       },
+       "id": "12",
+       "level": {},
+       "nickname": "Leo",
+       "secUid": "MS4w12",
+       "username": "leo"
+      }
+     },
+     {
+      "id": "1045",
+      "kind": "chat",
+      "text": "m9",
+      "time": 1766700000123,
+      "user": {
+       "avatar": "https://p/12.webp",
+       "fans": {
+        "color": "",
+        "icon": "",
+        "text": " "
+       },
+       "id": "12",
+       "level": {},
+       "nickname": "Leo",
+       "secUid": "MS4w12",
+       "username": "leo"
+      }
+     },
+     {
+      "id": "1046",
+      "kind": "chat",
+      "text": "m10",
+      "time": 1766700000123,
+      "user": {
+       "avatar": "https://p/12.webp",
+       "fans": {
+        "color": "",
+        "icon": "",
+        "text": " "
+       },
+       "id": "12",
+       "level": {},
+       "nickname": "Leo",
+       "secUid": "MS4w12",
+       "username": "leo"
+      }
+     },
+     {
+      "id": "1047",
+      "kind": "chat",
+      "text": "m11",
+      "time": 1766700000123,
+      "user": {
+       "avatar": "https://p/12.webp",
+       "fans": {
+        "color": "",
+        "icon": "",
+        "text": " "
+       },
+       "id": "12",
+       "level": {},
+       "nickname": "Leo",
+       "secUid": "MS4w12",
+       "username": "leo"
+      }
+     },
+     {
+      "id": "1048",
+      "kind": "chat",
+      "text": "m12",
+      "time": 1766700000123,
+      "user": {
+       "avatar": "https://p/12.webp",
+       "fans": {
+        "color": "",
+        "icon": "",
+        "text": " "
+       },
+       "id": "12",
+       "level": {},
+       "nickname": "Leo",
+       "secUid": "MS4w12",
+       "username": "leo"
+      }
+     },
+     {
+      "id": "1049",
+      "kind": "chat",
+      "text": "m13",
+      "time": 1766700000123,
+      "user": {
+       "avatar": "https://p/12.webp",
+       "fans": {
+        "color": "",
+        "icon": "",
+        "text": " "
+       },
+       "id": "12",
+       "level": {},
+       "nickname": "Leo",
+       "secUid": "MS4w12",
+       "username": "leo"
+      }
+     },
+     {
+      "id": "1050",
+      "kind": "chat",
+      "text": "m14",
+      "time": 1766700000123,
+      "user": {
+       "avatar": "https://p/12.webp",
+       "fans": {
+        "color": "",
+        "icon": "",
+        "text": " "
+       },
+       "id": "12",
+       "level": {},
+       "nickname": "Leo",
+       "secUid": "MS4w12",
+       "username": "leo"
+      }
+     },
+     {
+      "id": "1051",
+      "kind": "chat",
+      "text": "m15",
+      "time": 1766700000123,
+      "user": {
+       "avatar": "https://p/12.webp",
+       "fans": {
+        "color": "",
+        "icon": "",
+        "text": " "
+       },
+       "id": "12",
+       "level": {},
+       "nickname": "Leo",
+       "secUid": "MS4w12",
+       "username": "leo"
+      }
+     },
+     {
+      "id": "1052",
+      "kind": "chat",
+      "text": "m16",
+      "time": 1766700000123,
+      "user": {
+       "avatar": "https://p/12.webp",
+       "fans": {
+        "color": "",
+        "icon": "",
+        "text": " "
+       },
+       "id": "12",
+       "level": {},
+       "nickname": "Leo",
+       "secUid": "MS4w12",
+       "username": "leo"
+      }
+     },
+     {
+      "id": "1053",
+      "kind": "chat",
+      "text": "m17",
+      "time": 1766700000123,
+      "user": {
+       "avatar": "https://p/12.webp",
+       "fans": {
+        "color": "",
+        "icon": "",
+        "text": " "
+       },
+       "id": "12",
+       "level": {},
+       "nickname": "Leo",
+       "secUid": "MS4w12",
+       "username": "leo"
+      }
+     },
+     {
+      "id": "1054",
+      "kind": "chat",
+      "text": "m18",
+      "time": 1766700000123,
+      "user": {
+       "avatar": "https://p/12.webp",
+       "fans": {
+        "color": "",
+        "icon": "",
+        "text": " "
+       },
+       "id": "12",
+       "level": {},
+       "nickname": "Leo",
+       "secUid": "MS4w12",
+       "username": "leo"
+      }
+     },
+     {
+      "id": "1055",
+      "kind": "chat",
+      "text": "m19",
+      "time": 1766700000123,
+      "user": {
+       "avatar": "https://p/12.webp",
+       "fans": {
+        "color": "",
+        "icon": "",
+        "text": " "
+       },
+       "id": "12",
+       "level": {},
+       "nickname": "Leo",
+       "secUid": "MS4w12",
+       "username": "leo"
+      }
+     },
+     {
+      "id": "1056",
+      "kind": "chat",
+      "text": "m20",
+      "time": 1766700000123,
+      "user": {
+       "avatar": "https://p/12.webp",
+       "fans": {
+        "color": "",
+        "icon": "",
+        "text": " "
+       },
+       "id": "12",
+       "level": {},
+       "nickname": "Leo",
+       "secUid": "MS4w12",
+       "username": "leo"
+      }
+     },
+     {
+      "id": "1057",
+      "kind": "chat",
+      "text": "m21",
+      "time": 1766700000123,
+      "user": {
+       "avatar": "https://p/12.webp",
+       "fans": {
+        "color": "",
+        "icon": "",
+        "text": " "
+       },
+       "id": "12",
+       "level": {},
+       "nickname": "Leo",
+       "secUid": "MS4w12",
+       "username": "leo"
+      }
+     },
+     {
+      "id": "1058",
+      "kind": "chat",
+      "text": "m22",
+      "time": 1766700000123,
+      "user": {
+       "avatar": "https://p/12.webp",
+       "fans": {
+        "color": "",
+        "icon": "",
+        "text": " "
+       },
+       "id": "12",
+       "level": {},
+       "nickname": "Leo",
+       "secUid": "MS4w12",
+       "username": "leo"
+      }
+     },
+     {
+      "id": "1059",
+      "kind": "chat",
+      "text": "m23",
+      "time": 1766700000123,
+      "user": {
+       "avatar": "https://p/12.webp",
+       "fans": {
+        "color": "",
+        "icon": "",
+        "text": " "
+       },
+       "id": "12",
+       "level": {},
+       "nickname": "Leo",
+       "secUid": "MS4w12",
+       "username": "leo"
+      }
+     },
+     {
+      "id": "1060",
+      "kind": "chat",
+      "text": "m24",
+      "time": 1766700000123,
+      "user": {
+       "avatar": "https://p/12.webp",
+       "fans": {
+        "color": "",
+        "icon": "",
+        "text": " "
+       },
+       "id": "12",
+       "level": {},
+       "nickname": "Leo",
+       "secUid": "MS4w12",
+       "username": "leo"
+      }
+     },
+     {
+      "id": "1061",
+      "kind": "chat",
+      "text": "m25",
+      "time": 1766700000123,
+      "user": {
+       "avatar": "https://p/12.webp",
+       "fans": {
+        "color": "",
+        "icon": "",
+        "text": " "
+       },
+       "id": "12",
+       "level": {},
+       "nickname": "Leo",
+       "secUid": "MS4w12",
+       "username": "leo"
+      }
+     },
+     {
+      "id": "1062",
+      "kind": "chat",
+      "text": "m26",
+      "time": 1766700000123,
+      "user": {
+       "avatar": "https://p/12.webp",
+       "fans": {
+        "color": "",
+        "icon": "",
+        "text": " "
+       },
+       "id": "12",
+       "level": {},
+       "nickname": "Leo",
+       "secUid": "MS4w12",
+       "username": "leo"
+      }
+     }
+    ],
+    false
+   ]
+  ],
+  "state": [
+   4322,
+   123456789012,
+   "cur2",
+   "ext:2",
+   "wss://otro/",
+   "h1",
+   1500,
+   true
+  ]
+ },
+ {
+  "op": "im",
+  "name": "gzip_roto",
+  "history": false,
+  "hex": "1f8b0800000000000000ffffffffffffffffffffffffffffffffffffffff",
+  "sent": [],
+  "signals": [],
+  "state": [
+   4322,
+   123456789012,
+   "cur2",
+   "ext:2",
+   "wss://otro/",
+   "h1",
+   1500,
+   true
+  ]
+ },
+ {
+  "op": "im",
+  "name": "historial",
+  "history": true,
+  "hex": "0ac6010a1257656263617374436861744d65737361676512ac010a0510ab042005129b01080b1a0b416e6120c3b120f09f8e814a230a1168747470733a2f2f702f31312e776562700a0e68747470733a2f2f702f6f747261b20203616e61f202064d53347731318204291808ba012412120a1068747470733a2f2f702f6c762e706e672201385a0b120923393935463930454682041d180aba011812110a0f68747470733a2f2f702f662e706e6722034d58478204091808ba0104220239391a057669656a6f18b4080ac8010a12576562636173744c696b654d65737361676512ae010a0a10ab0420fbc69abcb533100118632a9b01080b1a0b416e6120c3b120f09f8e814a230a1168747470733a2f2f702f31312e776562700a0e68747470733a2f2f702f6f747261b20203616e61f202064d53347731318204291808ba012412120a1068747470733a2f2f702f6c762e706e672201385a0b120923393935463930454682041d180aba011812110a0f68747470733a2f2f702f662e706e6722034d58478204091808ba01042202393918b5080a85020a1257656263617374476966744d65737361676512eb010a1b10ab0420fbc69abcb5333a0f416e6120656e7669c3b320616c676f10972c28013a9b01080b1a0b416e6120c3b120f09f8e814a230a1168747470733a2f2f702f31312e776562700a0e68747470733a2f2f702f6f747261b20203616e61f202064d53347731318204291808ba012412120a1068747470733a2f2f702f6c762e706e672201385a0b120923393935463930454682041d180aba011812110a0f68747470733a2f2f702f662e706e6722034d58478204091808ba010422023939480058037a250a110a0f68747470733a2f2f702f672e706e672889065801601e820108526567616c6f205818b6080a85020a1257656263617374476966744d65737361676512eb010a1b10ab0420fbc69abcb5333a0f416e6120656e7669c3b320616c676f10972c28043a9b01080b1a0b416e6120c3b120f09f8e814a230a1168747470733a2f2f702f31312e776562700a0e68747470733a2f2f702f6f747261b20203616e61f202064d53347731318204291808ba012412120a1068747470733a2f2f702f6c762e706e672201385a0b120923393935463930454682041d180aba011812110a0f68747470733a2f2f702f662e706e6722034d58478204091808ba010422023939480158037a250a110a0f68747470733a2f2f702f672e706e672889065801601e820108526567616c6f205818b7080a640a14576562636173744d656d6265724d65737361676512490a0a10ab0420fbc69abcb533123708081a024a384a220a1068747470733a2f2f702f382e776562700a0e68747470733a2f2f702f6f747261b202026a38f202054d533477381800500118b8080ad0010a1457656263617374536f6369616c4d65737361676512b4010a1410ab0420fbc69abcb53342080a06666f6c6c6f77129b01080b1a0b416e6120c3b120f09f8e814a230a1168747470733a2f2f702f31312e776562700a0e68747470733a2f2f702f6f747261b20203616e61f202064d53347731318204291808ba012412120a1068747470733a2f2f702f6c762e706e672201385a0b120923393935463930454682041d180aba011812110a0f68747470733a2f2f702f662e706e6722034d58478204091808ba01042202393918b9080a2c0a1257656263617374526f6f6d4d65737361676512130a0a10ab0420fbc69abcb5331205417669736f18ba080ad5010a1957656263617374526f6f6d557365725365714d65737361676512b4010a0a10ab0420fbc69abcb53312a301088407129b01080b1a0b416e6120c3b120f09f8e814a230a1168747470733a2f2f702f31312e776562700a0e68747470733a2f2f702f6f747261b20203616e61f202064d53347731318204291808ba012412120a1068747470733a2f2f702f6c762e706e672201385a0b120923393935463930454682041d180aba011812110a0f68747470733a2f2f702f662e706e6722034d58478204091808ba0104220239391801184d18bb080adf010a1757656263617374456d6f7465436861744d65737361676512c0010a0a10ab0420fbc69abcb533129b01080b1a0b416e6120c3b120f09f8e814a230a1168747470733a2f2f702f31312e776562700a0e68747470733a2f2f702f6f747261b20203616e61f202064d53347731318204291808ba012412120a1068747470733a2f2f702f6c762e706e672201385a0b120923393935463930454682041d180aba011812110a0f68747470733a2f2f702f662e706e6722034d58478204091808ba0104220239391a1412120a1068747470733a2f2f702f652e7765627018bc0862026839",
+  "sent": [],
+  "signals": [
+   [
+    "stats"
+   ],
+   [
+    "stats"
+   ],
+   [
+    "chat",
+    "7600000000000000001",
+    [
+     {
+      "id": "1076",
+      "kind": "chat",
+      "text": "viejo",
+      "time": 5,
+      "user": {
+       "avatar": "https://p/11.webp",
+       "fans": {
+        "color": "",
+        "icon": "https://p/f.png",
+        "text": "MXG"
+       },
+       "id": "11",
+       "level": {
+        "color": "#995F90EF",
+        "icon": "https://p/lv.png",
+        "text": "8"
+       },
+       "nickname": "Ana ñ 🎁",
+       "secUid": "MS4w11",
+       "username": "ana"
+      }
+     },
+     {
+      "combo": "11:5655:3",
+      "count": 4,
+      "describe": "Ana envió algo",
+      "diamonds": 1,
+      "done": true,
+      "gift": "Flor",
+      "id": "1079",
+      "image": "https://p/flor.webp",
+      "kind": "gift",
+      "time": 1766700000123,
+      "user": {
+       "avatar": "https://p/11.webp",
+       "fans": {
+        "color": "",
+        "icon": "https://p/f.png",
+        "text": "MXG"
+       },
+       "id": "11",
+       "level": {
+        "color": "#995F90EF",
+        "icon": "https://p/lv.png",
+        "text": "8"
+       },
+       "nickname": "Ana ñ 🎁",
+       "secUid": "MS4w11",
+       "username": "ana"
+      }
+     },
+     {
+      "id": "1084",
+      "image": "https://p/e.webp",
+      "kind": "emote",
+      "time": 1766700000123,
+      "user": {
+       "avatar": "https://p/11.webp",
+       "fans": {
+        "color": "",
+        "icon": "https://p/f.png",
+        "text": "MXG"
+       },
+       "id": "11",
+       "level": {
+        "color": "#995F90EF",
+        "icon": "https://p/lv.png",
+        "text": "8"
+       },
+       "nickname": "Ana ñ 🎁",
+       "secUid": "MS4w11",
+       "username": "ana"
+      }
+     }
+    ],
+    true
+   ],
+   [
+    "history",
+    "7600000000000000001",
+    true
+   ]
+  ],
+  "state": [
+   77,
+   99,
+   "cur2",
+   "ext:2",
+   "wss://otro/",
+   "h9",
+   1500,
+   true
+  ]
+ },
+ {
+  "op": "im",
+  "name": "historial_vacio",
+  "history": true,
+  "hex": "6203683130",
+  "sent": [],
+  "signals": [
+   [
+    "history",
+    "7600000000000000001",
+    false
+   ]
+  ],
+  "state": [
+   77,
+   99,
+   "cur2",
+   "ext:2",
+   "wss://otro/",
+   "",
+   1500,
+   true
+  ]
+ },
+ {
+  "op": "feed",
+  "name": "feed",
+  "body": {
+   "status_code": 0,
+   "data": [
+    {
+     "type": 1,
+     "data": {
+      "id_str": "1",
+      "title": "Sala 1 ñ",
+      "user_count": 100,
+      "like_count": 5000000001,
+      "status": 2,
+      "cover": {
+       "url_list": [
+        "https://c/1"
+       ]
+      },
+      "hashtag": {
+       "title": "Juegos"
+      },
+      "stream_url": {
+       "live_core_sdk_data": {
+        "pull_data": {
+         "stream_data": "{\"data\": {\"origin\": {\"main\": {\"flv\": \"o\", \"sdk_params\": \"{\\\"resolution\\\": \\\"1920x1080\\\", \\\"VCodec\\\": \\\"h264\\\", \\\"vbitrate\\\": 1}\"}}, \"uhd_60\": {\"main\": {\"flv\": \"u6\", \"sdk_params\": \"{\\\"resolution\\\": \\\"1920x1080\\\", \\\"VCodec\\\": \\\"h264\\\", \\\"vbitrate\\\": 1}\"}}, \"hd\": {\"main\": {\"flv\": \"h\", \"sdk_params\": \"{\\\"resolution\\\": \\\"1280x720\\\", \\\"VCodec\\\": \\\"h264\\\", \\\"vbitrate\\\": 1}\"}}, \"sd\": {\"main\": {\"flv\": \"s\", \"sdk_params\": \"{\\\"resolution\\\": \\\"960x540\\\", \\\"VCodec\\\": \\\"h264\\\", \\\"vbitrate\\\": 1}\"}}, \"ld\": {\"main\": {\"flv\": \"l\", \"sdk_params\": \"{\\\"resolution\\\": \\\"640x360\\\", \\\"VCodec\\\": \\\"h264\\\", \\\"vbitrate\\\": 1}\"}}}}"
+        }
+       }
+      },
+      "owner": {
+       "id_str": "41",
+       "display_id": "u1",
+       "nickname": "N1",
+       "sec_uid": "S1",
+       "avatar_thumb": {
+        "url_list": [
+         "https://a/1"
+        ]
+       },
+       "follow_info": {
+        "follow_status": 1
+       }
+      }
+     }
+    },
+    {
+     "type": 1,
+     "data": {
+      "id_str": "2",
+      "title": "Sala 2 ñ",
+      "user_count": 200,
+      "like_count": 5000000002,
+      "status": 2,
+      "cover": {
+       "url_list": [
+        "https://c/2"
+       ]
+      },
+      "hashtag": {
+       "title": "Juegos"
+      },
+      "stream_url": {
+       "live_core_sdk_data": {
+        "pull_data": {
+         "stream_data": "{\"data\": {\"origin\": {\"main\": {\"flv\": \"o\", \"sdk_params\": \"{\\\"resolution\\\": \\\"1080x1920\\\", \\\"VCodec\\\": \\\"h265\\\", \\\"vbitrate\\\": 1}\"}}, \"uhd\": {\"main\": {\"flv\": \"u\", \"sdk_params\": \"{\\\"resolution\\\": \\\"1080x1920\\\", \\\"VCodec\\\": \\\"h264\\\", \\\"vbitrate\\\": 1}\"}}, \"sd\": {\"main\": {\"flv\": \"s\", \"sdk_params\": \"{\\\"resolution\\\": \\\"540x960\\\", \\\"VCodec\\\": \\\"h264\\\", \\\"vbitrate\\\": 1}\"}}, \"ao\": {\"main\": {\"flv\": \"a\"}}}}"
+        }
+       }
+      },
+      "owner": {
+       "id_str": "42",
+       "display_id": "u2",
+       "nickname": "N2",
+       "sec_uid": "S2",
+       "avatar_thumb": {
+        "url_list": [
+         "https://a/2"
+        ]
+       },
+       "follow_info": {
+        "follow_status": 2
+       }
+      }
+     }
+    },
+    {
+     "type": 1,
+     "data": {
+      "id_str": "3",
+      "title": "Sala 3 ñ",
+      "user_count": 300,
+      "like_count": 5000000003,
+      "status": 2,
+      "cover": {
+       "url_list": [
+        "https://c/3"
+       ]
+      },
+      "hashtag": {
+       "title": "Juegos"
+      },
+      "stream_url": {
+       "live_core_sdk_data": {
+        "pull_data": {
+         "stream_data": "{\"data\": {\"origin\": {\"main\": {\"flv\": \"o\", \"sdk_params\": \"{\\\"resolution\\\": \\\"1080x1920\\\", \\\"VCodec\\\": \\\"bytevc1\\\", \\\"vbitrate\\\": 1}\"}}, \"ao\": {\"main\": {\"flv\": \"a\", \"sdk_params\": \"{}\"}}}}"
+        }
+       },
+       "stream_size_width": 1280,
+       "stream_size_height": 720
+      },
+      "owner": {
+       "id_str": "43",
+       "display_id": "u3",
+       "nickname": "N3",
+       "sec_uid": "S3",
+       "avatar_thumb": {
+        "url_list": [
+         "https://a/3"
+        ]
+       },
+       "follow_info": {
+        "follow_status": 3
+       }
+      }
+     }
+    },
+    {
+     "type": 1,
+     "data": {
+      "id_str": "4",
+      "title": "Sala 4 ñ",
+      "user_count": 400,
+      "like_count": 5000000004,
+      "status": 2,
+      "cover": {
+       "url_list": [
+        "https://c/4"
+       ]
+      },
+      "hashtag": {
+       "title": "Juegos"
+      },
+      "stream_url": {
+       "flv_pull_url": {
+        "HD1": "x1",
+        "SD2": "x2",
+        "FULL_HD1": "x0"
+       }
+      },
+      "owner": {
+       "id_str": "44",
+       "display_id": "u4",
+       "nickname": "N4",
+       "sec_uid": "S4",
+       "avatar_thumb": {
+        "url_list": [
+         "https://a/4"
+        ]
+       },
+       "follow_info": {
+        "follow_status": 0
+       }
+      }
+     }
+    },
+    {
+     "type": 1,
+     "data": {
+      "id_str": "5",
+      "title": "Sala 5 ñ",
+      "user_count": 500,
+      "like_count": 5000000005,
+      "status": 2,
+      "cover": {
+       "url_list": [
+        "https://c/5"
+       ]
+      },
+      "hashtag": {
+       "title": "Juegos"
+      },
+      "stream_url": {
+       "live_core_sdk_data": {
+        "pull_data": {
+         "stream_data": "{\"data\": {\"ld\": {\"main\": {\"flv\": \"l\", \"sdk_params\": \"no es json\"}}}}"
+        }
+       }
+      },
+      "owner": {
+       "id_str": "45",
+       "display_id": "u5",
+       "nickname": "N5",
+       "sec_uid": "S5",
+       "avatar_thumb": {
+        "url_list": [
+         "https://a/5"
+        ]
+       },
+       "follow_info": {
+        "follow_status": 1
+       }
+      }
+     }
+    },
+    {
+     "type": 1,
+     "data": {
+      "id_str": "6",
+      "title": "Sala 6 ñ",
+      "user_count": 600,
+      "like_count": 5000000006,
+      "status": 2,
+      "cover": {
+       "url_list": [
+        "https://c/6"
+       ]
+      },
+      "hashtag": {
+       "title": "Juegos"
+      },
+      "stream_url": {
+       "live_core_sdk_data": {
+        "pull_data": {
+         "stream_data": "{\"data\": {\"hd_60\": {\"main\": {\"flv\": \"l\", \"sdk_params\": \"{\\\"resolution\\\": \\\"raro\\\", \\\"VCodec\\\": \\\"h264\\\", \\\"vbitrate\\\": 1}\"}}}}"
+        }
+       }
+      },
+      "owner": {
+       "id_str": "46",
+       "display_id": "u6",
+       "nickname": "N6",
+       "sec_uid": "S6",
+       "avatar_thumb": {
+        "url_list": [
+         "https://a/6"
+        ]
+       },
+       "follow_info": {
+        "follow_status": 2
+       }
+      }
+     }
+    },
+    {
+     "type": 1,
+     "data": {
+      "id_str": "7",
+      "title": "Sala 7 ñ",
+      "user_count": 700,
+      "like_count": 5000000007,
+      "status": 2,
+      "cover": {
+       "url_list": [
+        "https://c/7"
+       ]
+      },
+      "hashtag": {
+       "title": "Juegos"
+      },
+      "stream_url": {},
+      "owner": {
+       "id_str": "47",
+       "display_id": "u7",
+       "nickname": "N7",
+       "sec_uid": "S7",
+       "avatar_thumb": {
+        "url_list": [
+         "https://a/7"
+        ]
+       },
+       "follow_info": {
+        "follow_status": 3
+       }
+      }
+     }
+    },
+    {
+     "type": 2,
+     "data": {}
+    },
+    {
+     "type": 1,
+     "data": {
+      "id_str": "",
+      "title": "Sala 8 ñ",
+      "user_count": 800,
+      "like_count": 5000000008,
+      "status": 2,
+      "cover": {
+       "url_list": [
+        "https://c/8"
+       ]
+      },
+      "hashtag": {
+       "title": "Juegos"
+      },
+      "stream_url": {
+       "live_core_sdk_data": {
+        "pull_data": {
+         "stream_data": "{\"data\": {\"hd\": {\"main\": {\"flv\": \"z\"}}}}"
+        }
+       }
+      },
+      "owner": {
+       "id_str": "48",
+       "display_id": "u8",
+       "nickname": "N8",
+       "sec_uid": "S8",
+       "avatar_thumb": {
+        "url_list": [
+         "https://a/8"
+        ]
+       },
+       "follow_info": {
+        "follow_status": 0
+       }
+      },
+      "id": 123456789
+     }
+    },
+    {
+     "type": 1,
+     "data": {
+      "id_str": "",
+      "title": "Sala 9 ñ",
+      "user_count": 900,
+      "like_count": 5000000009,
+      "status": 2,
+      "cover": {
+       "url_list": [
+        "https://c/9"
+       ]
+      },
+      "hashtag": {
+       "title": "Juegos"
+      },
+      "stream_url": {
+       "live_core_sdk_data": {
+        "pull_data": {
+         "stream_data": "{\"data\": {\"sd\": {\"main\": {\"flv\": \"z\"}}}}"
+        }
+       }
+      },
+      "owner": {
+       "id_str": "49",
+       "display_id": "u9",
+       "nickname": "N9",
+       "sec_uid": "S9",
+       "avatar_thumb": {
+        "url_list": [
+         "https://a/9"
+        ]
+       },
+       "follow_info": {
+        "follow_status": 1
+       }
+      }
+     }
+    }
+   ],
+   "extra": {
+    "max_time": 1766700000999,
+    "has_more": true
+   }
+  },
+  "request": "https://webcast.tiktok.com/webcast/feed/?WebIdLastTime=&aid=1988&app_language=es&app_name=tiktok_web&browser_language=es-419&browser_name=Mozilla&browser_online=true&browser_platform=Win32&browser_version=5.0%20%28Windows%20NT%2010.0%3B%20Win64%3B%20x64%29%20AppleWebKit%2F537.36%20%28KHTML%2C%20like%20Gecko%29%20Chrome%2F150.0.0.0%20Safari%2F537.36&channel=tiktok_web&channel_id=87&content_type=0&cookie_enabled=true&cpu_number=12&data_collection_enabled=true&device_id=&device_platform=web_pc&device_type=web_h264&focus_state=true&from_page=&history_len=2&is_fullscreen=false&is_non_personalized=0&is_page_visible=true&max_time=0&odinId=&os=windows&priority_region=CO&referer=&region=CO&related_live_tag=Tom%20%26%20Jerry&req_from=rf&screen_height=1080&screen_width=1920&tz_name=America%2FBogota&user_is_login=false&verifyFp=&webcast_language=es&msToken=",
+  "sent": [],
+  "signals": [
+   [
+    "feed",
+    "k",
+    [
+     {
+      "cover": "https://c/1",
+      "hashtag": "Juegos",
+      "id": "1",
+      "kind": "live",
+      "landscape": true,
+      "likes": 5000000001,
+      "owner": {
+       "avatar": "https://a/1",
+       "following": true,
+       "id": "41",
+       "nickname": "N1",
+       "secUid": "S1",
+       "username": "u1"
+      },
+      "previewStream": 4,
+      "status": 2,
+      "stream": 2,
+      "streams": [
+       {
+        "codec": "h264",
+        "height": 1080,
+        "key": "origin",
+        "label": "Original",
+        "url": "o"
+       },
+       {
+        "codec": "h264",
+        "height": 1080,
+        "key": "uhd_60",
+        "label": "1080p60",
+        "url": "u6"
+       },
+       {
+        "codec": "h264",
+        "height": 720,
+        "key": "hd",
+        "label": "720p",
+        "url": "h"
+       },
+       {
+        "codec": "h264",
+        "height": 540,
+        "key": "sd",
+        "label": "540p",
+        "url": "s"
+       },
+       {
+        "codec": "h264",
+        "height": 360,
+        "key": "ld",
+        "label": "360p",
+        "url": "l"
+       }
+      ],
+      "title": "Sala 1 ñ",
+      "viewers": 100
+     },
+     {
+      "cover": "https://c/2",
+      "hashtag": "Juegos",
+      "id": "2",
+      "kind": "live",
+      "landscape": false,
+      "likes": 5000000002,
+      "owner": {
+       "avatar": "https://a/2",
+       "following": true,
+       "id": "42",
+       "nickname": "N2",
+       "secUid": "S2",
+       "username": "u2"
+      },
+      "previewStream": 1,
+      "status": 2,
+      "stream": 0,
+      "streams": [
+       {
+        "codec": "h264",
+        "height": 1080,
+        "key": "uhd",
+        "label": "1080p",
+        "url": "u"
+       },
+       {
+        "codec": "h264",
+        "height": 540,
+        "key": "sd",
+        "label": "540p",
+        "url": "s"
+       }
+      ],
+      "title": "Sala 2 ñ",
+      "viewers": 200
+     },
+     {
+      "cover": "https://c/3",
+      "hashtag": "Juegos",
+      "id": "3",
+      "kind": "live",
+      "landscape": true,
+      "likes": 5000000003,
+      "owner": {
+       "avatar": "https://a/3",
+       "following": true,
+       "id": "43",
+       "nickname": "N3",
+       "secUid": "S3",
+       "username": "u3"
+      },
+      "previewStream": 0,
+      "status": 2,
+      "stream": 0,
+      "streams": [
+       {
+        "codec": "aac",
+        "height": 0,
+        "key": "ao",
+        "label": "Solo audio",
+        "url": "a"
+       }
+      ],
+      "title": "Sala 3 ñ",
+      "viewers": 300
+     },
+     {
+      "cover": "https://c/4",
+      "hashtag": "Juegos",
+      "id": "4",
+      "kind": "live",
+      "landscape": false,
+      "likes": 5000000004,
+      "owner": {
+       "avatar": "https://a/4",
+       "following": false,
+       "id": "44",
+       "nickname": "N4",
+       "secUid": "S4",
+       "username": "u4"
+      },
+      "previewStream": 1,
+      "status": 2,
+      "stream": 1,
+      "streams": [
+       {
+        "height": 0,
+        "key": "FULL_HD1",
+        "label": "FULL_HD1",
+        "url": "x0"
+       },
+       {
+        "height": 0,
+        "key": "HD1",
+        "label": "HD1",
+        "url": "x1"
+       },
+       {
+        "height": 0,
+        "key": "SD2",
+        "label": "SD2",
+        "url": "x2"
+       }
+      ],
+      "title": "Sala 4 ñ",
+      "viewers": 400
+     },
+     {
+      "cover": "https://c/5",
+      "hashtag": "Juegos",
+      "id": "5",
+      "kind": "live",
+      "landscape": false,
+      "likes": 5000000005,
+      "owner": {
+       "avatar": "https://a/5",
+       "following": true,
+       "id": "45",
+       "nickname": "N5",
+       "secUid": "S5",
+       "username": "u5"
+      },
+      "previewStream": 0,
+      "status": 2,
+      "stream": 0,
+      "streams": [
+       {
+        "codec": "",
+        "height": 0,
+        "key": "ld",
+        "label": "LD",
+        "url": "l"
+       }
+      ],
+      "title": "Sala 5 ñ",
+      "viewers": 500
+     },
+     {
+      "cover": "https://c/6",
+      "hashtag": "Juegos",
+      "id": "6",
+      "kind": "live",
+      "landscape": false,
+      "likes": 5000000006,
+      "owner": {
+       "avatar": "https://a/6",
+       "following": true,
+       "id": "46",
+       "nickname": "N6",
+       "secUid": "S6",
+       "username": "u6"
+      },
+      "previewStream": 0,
+      "status": 2,
+      "stream": 0,
+      "streams": [
+       {
+        "codec": "h264",
+        "height": 0,
+        "key": "hd_60",
+        "label": "HD_60",
+        "url": "l"
+       }
+      ],
+      "title": "Sala 6 ñ",
+      "viewers": 600
+     },
+     {
+      "cover": "https://c/8",
+      "hashtag": "Juegos",
+      "id": "123456789",
+      "kind": "live",
+      "landscape": false,
+      "likes": 5000000008,
+      "owner": {
+       "avatar": "https://a/8",
+       "following": false,
+       "id": "48",
+       "nickname": "N8",
+       "secUid": "S8",
+       "username": "u8"
+      },
+      "previewStream": 0,
+      "status": 2,
+      "stream": 0,
+      "streams": [
+       {
+        "codec": "",
+        "height": 0,
+        "key": "hd",
+        "label": "HD",
+        "url": "z"
+       }
+      ],
+      "title": "Sala 8 ñ",
+      "viewers": 800
+     }
+    ],
+    "1766700000999",
+    true
+   ]
+  ],
+  "state": [
+   77,
+   99,
+   "cur2",
+   "ext:2",
+   "wss://otro/",
+   "",
+   1500,
+   true
+  ]
+ },
+ {
+  "op": "feed",
+  "name": "feed_sin_has_more",
+  "body": {
+   "status_code": 0,
+   "data": [
+    {
+     "type": 1,
+     "data": {
+      "id_str": "1",
+      "title": "Sala 1 ñ",
+      "user_count": 100,
+      "like_count": 5000000001,
+      "status": 2,
+      "cover": {
+       "url_list": [
+        "https://c/1"
+       ]
+      },
+      "hashtag": {
+       "title": "Juegos"
+      },
+      "stream_url": {
+       "live_core_sdk_data": {
+        "pull_data": {
+         "stream_data": "{\"data\": {\"origin\": {\"main\": {\"flv\": \"o\", \"sdk_params\": \"{\\\"resolution\\\": \\\"1920x1080\\\", \\\"VCodec\\\": \\\"h264\\\", \\\"vbitrate\\\": 1}\"}}, \"uhd_60\": {\"main\": {\"flv\": \"u6\", \"sdk_params\": \"{\\\"resolution\\\": \\\"1920x1080\\\", \\\"VCodec\\\": \\\"h264\\\", \\\"vbitrate\\\": 1}\"}}, \"hd\": {\"main\": {\"flv\": \"h\", \"sdk_params\": \"{\\\"resolution\\\": \\\"1280x720\\\", \\\"VCodec\\\": \\\"h264\\\", \\\"vbitrate\\\": 1}\"}}, \"sd\": {\"main\": {\"flv\": \"s\", \"sdk_params\": \"{\\\"resolution\\\": \\\"960x540\\\", \\\"VCodec\\\": \\\"h264\\\", \\\"vbitrate\\\": 1}\"}}, \"ld\": {\"main\": {\"flv\": \"l\", \"sdk_params\": \"{\\\"resolution\\\": \\\"640x360\\\", \\\"VCodec\\\": \\\"h264\\\", \\\"vbitrate\\\": 1}\"}}}}"
+        }
+       }
+      },
+      "owner": {
+       "id_str": "41",
+       "display_id": "u1",
+       "nickname": "N1",
+       "sec_uid": "S1",
+       "avatar_thumb": {
+        "url_list": [
+         "https://a/1"
+        ]
+       },
+       "follow_info": {
+        "follow_status": 1
+       }
+      }
+     }
+    }
+   ],
+   "extra": {}
+  },
+  "request": "https://webcast.tiktok.com/webcast/feed/?WebIdLastTime=&aid=1988&app_language=es&app_name=tiktok_web&browser_language=es-419&browser_name=Mozilla&browser_online=true&browser_platform=Win32&browser_version=5.0%20%28Windows%20NT%2010.0%3B%20Win64%3B%20x64%29%20AppleWebKit%2F537.36%20%28KHTML%2C%20like%20Gecko%29%20Chrome%2F150.0.0.0%20Safari%2F537.36&channel=tiktok_web&channel_id=87&content_type=0&cookie_enabled=true&cpu_number=12&data_collection_enabled=true&device_id=&device_platform=web_pc&device_type=web_h264&focus_state=true&from_page=&history_len=2&is_fullscreen=false&is_non_personalized=0&is_page_visible=true&max_time=0&odinId=&os=windows&priority_region=CO&referer=&region=CO&related_live_tag=Tom%20%26%20Jerry&req_from=rf&screen_height=1080&screen_width=1920&tz_name=America%2FBogota&user_is_login=false&verifyFp=&webcast_language=es&msToken=",
+  "sent": [],
+  "signals": [
+   [
+    "feed",
+    "k",
+    [
+     {
+      "cover": "https://c/1",
+      "hashtag": "Juegos",
+      "id": "1",
+      "kind": "live",
+      "landscape": true,
+      "likes": 5000000001,
+      "owner": {
+       "avatar": "https://a/1",
+       "following": true,
+       "id": "41",
+       "nickname": "N1",
+       "secUid": "S1",
+       "username": "u1"
+      },
+      "previewStream": 4,
+      "status": 2,
+      "stream": 2,
+      "streams": [
+       {
+        "codec": "h264",
+        "height": 1080,
+        "key": "origin",
+        "label": "Original",
+        "url": "o"
+       },
+       {
+        "codec": "h264",
+        "height": 1080,
+        "key": "uhd_60",
+        "label": "1080p60",
+        "url": "u6"
+       },
+       {
+        "codec": "h264",
+        "height": 720,
+        "key": "hd",
+        "label": "720p",
+        "url": "h"
+       },
+       {
+        "codec": "h264",
+        "height": 540,
+        "key": "sd",
+        "label": "540p",
+        "url": "s"
+       },
+       {
+        "codec": "h264",
+        "height": 360,
+        "key": "ld",
+        "label": "360p",
+        "url": "l"
+       }
+      ],
+      "title": "Sala 1 ñ",
+      "viewers": 100
+     }
+    ],
+    "0",
+    true
+   ]
+  ],
+  "state": [
+   77,
+   99,
+   "cur2",
+   "ext:2",
+   "wss://otro/",
+   "",
+   1500,
+   true
+  ]
+ },
+ {
+  "op": "feed",
+  "name": "feed_vacio",
+  "body": {
+   "status_code": 0,
+   "data": [],
+   "extra": {
+    "has_more": true,
+    "max_time": 5
+   }
+  },
+  "request": "https://webcast.tiktok.com/webcast/feed/?WebIdLastTime=&aid=1988&app_language=es&app_name=tiktok_web&browser_language=es-419&browser_name=Mozilla&browser_online=true&browser_platform=Win32&browser_version=5.0%20%28Windows%20NT%2010.0%3B%20Win64%3B%20x64%29%20AppleWebKit%2F537.36%20%28KHTML%2C%20like%20Gecko%29%20Chrome%2F150.0.0.0%20Safari%2F537.36&channel=tiktok_web&channel_id=87&content_type=0&cookie_enabled=true&cpu_number=12&data_collection_enabled=true&device_id=&device_platform=web_pc&device_type=web_h264&focus_state=true&from_page=&history_len=2&is_fullscreen=false&is_non_personalized=0&is_page_visible=true&max_time=0&odinId=&os=windows&priority_region=CO&referer=&region=CO&related_live_tag=Tom%20%26%20Jerry&req_from=rf&screen_height=1080&screen_width=1920&tz_name=America%2FBogota&user_is_login=false&verifyFp=&webcast_language=es&msToken=",
+  "sent": [],
+  "signals": [
+   [
+    "feed",
+    "k",
+    [],
+    "5",
+    false
+   ]
+  ],
+  "state": [
+   77,
+   99,
+   "cur2",
+   "ext:2",
+   "wss://otro/",
+   "",
+   1500,
+   true
+  ]
+ },
+ {
+  "op": "feed",
+  "name": "feed_error",
+  "body": {
+   "status_code": 20003,
+   "data": {
+    "prompts": "Inicia sesión"
+   },
+   "status_msg": "x"
+  },
+  "request": "https://webcast.tiktok.com/webcast/feed/?WebIdLastTime=&aid=1988&app_language=es&app_name=tiktok_web&browser_language=es-419&browser_name=Mozilla&browser_online=true&browser_platform=Win32&browser_version=5.0%20%28Windows%20NT%2010.0%3B%20Win64%3B%20x64%29%20AppleWebKit%2F537.36%20%28KHTML%2C%20like%20Gecko%29%20Chrome%2F150.0.0.0%20Safari%2F537.36&channel=tiktok_web&channel_id=87&content_type=0&cookie_enabled=true&cpu_number=12&data_collection_enabled=true&device_id=&device_platform=web_pc&device_type=web_h264&focus_state=true&from_page=&history_len=2&is_fullscreen=false&is_non_personalized=0&is_page_visible=true&max_time=0&odinId=&os=windows&priority_region=CO&referer=&region=CO&related_live_tag=Tom%20%26%20Jerry&req_from=rf&screen_height=1080&screen_width=1920&tz_name=America%2FBogota&user_is_login=false&verifyFp=&webcast_language=es&msToken=",
+  "sent": [],
+  "signals": [
+   [
+    "feedError",
+    "k",
+    "Inicia sesión"
+   ]
+  ],
+  "state": [
+   77,
+   99,
+   "cur2",
+   "ext:2",
+   "wss://otro/",
+   "",
+   1500,
+   true
+  ]
+ },
+ {
+  "op": "feed",
+  "name": "feed_error_sin_texto",
+  "body": {
+   "status_code": 10011
+  },
+  "request": "https://webcast.tiktok.com/webcast/feed/?WebIdLastTime=&aid=1988&app_language=es&app_name=tiktok_web&browser_language=es-419&browser_name=Mozilla&browser_online=true&browser_platform=Win32&browser_version=5.0%20%28Windows%20NT%2010.0%3B%20Win64%3B%20x64%29%20AppleWebKit%2F537.36%20%28KHTML%2C%20like%20Gecko%29%20Chrome%2F150.0.0.0%20Safari%2F537.36&channel=tiktok_web&channel_id=87&content_type=0&cookie_enabled=true&cpu_number=12&data_collection_enabled=true&device_id=&device_platform=web_pc&device_type=web_h264&focus_state=true&from_page=&history_len=2&is_fullscreen=false&is_non_personalized=0&is_page_visible=true&max_time=0&odinId=&os=windows&priority_region=CO&referer=&region=CO&related_live_tag=Tom%20%26%20Jerry&req_from=rf&screen_height=1080&screen_width=1920&tz_name=America%2FBogota&user_is_login=false&verifyFp=&webcast_language=es&msToken=",
+  "sent": [],
+  "signals": [
+   [
+    "feedError",
+    "k",
+    "Error 10011 de TikTok"
+   ]
+  ],
+  "state": [
+   77,
+   99,
+   "cur2",
+   "ext:2",
+   "wss://otro/",
+   "",
+   1500,
+   true
+  ]
+ },
+ {
+  "op": "feed",
+  "name": "feed_no_json",
+  "body": "<html>",
+  "request": "https://webcast.tiktok.com/webcast/feed/?WebIdLastTime=&aid=1988&app_language=es&app_name=tiktok_web&browser_language=es-419&browser_name=Mozilla&browser_online=true&browser_platform=Win32&browser_version=5.0%20%28Windows%20NT%2010.0%3B%20Win64%3B%20x64%29%20AppleWebKit%2F537.36%20%28KHTML%2C%20like%20Gecko%29%20Chrome%2F150.0.0.0%20Safari%2F537.36&channel=tiktok_web&channel_id=87&content_type=0&cookie_enabled=true&cpu_number=12&data_collection_enabled=true&device_id=&device_platform=web_pc&device_type=web_h264&focus_state=true&from_page=&history_len=2&is_fullscreen=false&is_non_personalized=0&is_page_visible=true&max_time=0&odinId=&os=windows&priority_region=CO&referer=&region=CO&related_live_tag=Tom%20%26%20Jerry&req_from=rf&screen_height=1080&screen_width=1920&tz_name=America%2FBogota&user_is_login=false&verifyFp=&webcast_language=es&msToken=",
+  "sent": [],
+  "signals": [
+   [
+    "feedError",
+    "k",
+    "Respuesta vacía de TikTok"
+   ]
+  ],
+  "state": [
+   77,
+   99,
+   "cur2",
+   "ext:2",
+   "wss://otro/",
+   "",
+   1500,
+   true
+  ]
+ },
+ {
+  "op": "categories",
+  "name": "categorias",
+  "body": {
+   "status_code": 0,
+   "data": [
+    {
+     "tab_name": "Gaming",
+     "tab_type": "gaming",
+     "is_not_show_tab": true,
+     "sub_tabs": [
+      {
+       "tab_name": "Fortnite",
+       "tab_type": "Fortnite",
+       "cover_url": "c",
+       "viewer_count": 9,
+       "rank_type": "hot_game"
+      },
+      {
+       "tab_name": "Charla",
+       "tab_type": "chat",
+       "rank_type": "x"
+      }
+     ]
+    },
+    {
+     "tab_name": "Nada"
+    }
+   ]
+  },
+  "request": "https://webcast.tiktok.com/webcast/feed/drawer_tabs/?WebIdLastTime=&aid=1988&app_language=es&app_name=tiktok_web&browser_language=es-419&browser_name=Mozilla&browser_online=true&browser_platform=Win32&browser_version=5.0%20%28Windows%20NT%2010.0%3B%20Win64%3B%20x64%29%20AppleWebKit%2F537.36%20%28KHTML%2C%20like%20Gecko%29%20Chrome%2F150.0.0.0%20Safari%2F537.36&channel=tiktok_web&cookie_enabled=true&data_collection_enabled=true&device_id=&device_platform=web_pc&device_type=web_h264&focus_state=true&from_page=user&history_len=2&is_fullscreen=false&is_page_visible=true&odinId=&os=windows&priority_region=CO&referer=&region=CO&scene=1&screen_height=1080&screen_width=1920&tz_name=America%2FBogota&user_is_login=false&verifyFp=&webcast_language=es&msToken=",
+  "sent": [],
+  "signals": [
+   [
+    "categories",
+    1,
+    [
+     {
+      "hidden": true,
+      "items": [
+       {
+        "cover": "c",
+        "game": true,
+        "name": "Fortnite",
+        "tag": "Fortnite",
+        "viewers": 9
+       },
+       {
+        "cover": "",
+        "game": false,
+        "name": "Charla",
+        "tag": "chat",
+        "viewers": 0
+       }
+      ],
+      "name": "Gaming",
+      "type": "gaming"
+     },
+     {
+      "hidden": false,
+      "items": [],
+      "name": "Nada",
+      "type": ""
+     }
+    ]
+   ]
+  ],
+  "state": [
+   77,
+   99,
+   "cur2",
+   "ext:2",
+   "wss://otro/",
+   "",
+   1500,
+   true
+  ]
+ },
+ {
+  "op": "card",
+  "name": "tarjeta",
+  "body": {
+   "status_code": 0,
+   "data": {
+    "id_str": "99",
+    "display_id": "z",
+    "nickname": "Z",
+    "avatar_thumb": {
+     "url_list": [
+      "av"
+     ]
+    },
+    "bio_description": "bio\n2",
+    "verified": true,
+    "follow_info": {
+     "follower_count": 12345678901,
+     "following_count": 0
+    },
+    "author_stats": {
+     "video_total_favorite_count": 7
+    },
+    "badge_list": [
+     {
+      "scene_type": 8,
+      "combine": {
+       "icon": {
+        "url_list": [
+         "i"
+        ]
+       },
+       "str": "21",
+       "background": {
+        "background_color_code": "#99AABBCC"
+       }
+      },
+      "privilege_log_extra": {
+       "level": "21"
+      }
+     },
+     {
+      "scene_type": 1
+     }
+    ]
+   }
+  },
+  "request": "https://webcast.tiktok.com/webcast/user/?WebIdLastTime=&aid=1988&app_language=es&app_name=tiktok_web&browser_language=es-419&browser_name=Mozilla&browser_online=true&browser_platform=Win32&browser_version=5.0%20%28Windows%20NT%2010.0%3B%20Win64%3B%20x64%29%20AppleWebKit%2F537.36%20%28KHTML%2C%20like%20Gecko%29%20Chrome%2F150.0.0.0%20Safari%2F537.36&channel=tiktok_web&cookie_enabled=true&current_room_id=7600000000000000001&data_collection_enabled=true&device_id=&device_platform=web_pc&device_type=web_h264&focus_state=true&from_page=user&history_len=2&is_fullscreen=false&is_page_visible=true&odinId=&os=windows&owner_user_id=&priority_region=CO&referer=&region=CO&request_from=profile_card_v2&screen_height=1080&screen_width=1920&target_uid=99&tz_name=America%2FBogota&user_is_login=false&verifyFp=&webcast_language=es&msToken=",
+  "sent": [],
+  "signals": [
+   [
+    "card",
+    "99",
+    {
+     "avatar": "av",
+     "badges": [
+      {
+       "color": "#99AABBCC",
+       "icon": "i",
+       "level": "21",
+       "scene": 8,
+       "text": "21"
+      }
+     ],
+     "bio": "bio\n2",
+     "followers": 12345678901,
+     "following": 0,
+     "id": "99",
+     "likes": 7,
+     "nickname": "Z",
+     "username": "z",
+     "verified": true
+    },
+    ""
+   ]
+  ],
+  "state": [
+   77,
+   99,
+   "cur2",
+   "ext:2",
+   "wss://otro/",
+   "",
+   1500,
+   true
+  ]
+ },
+ {
+  "op": "card",
+  "name": "tarjeta_minima",
+  "body": {
+   "status_code": 0,
+   "data": {}
+  },
+  "request": "https://webcast.tiktok.com/webcast/user/?WebIdLastTime=&aid=1988&app_language=es&app_name=tiktok_web&browser_language=es-419&browser_name=Mozilla&browser_online=true&browser_platform=Win32&browser_version=5.0%20%28Windows%20NT%2010.0%3B%20Win64%3B%20x64%29%20AppleWebKit%2F537.36%20%28KHTML%2C%20like%20Gecko%29%20Chrome%2F150.0.0.0%20Safari%2F537.36&channel=tiktok_web&cookie_enabled=true&current_room_id=7600000000000000001&data_collection_enabled=true&device_id=&device_platform=web_pc&device_type=web_h264&focus_state=true&from_page=user&history_len=2&is_fullscreen=false&is_page_visible=true&odinId=&os=windows&owner_user_id=&priority_region=CO&referer=&region=CO&request_from=profile_card_v2&screen_height=1080&screen_width=1920&target_uid=99&tz_name=America%2FBogota&user_is_login=false&verifyFp=&webcast_language=es&msToken=",
+  "sent": [],
+  "signals": [
+   [
+    "card",
+    "99",
+    {
+     "avatar": "",
+     "badges": [],
+     "bio": "",
+     "followers": -1,
+     "following": -1,
+     "id": "",
+     "likes": -1,
+     "nickname": "",
+     "username": "",
+     "verified": false
+    },
+    ""
+   ]
+  ],
+  "state": [
+   77,
+   99,
+   "cur2",
+   "ext:2",
+   "wss://otro/",
+   "",
+   1500,
+   true
+  ]
+ },
+ {
+  "op": "card",
+  "name": "tarjeta_error",
+  "body": {
+   "status_code": 4,
+   "data": {
+    "message": "No existe"
+   }
+  },
+  "request": "https://webcast.tiktok.com/webcast/user/?WebIdLastTime=&aid=1988&app_language=es&app_name=tiktok_web&browser_language=es-419&browser_name=Mozilla&browser_online=true&browser_platform=Win32&browser_version=5.0%20%28Windows%20NT%2010.0%3B%20Win64%3B%20x64%29%20AppleWebKit%2F537.36%20%28KHTML%2C%20like%20Gecko%29%20Chrome%2F150.0.0.0%20Safari%2F537.36&channel=tiktok_web&cookie_enabled=true&current_room_id=7600000000000000001&data_collection_enabled=true&device_id=&device_platform=web_pc&device_type=web_h264&focus_state=true&from_page=user&history_len=2&is_fullscreen=false&is_page_visible=true&odinId=&os=windows&owner_user_id=&priority_region=CO&referer=&region=CO&request_from=profile_card_v2&screen_height=1080&screen_width=1920&target_uid=99&tz_name=America%2FBogota&user_is_login=false&verifyFp=&webcast_language=es&msToken=",
+  "sent": [],
+  "signals": [
+   [
+    "card",
+    "99",
+    {},
+    "No existe"
+   ]
+  ],
+  "state": [
+   77,
+   99,
+   "cur2",
+   "ext:2",
+   "wss://otro/",
+   "",
+   1500,
+   true
+  ]
+ },
+ {
+  "op": "creator",
+  "name": "creador",
+  "body": {
+   "status_code": 0,
+   "data": {
+    "subscribe_info": {
+     "qualification": true
+    }
+   }
+  },
+  "request": "https://webcast.tiktok.com/webcast/user/?WebIdLastTime=&aid=1988&anchor_id=7&app_language=es&app_name=tiktok_web&browser_language=es-419&browser_name=Mozilla&browser_online=true&browser_platform=Win32&browser_version=5.0%20%28Windows%20NT%2010.0%3B%20Win64%3B%20x64%29%20AppleWebKit%2F537.36%20%28KHTML%2C%20like%20Gecko%29%20Chrome%2F150.0.0.0%20Safari%2F537.36&channel=tiktok_web&cookie_enabled=true&data_collection_enabled=true&device_id=&device_platform=web_pc&device_type=web_h264&focus_state=true&from_page=user&history_len=2&is_fullscreen=false&is_page_visible=true&odinId=&os=windows&priority_region=CO&referer=&region=CO&screen_height=1080&screen_width=1920&sec_target_uid=sec%3D&target_uid=7&tz_name=America%2FBogota&user_is_login=false&verifyFp=&webcast_language=es&msToken=",
+  "sent": [],
+  "signals": [
+   [
+    "creator",
+    "7",
+    true
+   ]
+  ],
+  "state": [
+   77,
+   99,
+   "cur2",
+   "ext:2",
+   "wss://otro/",
+   "",
+   1500,
+   true
+  ]
+ },
+ {
+  "op": "subscription",
+  "name": "suscripcion",
+  "body": {
+   "status_code": 0,
+   "data": {
+    "package_privilege_list": [
+     {
+      "package_summary": {
+       "name": "",
+       "price_info": {
+        "local_price_amount_micros": 19900000,
+        "local_currency_symbol": "$",
+        "local_currency": "USD"
+       }
+      },
+      "smb_perks_combination": [
+       {
+        "perk_list": [
+         {
+          "perk_title": "Emotes"
+         },
+         {
+          "perk_title": "Insignia"
+         },
+         {
+          "perk_title": ""
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "package_summary": {
+       "name": "Anual",
+       "price_info": {}
+      },
+      "smb_perks_combination": [
+       {
+        "perk_list": [
+         {
+          "perk_title": "Insignia"
+         },
+         {
+          "perk_title": "Chat"
+         }
+        ]
+       },
+       {
+        "perk_list": [
+         {
+          "perk_title": "Extra"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "package_summary": {
+       "name": "Oculto",
+       "is_hidden": true
+      },
+      "smb_perks_combination": [
+       {
+        "perk_list": [
+         {
+          "perk_title": "No"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "request": "https://webcast.tiktok.com/webcast/sub/privilege/get_sub_privilege_detail?WebIdLastTime=&aid=1988&anchor_id=7&app_language=es&app_name=tiktok_web&browser_language=es-419&browser_name=Mozilla&browser_online=true&browser_platform=Win32&browser_version=5.0%20%28Windows%20NT%2010.0%3B%20Win64%3B%20x64%29%20AppleWebKit%2F537.36%20%28KHTML%2C%20like%20Gecko%29%20Chrome%2F150.0.0.0%20Safari%2F537.36&channel=tiktok_web&cookie_enabled=true&data_collection_enabled=true&device_id=&device_platform=web_pc&device_type=web_h264&focus_state=true&from_page=user&history_len=2&is_fullscreen=false&is_page_visible=true&odinId=&os=windows&priority_region=CO&referer=&region=CO&screen_height=1080&screen_width=1920&sec_anchor_id=sec%3D&tz_name=America%2FBogota&user_is_login=false&verifyFp=&webcast_language=es&msToken=",
+  "sent": [],
+  "signals": [
+   [
+    "subscription",
+    "7",
+    {
+     "perks": [
+      "Emotes",
+      "Insignia",
+      "Chat",
+      "Extra"
+     ],
+     "plans": [
+      {
+       "name": "Mensual",
+       "price": "$19.90 USD"
+      },
+      {
+       "name": "Anual",
+       "price": ""
+      }
+     ]
+    },
+    ""
+   ]
+  ],
+  "state": [
+   77,
+   99,
+   "cur2",
+   "ext:2",
+   "wss://otro/",
+   "",
+   1500,
+   true
+  ]
+ },
+ {
+  "op": "userRoom",
+  "name": "sala_de_usuario",
+  "body": {
+   "data": {
+    "user": {
+     "roomId": "76",
+     "id": "5",
+     "nickname": "A",
+     "uniqueId": "ana",
+     "secUid": "S",
+     "avatarThumb": "av"
+    },
+    "liveRoom": {
+     "status": 2,
+     "title": "T",
+     "coverUrl": "cv",
+     "liveRoomStats": {
+      "userCount": 33
+     },
+     "streamData": {
+      "pull_data": {
+       "stream_data": "{\"data\": {\"hd\": {\"main\": {\"flv\": \"h\", \"sdk_params\": \"{\\\"resolution\\\": \\\"720x1280\\\", \\\"VCodec\\\": \\\"h264\\\", \\\"vbitrate\\\": 1}\"}}}}"
+      }
+     }
+    }
+   }
+  },
+  "request": "https://www.tiktok.com/api-live/user/room?WebIdLastTime=&aid=1988&app_language=es&app_name=tiktok_web&browser_language=es-419&browser_name=Mozilla&browser_online=true&browser_platform=Win32&browser_version=5.0%20%28Windows%20NT%2010.0%3B%20Win64%3B%20x64%29%20AppleWebKit%2F537.36%20%28KHTML%2C%20like%20Gecko%29%20Chrome%2F150.0.0.0%20Safari%2F537.36&channel=tiktok_web&cookie_enabled=true&data_collection_enabled=true&device_id=&device_platform=web_pc&device_type=web_h264&focus_state=true&from_page=user&history_len=2&is_fullscreen=false&is_page_visible=true&odinId=&os=windows&priority_region=CO&referer=&region=CO&screen_height=1080&screen_width=1920&sourceType=54&tz_name=America%2FBogota&uniqueId=ana&user_is_login=false&verifyFp=&webcast_language=es&msToken=",
+  "sent": [],
+  "signals": [
+   [
+    "userRoom",
+    "ana",
+    {
+     "cover": "cv",
+     "hashtag": "",
+     "id": "76",
+     "kind": "live",
+     "landscape": false,
+     "likes": 0,
+     "owner": {
+      "avatar": "av",
+      "following": false,
+      "id": "5",
+      "nickname": "A",
+      "secUid": "S",
+      "username": "ana"
+     },
+     "previewStream": 0,
+     "status": 2,
+     "stream": 0,
+     "streams": [
+      {
+       "codec": "h264",
+       "height": 720,
+       "key": "hd",
+       "label": "720p",
+       "url": "h"
+      }
+     ],
+     "title": "T",
+     "viewers": 33
+    },
+    ""
+   ]
+  ],
+  "state": [
+   77,
+   99,
+   "cur2",
+   "ext:2",
+   "wss://otro/",
+   "",
+   1500,
+   true
+  ]
+ },
+ {
+  "op": "userRoom",
+  "name": "sala_de_usuario_no",
+  "body": {
+   "data": {
+    "user": {
+     "roomId": "76"
+    },
+    "liveRoom": {
+     "status": 4
+    }
+   }
+  },
+  "request": "https://www.tiktok.com/api-live/user/room?WebIdLastTime=&aid=1988&app_language=es&app_name=tiktok_web&browser_language=es-419&browser_name=Mozilla&browser_online=true&browser_platform=Win32&browser_version=5.0%20%28Windows%20NT%2010.0%3B%20Win64%3B%20x64%29%20AppleWebKit%2F537.36%20%28KHTML%2C%20like%20Gecko%29%20Chrome%2F150.0.0.0%20Safari%2F537.36&channel=tiktok_web&cookie_enabled=true&data_collection_enabled=true&device_id=&device_platform=web_pc&device_type=web_h264&focus_state=true&from_page=user&history_len=2&is_fullscreen=false&is_page_visible=true&odinId=&os=windows&priority_region=CO&referer=&region=CO&screen_height=1080&screen_width=1920&sourceType=54&tz_name=America%2FBogota&uniqueId=ana&user_is_login=false&verifyFp=&webcast_language=es&msToken=",
+  "sent": [],
+  "signals": [
+   [
+    "userRoom",
+    "ana",
+    {},
+    "No está en vivo"
+   ]
+  ],
+  "state": [
+   77,
+   99,
+   "cur2",
+   "ext:2",
+   "wss://otro/",
+   "",
+   1500,
+   true
+  ]
+ },
+ {
+  "op": "viewers",
+  "name": "espectadores",
+  "body": {
+   "status_code": 0,
+   "data": {
+    "total": 1234,
+    "ranks": [
+     {
+      "rank": 1,
+      "score": 50,
+      "user": {
+       "id_str": "1",
+       "nickname": "A",
+       "display_id": "a",
+       "sec_uid": "s",
+       "avatar_thumb": {
+        "url_list": [
+         "x"
+        ]
+       }
+      }
+     },
+     {
+      "user": {}
+     }
+    ]
+   }
+  },
+  "request": "https://webcast.tiktok.com/webcast/ranklist/online_audience/?WebIdLastTime=&aid=1988&anchor_id=42&app_language=es&app_name=tiktok_web&browser_language=es-419&browser_name=Mozilla&browser_online=true&browser_platform=Win32&browser_version=5.0%20%28Windows%20NT%2010.0%3B%20Win64%3B%20x64%29%20AppleWebKit%2F537.36%20%28KHTML%2C%20like%20Gecko%29%20Chrome%2F150.0.0.0%20Safari%2F537.36&channel=tiktok_web&cookie_enabled=true&data_collection_enabled=true&device_id=&device_platform=web_pc&device_type=web_h264&focus_state=true&from_page=user&history_len=2&is_fullscreen=false&is_page_visible=true&odinId=&os=windows&priority_region=CO&referer=&region=CO&room_id=7600000000000000001&screen_height=1080&screen_width=1920&source=0&tz_name=America%2FBogota&user_is_login=false&verifyFp=&webcast_language=es&msToken=",
+  "sent": [],
+  "signals": [
+   [
+    "viewers",
+    "7600000000000000001",
+    [
+     {
+      "avatar": "x",
+      "id": "1",
+      "nickname": "A",
+      "rank": 1,
+      "score": 50,
+      "secUid": "s",
+      "username": "a"
+     },
+     {
+      "avatar": "",
+      "id": "",
+      "nickname": "",
+      "rank": 0,
+      "score": 0,
+      "secUid": "",
+      "username": ""
+     }
+    ],
+    1234
+   ]
+  ],
+  "state": [
+   77,
+   99,
+   "cur2",
+   "ext:2",
+   "wss://otro/",
+   "",
+   1500,
+   true
+  ]
+ },
+ {
+  "op": "viewers",
+  "name": "espectadores_sin_total",
+  "body": {
+   "status_code": 0,
+   "data": {}
+  },
+  "request": "https://webcast.tiktok.com/webcast/ranklist/online_audience/?WebIdLastTime=&aid=1988&anchor_id=42&app_language=es&app_name=tiktok_web&browser_language=es-419&browser_name=Mozilla&browser_online=true&browser_platform=Win32&browser_version=5.0%20%28Windows%20NT%2010.0%3B%20Win64%3B%20x64%29%20AppleWebKit%2F537.36%20%28KHTML%2C%20like%20Gecko%29%20Chrome%2F150.0.0.0%20Safari%2F537.36&channel=tiktok_web&cookie_enabled=true&data_collection_enabled=true&device_id=&device_platform=web_pc&device_type=web_h264&focus_state=true&from_page=user&history_len=2&is_fullscreen=false&is_page_visible=true&odinId=&os=windows&priority_region=CO&referer=&region=CO&room_id=7600000000000000001&screen_height=1080&screen_width=1920&source=0&tz_name=America%2FBogota&user_is_login=false&verifyFp=&webcast_language=es&msToken=",
+  "sent": [],
+  "signals": [
+   [
+    "viewers",
+    "7600000000000000001",
+    [],
+    77
+   ]
+  ],
+  "state": [
+   77,
+   99,
+   "cur2",
+   "ext:2",
+   "wss://otro/",
+   "",
+   1500,
+   true
+  ]
+ },
+ {
+  "op": "imQuery",
+  "name": "imQuery",
+  "query": [
+   "version_code=180800&device_platform=web&cookie_enabled=true&screen_width=1920&screen_height=1080&browser_language=es-419&browser_platform=Win32&browser_name=Mozilla&browser_version=5.0%20%28Windows%20NT%2010.0%3B%20Win64%3B%20x64%29%20AppleWebKit%2F537.36%20%28KHTML%2C%20like%20Gecko%29%20Chrome%2F150.0.0.0%20Safari%2F537.36&browser_online=true&tz_name=America%2FBogota&ws_direct=1&aid=1988&app_name=tiktok_web&live_id=12&version_code=270000&app_language=es&client_enter=1&room_id=7600000000000000001&identity=audience&history_comment_count=6&fetch_rule=1&last_rtt=-1&cursor=a%20b%2F%C3%B1&internal_ext=x%3A1%7Cy%3D2&sup_ws_ds_opt=1&resp_content_type=protobuf&did_rule=3&webcast_language=es",
+   "version_code=180800&device_platform=web&cookie_enabled=true&screen_width=1920&screen_height=1080&browser_language=es-419&browser_platform=Win32&browser_name=Mozilla&browser_version=5.0%20%28Windows%20NT%2010.0%3B%20Win64%3B%20x64%29%20AppleWebKit%2F537.36%20%28KHTML%2C%20like%20Gecko%29%20Chrome%2F150.0.0.0%20Safari%2F537.36&browser_online=true&tz_name=America%2FBogota&ws_direct=1&aid=1988&app_name=tiktok_web&live_id=12&version_code=270000&app_language=es&client_enter=1&room_id=7600000000000000001&identity=audience&history_comment_count=20&fetch_rule=1&last_rtt=0&cursor=a%20b%2F%C3%B1&internal_ext=x%3A1%7Cy%3D2&history_comment_cursor=7_1%2F%3D&sup_ws_ds_opt=1&resp_content_type=protobuf&did_rule=3&webcast_language=es"
+  ],
+  "sent": [],
+  "signals": [],
+  "state": [
+   77,
+   99,
+   "a b/ñ",
+   "x:1|y=2",
+   "wss://otro/",
+   "",
+   1500,
+   true
+  ]
+ }
+]

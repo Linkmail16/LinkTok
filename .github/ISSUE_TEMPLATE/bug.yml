@@ -1,0 +1,25 @@
+name: Something doesn't work
+description: Report a bug
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Please don't include cookies, tokens or other people's messages."
+  - type: input
+    id: version
+    attributes: { label: LinkTok version, description: "Settings > App" }
+    validations: { required: true }
+  - type: input
+    id: system
+    attributes: { label: System and graphics card, placeholder: "Windows 11 24H2, GTX 1650" }
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes: { label: What did you do, and what happened? }
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes: { label: What did you expect? }
+  - type: textarea
+    id: extra
+    attributes: { label: Screenshots or anything else }

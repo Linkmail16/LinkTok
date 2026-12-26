@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.png binary
+*.ico binary
+*.ttf binary
+*.wasm binary
+*.cso binary
+*.mp4 binary
+*.moov binary
+*.flv binary
+vendor/** linguist-vendored
+*.json -diff

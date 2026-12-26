@@ -1,0 +1,14 @@
+LinkTok para Linux lleva dentro partes de FFmpeg 7.1.2 (https://ffmpeg.org), de los autores de FFmpeg, bajo la licencia
+GNU Lesser General Public License, versión 2.1 o posterior: LGPL-2.1.txt, en esta misma carpeta. No se cambió nada de su código.
+
+Fuentes:       https://ffmpeg.org/releases/ffmpeg-7.1.2.tar.xz
+               SHA-256 089bc60fb59d6aecc5d994ff530fd0dcb3ee39aa55867849a2bbc4e555f9c304
+Cómo se arma:  tools/ffmpeg_linux.sh, en https://github.com/Linkmail16/LinkTok
+Para usar otra versión de FFmpeg: compílala con ese script (o con otro) y luego LinkTok con FFMPEG_DIR=<carpeta>; el código
+de LinkTok está completo en esa misma dirección.
+
+--
+
+LinkTok for Linux includes parts of FFmpeg 7.1.2 (https://ffmpeg.org), by the FFmpeg authors, under the GNU Lesser General Public
+License version 2.1 or later (LGPL-2.1.txt, in this folder), unmodified. The sources and the build script are at the addresses above;
+to use a modified FFmpeg, rebuild LinkTok with FFMPEG_DIR pointing to it.

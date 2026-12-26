@@ -1,0 +1,7 @@
+/target
+*.log
+.env
+/firma
+*.key
+.DS_Store
+Thumbs.db

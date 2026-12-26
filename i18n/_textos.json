@@ -1,0 +1,6715 @@
+{
+ "Añadir comentario…": {
+  "plural": false,
+  "en": [
+   "qml/CommentInput.qml"
+  ]
+ },
+ "Enviar comentario": {
+  "plural": false,
+  "en": [
+   "qml/CommentsPanel.qml"
+  ]
+ },
+ "ahora": {
+  "plural": false,
+  "en": [
+   "qml/CommentsPanel.qml",
+   "qml/NotificationsPage.qml"
+  ]
+ },
+ "hace %1 min": {
+  "plural": false,
+  "en": [
+   "qml/CommentsPanel.qml",
+   "qml/NotificationsPage.qml"
+  ]
+ },
+ "hace %1 h": {
+  "plural": false,
+  "en": [
+   "qml/CommentsPanel.qml",
+   "qml/NotificationsPage.qml"
+  ]
+ },
+ "hace %1 d": {
+  "plural": false,
+  "en": [
+   "qml/CommentsPanel.qml",
+   "qml/NotificationsPage.qml"
+  ]
+ },
+ "hace %1 sem": {
+  "plural": false,
+  "en": [
+   "qml/CommentsPanel.qml",
+   "qml/NotificationsPage.qml"
+  ]
+ },
+ "No se pudieron cargar las respuestas": {
+  "plural": false,
+  "en": [
+   "qml/CommentsPanel.qml"
+  ]
+ },
+ "Respuesta publicada": {
+  "plural": false,
+  "en": [
+   "qml/CommentsPanel.qml"
+  ]
+ },
+ "Comentario publicado": {
+  "plural": false,
+  "en": [
+   "qml/CommentsPanel.qml"
+  ]
+ },
+ "No se pudo comentar: %1": {
+  "plural": false,
+  "en": [
+   "qml/CommentsPanel.qml"
+  ]
+ },
+ "usuario": {
+  "plural": false,
+  "en": [
+   "qml/CommentsPanel.qml"
+  ]
+ },
+ "Creador": {
+  "plural": false,
+  "en": [
+   "qml/CommentsPanel.qml"
+  ]
+ },
+ "Responder": {
+  "plural": false,
+  "en": [
+   "qml/CommentsPanel.qml",
+   "qml/DmCardComposer.qml"
+  ]
+ },
+ "¿Eliminar?": {
+  "plural": false,
+  "en": [
+   "qml/CommentsPanel.qml"
+  ]
+ },
+ "Eliminar": {
+  "plural": false,
+  "en": [
+   "qml/CommentsPanel.qml",
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Fijado": {
+  "plural": false,
+  "en": [
+   "qml/CommentsPanel.qml"
+  ]
+ },
+ "Responder a %1": {
+  "plural": false,
+  "en": [
+   "qml/CommentsPanel.qml"
+  ]
+ },
+ "%1 comentarios": {
+  "plural": false,
+  "en": [
+   "qml/CommentsPanel.qml"
+  ]
+ },
+ "%n comentario(s)": {
+  "plural": true,
+  "en": [
+   "qml/CommentsPanel.qml"
+  ]
+ },
+ "Comentarios": {
+  "plural": false,
+  "en": [
+   "qml/CommentsPanel.qml",
+   "qml/NotificationsPage.qml",
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Cargando…": {
+  "plural": false,
+  "en": [
+   "qml/CommentsPanel.qml",
+   "src/captchaHelper.cpp"
+  ]
+ },
+ "Ver %n respuesta(s)": {
+  "plural": true,
+  "en": [
+   "qml/CommentsPanel.qml"
+  ]
+ },
+ "Ver %n más⟦respuestas⟧": {
+  "plural": true,
+  "en": [
+   "qml/CommentsPanel.qml"
+  ]
+ },
+ "Ver más": {
+  "plural": false,
+  "en": [
+   "qml/CommentsPanel.qml",
+   "qml/SearchPage.qml",
+   "qml/SettingsBlocked.qml"
+  ]
+ },
+ "Ocultar": {
+  "plural": false,
+  "en": [
+   "qml/CommentsPanel.qml"
+  ]
+ },
+ "No se pudieron cargar los comentarios": {
+  "plural": false,
+  "en": [
+   "qml/CommentsPanel.qml"
+  ]
+ },
+ "Aún no hay comentarios": {
+  "plural": false,
+  "en": [
+   "qml/CommentsPanel.qml",
+   "qml/LiveRoomView.qml"
+  ]
+ },
+ "Sé el primero en comentar.": {
+  "plural": false,
+  "en": [
+   "qml/CommentsPanel.qml"
+  ]
+ },
+ "Reintentar": {
+  "plural": false,
+  "en": [
+   "qml/CommentsPanel.qml",
+   "qml/ExplorePage.qml",
+   "qml/FeedPage.qml",
+   "qml/ListFeedPage.qml",
+   "qml/LiveRoomView.qml",
+   "qml/NotificationsPage.qml",
+   "qml/ProfilePage.qml",
+   "qml/SearchPage.qml",
+   "qml/SettingsComments.qml",
+   "qml/SettingsHistory.qml",
+   "qml/SettingsPage.qml",
+   "qml/SharePopup.qml",
+   "qml/UserListPanel.qml",
+   "qml/VideoPage.qml"
+  ]
+ },
+ "No se pudo dar el corazón": {
+  "plural": false,
+  "en": [
+   "qml/CommentsPanel.qml"
+  ]
+ },
+ "No se pudo eliminar el comentario": {
+  "plural": false,
+  "en": [
+   "qml/CommentsPanel.qml",
+   "qml/SettingsComments.qml"
+  ]
+ },
+ "Comentario eliminado": {
+  "plural": false,
+  "en": [
+   "qml/CommentsPanel.qml",
+   "qml/SettingsComments.qml"
+  ]
+ },
+ "%1 min": {
+  "plural": false,
+  "en": [
+   "qml/components/AppState.qml"
+  ]
+ },
+ "%1 h %2 min": {
+  "plural": false,
+  "en": [
+   "qml/components/AppState.qml"
+  ]
+ },
+ "%1 h": {
+  "plural": false,
+  "en": [
+   "qml/components/AppState.qml",
+   "qml/SettingsScreenTime.qml"
+  ]
+ },
+ "menos de 1 min": {
+  "plural": false,
+  "en": [
+   "qml/components/AppState.qml"
+  ]
+ },
+ "hoy a las %1": {
+  "plural": false,
+  "en": [
+   "qml/components/AppState.qml"
+  ]
+ },
+ "mañana a las %1": {
+  "plural": false,
+  "en": [
+   "qml/components/AppState.qml"
+  ]
+ },
+ "el %1 a las %2": {
+  "plural": false,
+  "en": [
+   "qml/components/AppState.qml"
+  ]
+ },
+ "Sin fecha": {
+  "plural": false,
+  "en": [
+   "qml/components/AppState.qml"
+  ]
+ },
+ "Hoy": {
+  "plural": false,
+  "en": [
+   "qml/components/AppState.qml"
+  ]
+ },
+ "Ayer": {
+  "plural": false,
+  "en": [
+   "qml/components/AppState.qml"
+  ]
+ },
+ "%1, %2⟦día de la semana y fecha⟧": {
+  "plural": false,
+  "en": [
+   "qml/components/AppState.qml"
+  ]
+ },
+ "Siguiendo⟦botón: ya la sigo⟧": {
+  "plural": false,
+  "en": [
+   "qml/components/FollowButton.qml"
+  ]
+ },
+ "Amigos": {
+  "plural": false,
+  "en": [
+   "qml/components/FollowButton.qml",
+   "qml/Main.qml",
+   "qml/QuickOpen.qml",
+   "qml/SettingsContent.qml",
+   "qml/SettingsPage.qml",
+   "qml/Sidebar.qml"
+  ]
+ },
+ "Solicitado": {
+  "plural": false,
+  "en": [
+   "qml/components/FollowButton.qml"
+  ]
+ },
+ "Seguir también": {
+  "plural": false,
+  "en": [
+   "qml/components/FollowButton.qml"
+  ]
+ },
+ "Seguir": {
+  "plural": false,
+  "en": [
+   "qml/components/FollowButton.qml"
+  ]
+ },
+ "Cancelar": {
+  "plural": false,
+  "en": [
+   "qml/components/FollowButton.qml",
+   "qml/DmGroupPanel.qml",
+   "qml/GroupJoinPopup.qml",
+   "qml/MessagesPage.qml",
+   "qml/SettingsComments.qml"
+  ]
+ },
+ "Dejar de seguir": {
+  "plural": false,
+  "en": [
+   "qml/components/FollowButton.qml"
+  ]
+ },
+ "Buscar": {
+  "plural": false,
+  "en": [
+   "qml/components/SearchBox.qml",
+   "qml/DmGroupPanel.qml",
+   "qml/DmPeoplePicker.qml",
+   "qml/LiveRoomView.qml",
+   "qml/SharePopup.qml",
+   "qml/Sidebar.qml"
+  ]
+ },
+ "Búsquedas recientes": {
+  "plural": false,
+  "en": [
+   "qml/components/SearchBox.qml"
+  ]
+ },
+ "Borrar todo": {
+  "plural": false,
+  "en": [
+   "qml/components/SearchBox.qml"
+  ]
+ },
+ "Te puede gustar": {
+  "plural": false,
+  "en": [
+   "qml/components/SearchBox.qml"
+  ]
+ },
+ "Texto copiado": {
+  "plural": false,
+  "en": [
+   "qml/components/SelectableText.qml"
+  ]
+ },
+ "Negro puro⟦tema⟧": {
+  "plural": false,
+  "en": [
+   "qml/components/Theme.qml"
+  ]
+ },
+ "Grafito⟦tema⟧": {
+  "plural": false,
+  "en": [
+   "qml/components/Theme.qml"
+  ]
+ },
+ "Medianoche⟦tema⟧": {
+  "plural": false,
+  "en": [
+   "qml/components/Theme.qml"
+  ]
+ },
+ "Bosque⟦tema⟧": {
+  "plural": false,
+  "en": [
+   "qml/components/Theme.qml"
+  ]
+ },
+ "Uva⟦tema⟧": {
+  "plural": false,
+  "en": [
+   "qml/components/Theme.qml"
+  ]
+ },
+ "Vino⟦tema⟧": {
+  "plural": false,
+  "en": [
+   "qml/components/Theme.qml"
+  ]
+ },
+ "Café⟦tema⟧": {
+  "plural": false,
+  "en": [
+   "qml/components/Theme.qml"
+  ]
+ },
+ "Claro⟦tema⟧": {
+  "plural": false,
+  "en": [
+   "qml/components/Theme.qml"
+  ]
+ },
+ "Papel⟦tema⟧": {
+  "plural": false,
+  "en": [
+   "qml/components/Theme.qml"
+  ]
+ },
+ "Cielo⟦tema⟧": {
+  "plural": false,
+  "en": [
+   "qml/components/Theme.qml"
+  ]
+ },
+ "%1 seguidores": {
+  "plural": false,
+  "en": [
+   "qml/components/UserRow.qml"
+  ]
+ },
+ "Anclado": {
+  "plural": false,
+  "en": [
+   "qml/components/VideoThumb.qml"
+  ]
+ },
+ "Sin descripción": {
+  "plural": false,
+  "en": [
+   "qml/components/VideoThumb.qml"
+  ]
+ },
+ "De temporada": {
+  "plural": false,
+  "en": [
+   "qml/DmBubblePicker.qml"
+  ]
+ },
+ "Todas⟦burbujas⟧": {
+  "plural": false,
+  "en": [
+   "qml/DmBubblePicker.qml"
+  ]
+ },
+ "No salen en el menú de TikTok": {
+  "plural": false,
+  "en": [
+   "qml/DmBubblePicker.qml"
+  ]
+ },
+ "De eventos pasados": {
+  "plural": false,
+  "en": [
+   "qml/DmBubblePicker.qml"
+  ]
+ },
+ "Burbuja de tus mensajes": {
+  "plural": false,
+  "en": [
+   "qml/DmBubblePicker.qml"
+  ]
+ },
+ "Se aplica a los textos que envíes desde esta PC. Si en el teléfono tienes una elegida, TikTok usa esa.": {
+  "plural": false,
+  "en": [
+   "qml/DmBubblePicker.qml"
+  ]
+ },
+ "Así se verán tus mensajes": {
+  "plural": false,
+  "en": [
+   "qml/DmBubblePicker.qml"
+  ]
+ },
+ "Burbuja normal": {
+  "plural": false,
+  "en": [
+   "qml/DmBubblePicker.qml"
+  ]
+ },
+ "Normal": {
+  "plural": false,
+  "en": [
+   "qml/DmBubblePicker.qml",
+   "qml/DmCardComposer.qml"
+  ]
+ },
+ "De un evento que ya pasó": {
+  "plural": false,
+  "en": [
+   "qml/DmBubblePicker.qml"
+  ]
+ },
+ "Buscar: rana, México, Navidad…": {
+  "plural": false,
+  "en": [
+   "qml/DmBubblePicker.qml"
+  ]
+ },
+ "Feliz Navidad": {
+  "plural": false,
+  "en": [
+   "qml/DmCard.qml"
+  ]
+ },
+ "Feliz Año Nuevo": {
+  "plural": false,
+  "en": [
+   "qml/DmCard.qml"
+  ]
+ },
+ "Con amor": {
+  "plural": false,
+  "en": [
+   "qml/DmCard.qml"
+  ]
+ },
+ "Ramadán Mubarak": {
+  "plural": false,
+  "en": [
+   "qml/DmCard.qml"
+  ]
+ },
+ "Para ti⟦tarjeta de felicitación⟧": {
+  "plural": false,
+  "en": [
+   "qml/DmCard.qml"
+  ]
+ },
+ "Abrir": {
+  "plural": false,
+  "en": [
+   "qml/DmCard.qml"
+  ]
+ },
+ "Ver video": {
+  "plural": false,
+  "en": [
+   "qml/DmCard.qml",
+   "qml/VideoCover.qml"
+  ]
+ },
+ "Comentario de %1": {
+  "plural": false,
+  "en": [
+   "qml/DmCard.qml"
+  ]
+ },
+ "Comentario de alguien": {
+  "plural": false,
+  "en": [
+   "qml/DmCard.qml"
+  ]
+ },
+ "%1 me gusta": {
+  "plural": false,
+  "en": [
+   "qml/DmCard.qml"
+  ]
+ },
+ "Invitaste a cuidar una Mascota de racha": {
+  "plural": false,
+  "en": [
+   "qml/DmCard.qml"
+  ]
+ },
+ "Te invitaron a cuidar una Mascota de racha": {
+  "plural": false,
+  "en": [
+   "qml/DmCard.qml"
+  ]
+ },
+ "Hablen 3 días seguidos para conseguirla": {
+  "plural": false,
+  "en": [
+   "qml/DmCard.qml"
+  ]
+ },
+ "Invitación vencida": {
+  "plural": false,
+  "en": [
+   "qml/DmCard.qml"
+  ]
+ },
+ "Invitación enviada": {
+  "plural": false,
+  "en": [
+   "qml/DmCard.qml"
+  ]
+ },
+ "Acéptala en el teléfono": {
+  "plural": false,
+  "en": [
+   "qml/DmCard.qml"
+  ]
+ },
+ "Encuesta terminada": {
+  "plural": false,
+  "en": [
+   "qml/DmCard.qml"
+  ]
+ },
+ "Termina %1": {
+  "plural": false,
+  "en": [
+   "qml/DmCard.qml"
+  ]
+ },
+ "Encuesta": {
+  "plural": false,
+  "en": [
+   "qml/DmCard.qml"
+  ]
+ },
+ "Vota desde el teléfono": {
+  "plural": false,
+  "en": [
+   "qml/DmCard.qml"
+  ]
+ },
+ "Grupo": {
+  "plural": false,
+  "en": [
+   "qml/DmCard.qml",
+   "qml/DmGroupPanel.qml",
+   "qml/GroupJoinPopup.qml",
+   "src/dmClient.cpp"
+  ]
+ },
+ "Enviaste una invitación a este grupo": {
+  "plural": false,
+  "en": [
+   "qml/DmCard.qml"
+  ]
+ },
+ "%1 te invitó a unirte a este grupo": {
+  "plural": false,
+  "en": [
+   "qml/DmCard.qml"
+  ]
+ },
+ "Alguien te invitó a unirte a este grupo": {
+  "plural": false,
+  "en": [
+   "qml/DmCard.qml"
+  ]
+ },
+ "%n miembro(s)": {
+  "plural": true,
+  "en": [
+   "qml/DmCard.qml",
+   "qml/DmGroupPanel.qml",
+   "qml/GroupJoinPopup.qml",
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Abrir el grupo": {
+  "plural": false,
+  "en": [
+   "qml/DmCard.qml"
+  ]
+ },
+ "Unirse": {
+  "plural": false,
+  "en": [
+   "qml/DmCard.qml",
+   "qml/GroupJoinPopup.qml"
+  ]
+ },
+ "Navidad": {
+  "plural": false,
+  "en": [
+   "qml/DmCardComposer.qml"
+  ]
+ },
+ "Año Nuevo": {
+  "plural": false,
+  "en": [
+   "qml/DmCardComposer.qml"
+  ]
+ },
+ "San Valentín": {
+  "plural": false,
+  "en": [
+   "qml/DmCardComposer.qml"
+  ]
+ },
+ "Ramadán": {
+  "plural": false,
+  "en": [
+   "qml/DmCardComposer.qml"
+  ]
+ },
+ "Tarjeta con título": {
+  "plural": false,
+  "en": [
+   "qml/DmCardComposer.qml",
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Tarjeta de felicitación": {
+  "plural": false,
+  "en": [
+   "qml/DmCardComposer.qml",
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Tu mensaje": {
+  "plural": false,
+  "en": [
+   "qml/DmCardComposer.qml"
+  ]
+ },
+ "Título": {
+  "plural": false,
+  "en": [
+   "qml/DmCardComposer.qml"
+  ]
+ },
+ "Subtítulo": {
+  "plural": false,
+  "en": [
+   "qml/DmCardComposer.qml"
+  ]
+ },
+ "Saludo (opcional)": {
+  "plural": false,
+  "en": [
+   "qml/DmCardComposer.qml"
+  ]
+ },
+ "Subtítulo (opcional)": {
+  "plural": false,
+  "en": [
+   "qml/DmCardComposer.qml"
+  ]
+ },
+ "Mensaje": {
+  "plural": false,
+  "en": [
+   "qml/DmCardComposer.qml",
+   "qml/DmGroupPanel.qml",
+   "qml/MessagesPage.qml",
+   "src/dmClient.cpp"
+  ]
+ },
+ "Firma (opcional)": {
+  "plural": false,
+  "en": [
+   "qml/DmCardComposer.qml"
+  ]
+ },
+ "Es la tarjeta de colecciones de TikTok: en el teléfono, al tocarla dirá que la colección no está disponible.": {
+  "plural": false,
+  "en": [
+   "qml/DmCardComposer.qml"
+  ]
+ },
+ "Cerrar": {
+  "plural": false,
+  "en": [
+   "qml/DmCardComposer.qml"
+  ]
+ },
+ "Enviar": {
+  "plural": false,
+  "en": [
+   "qml/DmCardComposer.qml",
+   "qml/LiveRoomView.qml",
+   "qml/MessagesPage.qml",
+   "qml/SharePopup.qml"
+  ]
+ },
+ "esta persona": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml"
+  ]
+ },
+ "¿Pasarle el grupo a %1? Dejarás de ser el dueño y no podrás recuperarlo por tu cuenta.": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml"
+  ]
+ },
+ "Pasar el grupo": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml"
+  ]
+ },
+ "¿Sacar a %1 del grupo?": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml"
+  ]
+ },
+ "Sacar": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml"
+  ]
+ },
+ "Ver perfil": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml",
+   "qml/MessagesPage.qml",
+   "qml/UserCardPopup.qml"
+  ]
+ },
+ "Enviar mensaje": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml"
+  ]
+ },
+ "Quitar administrador": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml"
+  ]
+ },
+ "Hacer administrador": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml"
+  ]
+ },
+ "Pasarle el grupo": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml"
+  ]
+ },
+ "Sacar del grupo": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml"
+  ]
+ },
+ "No se pudo leer el historial: %1": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml"
+  ]
+ },
+ "Editar información del grupo": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml"
+  ]
+ },
+ "Gestionar grupo": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml"
+  ]
+ },
+ "Buscar en el chat": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml"
+  ]
+ },
+ "Información del grupo": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml",
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Información del chat": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml"
+  ]
+ },
+ "Añadir personas": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml",
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Crear grupo": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml",
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Burbuja del chat": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml"
+  ]
+ },
+ "Cambiar el fondo": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml",
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Fondo del chat": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml",
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Quitar el fondo": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml",
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Silenciar mensajes": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml"
+  ]
+ },
+ "Anclar arriba": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml"
+  ]
+ },
+ "No destacar": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml"
+  ]
+ },
+ "Destacar": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml"
+  ]
+ },
+ "Denunciar": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml"
+  ]
+ },
+ "en el navegador": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml"
+  ]
+ },
+ "Desbloquear": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml",
+   "qml/MessagesPage.qml",
+   "qml/SettingsBlocked.qml"
+  ]
+ },
+ "Bloquear": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml",
+   "qml/MessagesPage.qml",
+   "qml/SettingsBlocked.qml"
+  ]
+ },
+ "¿Bloquear a %1? No podrá enviarte mensajes ni ver tu contenido.": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml",
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Notificaciones": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml",
+   "qml/Main.qml",
+   "qml/NotificationsPage.qml",
+   "qml/QuickOpen.qml",
+   "qml/SettingsPage.qml",
+   "qml/Sidebar.qml"
+  ]
+ },
+ "Silenciadas": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml"
+  ]
+ },
+ "Todas⟦notificaciones⟧": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml"
+  ]
+ },
+ "%n solicitud(es)": {
+  "plural": true,
+  "en": [
+   "qml/DmGroupPanel.qml",
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Abandonar grupo": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml"
+  ]
+ },
+ "¿Salir de «%1»? Eres el dueño: si quieres elegir quién se queda con el grupo, pásaselo antes.": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml"
+  ]
+ },
+ "¿Salir de «%1»? Para volver tendrán que añadirte.": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml"
+  ]
+ },
+ "Salir⟦del grupo⟧": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml"
+  ]
+ },
+ "Publicaciones compartidas": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml"
+  ]
+ },
+ "Fotos y videos": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml",
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "%1 (tú)": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml"
+  ]
+ },
+ "Titular⟦dueño del grupo⟧": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml"
+  ]
+ },
+ "Administrador": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml"
+  ]
+ },
+ "Ver más antiguos": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml"
+  ]
+ },
+ "Nadie ha compartido publicaciones": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml"
+  ]
+ },
+ "No hay fotos ni videos": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml"
+  ]
+ },
+ "Nombre": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml",
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Nombre del grupo": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml"
+  ]
+ },
+ "Descripción": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml"
+  ]
+ },
+ "De qué va el grupo": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml"
+  ]
+ },
+ "Mi apodo en este grupo": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml"
+  ]
+ },
+ "Como te verán aquí": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml"
+  ]
+ },
+ "Guardando…": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml",
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Guardar": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml"
+  ]
+ },
+ "Aprobar quién entra": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml"
+  ]
+ },
+ "Un administrador acepta cada solicitud": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml"
+  ]
+ },
+ "Quieren entrar (%n)": {
+  "plural": true,
+  "en": [
+   "qml/DmGroupPanel.qml"
+  ]
+ },
+ "Nadie está esperando para entrar": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml"
+  ]
+ },
+ "Invitado por %1": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml"
+  ]
+ },
+ "Para cambiar roles o sacar a alguien, tócalo en la lista de miembros.": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml"
+  ]
+ },
+ "Cerrar el grupo para todos": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml"
+  ]
+ },
+ "¿Cerrar «%1» para todos? No se puede deshacer.": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml"
+  ]
+ },
+ "Cerrar el grupo": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml"
+  ]
+ },
+ "Buscar mensajes": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml"
+  ]
+ },
+ "Tú": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml",
+   "src/dmClient.cpp"
+  ]
+ },
+ "Buscar en mensajes más antiguos": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml"
+  ]
+ },
+ "Sin resultados": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml",
+   "qml/DmPeoplePicker.qml",
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "No hay más mensajes": {
+  "plural": false,
+  "en": [
+   "qml/DmGroupPanel.qml"
+  ]
+ },
+ "Listo": {
+  "plural": false,
+  "en": [
+   "qml/DmPeoplePicker.qml",
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Nombre del grupo (opcional)": {
+  "plural": false,
+  "en": [
+   "qml/DmPeoplePicker.qml"
+  ]
+ },
+ "Buscar por nombre o @usuario": {
+  "plural": false,
+  "en": [
+   "qml/DmPeoplePicker.qml"
+  ]
+ },
+ "Stickers populares": {
+  "plural": false,
+  "en": [
+   "qml/DmStickerPicker.qml"
+  ]
+ },
+ "Buscar stickers": {
+  "plural": false,
+  "en": [
+   "qml/DmStickerPicker.qml"
+  ]
+ },
+ "Escribe algo: gato, hola, navidad…": {
+  "plural": false,
+  "en": [
+   "qml/DmStickerPicker.qml"
+  ]
+ },
+ "No hay stickers para “%1”": {
+  "plural": false,
+  "en": [
+   "qml/DmStickerPicker.qml"
+  ]
+ },
+ "Todo": {
+  "plural": false,
+  "en": [
+   "qml/ExplorePage.qml",
+   "qml/NotificationsPage.qml"
+  ]
+ },
+ "En tendencia": {
+  "plural": false,
+  "en": [
+   "qml/ExplorePage.qml"
+  ]
+ },
+ "Espectáculos": {
+  "plural": false,
+  "en": [
+   "qml/ExplorePage.qml"
+  ]
+ },
+ "Comedia": {
+  "plural": false,
+  "en": [
+   "qml/ExplorePage.qml"
+  ]
+ },
+ "Animes y cómics": {
+  "plural": false,
+  "en": [
+   "qml/ExplorePage.qml"
+  ]
+ },
+ "Juegos": {
+  "plural": false,
+  "en": [
+   "qml/ExplorePage.qml"
+  ]
+ },
+ "Vida cotidiana": {
+  "plural": false,
+  "en": [
+   "qml/ExplorePage.qml"
+  ]
+ },
+ "Deportes": {
+  "plural": false,
+  "en": [
+   "qml/ExplorePage.qml"
+  ]
+ },
+ "Educación": {
+  "plural": false,
+  "en": [
+   "qml/ExplorePage.qml"
+  ]
+ },
+ "Comida": {
+  "plural": false,
+  "en": [
+   "qml/ExplorePage.qml"
+  ]
+ },
+ "Sociedad": {
+  "plural": false,
+  "en": [
+   "qml/ExplorePage.qml"
+  ]
+ },
+ "Relaciones": {
+  "plural": false,
+  "en": [
+   "qml/ExplorePage.qml"
+  ]
+ },
+ "Cuidados de belleza": {
+  "plural": false,
+  "en": [
+   "qml/ExplorePage.qml"
+  ]
+ },
+ "Animales": {
+  "plural": false,
+  "en": [
+   "qml/ExplorePage.qml"
+  ]
+ },
+ "Autos": {
+  "plural": false,
+  "en": [
+   "qml/ExplorePage.qml"
+  ]
+ },
+ "Familia": {
+  "plural": false,
+  "en": [
+   "qml/ExplorePage.qml"
+  ]
+ },
+ "Moda": {
+  "plural": false,
+  "en": [
+   "qml/ExplorePage.qml"
+  ]
+ },
+ "Tecnología": {
+  "plural": false,
+  "en": [
+   "qml/ExplorePage.qml"
+  ]
+ },
+ "Drama⟦categoría de videos⟧": {
+  "plural": false,
+  "en": [
+   "qml/ExplorePage.qml"
+  ]
+ },
+ "Salud y ejercicio": {
+  "plural": false,
+  "en": [
+   "qml/ExplorePage.qml"
+  ]
+ },
+ "Canto y baile": {
+  "plural": false,
+  "en": [
+   "qml/ExplorePage.qml"
+  ]
+ },
+ "Lipsync": {
+  "plural": false,
+  "en": [
+   "qml/ExplorePage.qml"
+  ]
+ },
+ "No se pudo cargar: %1": {
+  "plural": false,
+  "en": [
+   "qml/ExplorePage.qml",
+   "qml/MessagesPage.qml",
+   "qml/ProfilePage.qml",
+   "qml/SettingsBlocked.qml",
+   "qml/SettingsScreenTime.qml",
+   "qml/SubscriptionPopup.qml"
+  ]
+ },
+ "No hay videos aquí": {
+  "plural": false,
+  "en": [
+   "qml/ExplorePage.qml"
+  ]
+ },
+ "No verás más videos así en tu feed": {
+  "plural": false,
+  "en": [
+   "qml/ExplorePage.qml",
+   "qml/MessagesPage.qml",
+   "qml/ProfilePage.qml",
+   "qml/SearchPage.qml",
+   "qml/SettingsComments.qml",
+   "qml/SettingsHistory.qml",
+   "qml/VideoPage.qml"
+  ]
+ },
+ "Guardado en tu colección": {
+  "plural": false,
+  "en": [
+   "qml/ExplorePage.qml",
+   "qml/FeedPage.qml",
+   "qml/ListFeedPage.qml",
+   "qml/MessagesPage.qml",
+   "qml/MusicPage.qml",
+   "qml/ProfilePage.qml",
+   "qml/SearchPage.qml",
+   "qml/SettingsComments.qml",
+   "qml/SettingsHistory.qml",
+   "qml/VideoPage.qml"
+  ]
+ },
+ "Quitado de guardados": {
+  "plural": false,
+  "en": [
+   "qml/ExplorePage.qml",
+   "qml/FeedPage.qml",
+   "qml/ListFeedPage.qml",
+   "qml/MessagesPage.qml",
+   "qml/MusicPage.qml",
+   "qml/ProfilePage.qml",
+   "qml/SavedPage.qml",
+   "qml/SearchPage.qml",
+   "qml/SettingsComments.qml",
+   "qml/SettingsHistory.qml",
+   "qml/VideoPage.qml"
+  ]
+ },
+ "TikTok no pudo guardar el video": {
+  "plural": false,
+  "en": [
+   "qml/FeedPage.qml"
+  ]
+ },
+ "TikTok no pudo quitarlo de guardados": {
+  "plural": false,
+  "en": [
+   "qml/FeedPage.qml"
+  ]
+ },
+ "Ese LIVE ya terminó": {
+  "plural": false,
+  "en": [
+   "qml/FeedPage.qml"
+  ]
+ },
+ "Eliminamos este video de tu feed": {
+  "plural": false,
+  "en": [
+   "qml/FeedPage.qml",
+   "qml/ListFeedPage.qml"
+  ]
+ },
+ "Cargando tu feed": {
+  "plural": false,
+  "en": [
+   "qml/FeedPage.qml"
+  ]
+ },
+ "No se pudo cargar el feed": {
+  "plural": false,
+  "en": [
+   "qml/FeedPage.qml"
+  ]
+ },
+ "El LIVE terminó": {
+  "plural": false,
+  "en": [
+   "qml/FloatingPlayer.qml",
+   "qml/LiveRoomView.qml"
+  ]
+ },
+ "No se pudo reproducir en la ventana flotante": {
+  "plural": false,
+  "en": [
+   "qml/FloatingPlayer.qml"
+  ]
+ },
+ "envió %1⟦un regalo; debajo del nombre de quien lo manda⟧": {
+  "plural": false,
+  "en": [
+   "qml/GiftBanners.qml",
+   "qml/LiveRoomView.qml"
+  ]
+ },
+ "envió un regalo⟦debajo del nombre de quien lo manda⟧": {
+  "plural": false,
+  "en": [
+   "qml/GiftBanners.qml",
+   "qml/LiveRoomView.qml"
+  ]
+ },
+ "Solicitud enviada: entrarás cuando te aprueben": {
+  "plural": false,
+  "en": [
+   "qml/GroupJoinPopup.qml"
+  ]
+ },
+ "¿Quieres unirte a este grupo?": {
+  "plural": false,
+  "en": [
+   "qml/GroupJoinPopup.qml"
+  ]
+ },
+ "Entrando…": {
+  "plural": false,
+  "en": [
+   "qml/GroupJoinPopup.qml",
+   "qml/LoginPage.qml"
+  ]
+ },
+ "No se pudo cargar la imagen": {
+  "plural": false,
+  "en": [
+   "qml/ImageViewer.qml"
+  ]
+ },
+ "Descargar": {
+  "plural": false,
+  "en": [
+   "qml/ImageViewer.qml",
+   "qml/MusicPage.qml",
+   "qml/VideoCard.qml"
+  ]
+ },
+ "Automático": {
+  "plural": false,
+  "en": [
+   "qml/LanguagePicker.qml"
+  ]
+ },
+ "Idioma": {
+  "plural": false,
+  "en": [
+   "qml/LanguagePicker.qml",
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Buscar idioma": {
+  "plural": false,
+  "en": [
+   "qml/LanguagePicker.qml"
+  ]
+ },
+ "No se pudieron cargar los videos": {
+  "plural": false,
+  "en": [
+   "qml/ListFeedPage.qml"
+  ]
+ },
+ "Tus amigos no han subido videos": {
+  "plural": false,
+  "en": [
+   "qml/ListFeedPage.qml"
+  ]
+ },
+ "Las cuentas que sigues no han subido videos": {
+  "plural": false,
+  "en": [
+   "qml/ListFeedPage.qml"
+  ]
+ },
+ "Anfitrión": {
+  "plural": false,
+  "en": [
+   "qml/LiveGuests.qml"
+  ]
+ },
+ "Solo audio": {
+  "plural": false,
+  "en": [
+   "qml/LiveMenu.qml",
+   "qml/LiveRoomView.qml"
+  ]
+ },
+ "Original⟦calidad del video⟧": {
+  "plural": false,
+  "en": [
+   "qml/LiveMenu.qml"
+  ]
+ },
+ "Calidad": {
+  "plural": false,
+  "en": [
+   "qml/LiveMenu.qml",
+   "qml/VideoMenu.qml"
+  ]
+ },
+ "Orientación": {
+  "plural": false,
+  "en": [
+   "qml/LiveMenu.qml"
+  ]
+ },
+ "Vertical": {
+  "plural": false,
+  "en": [
+   "qml/LiveMenu.qml"
+  ]
+ },
+ "Horizontal": {
+  "plural": false,
+  "en": [
+   "qml/LiveMenu.qml"
+  ]
+ },
+ "Reproductor flotante": {
+  "plural": false,
+  "en": [
+   "qml/LiveMenu.qml",
+   "qml/VideoMenu.qml"
+  ]
+ },
+ "Mostrar el chat": {
+  "plural": false,
+  "en": [
+   "qml/LiveMenu.qml"
+  ]
+ },
+ "Ocultar el chat": {
+  "plural": false,
+  "en": [
+   "qml/LiveMenu.qml"
+  ]
+ },
+ "Volver a cargar": {
+  "plural": false,
+  "en": [
+   "qml/LiveMenu.qml"
+  ]
+ },
+ "Compartir": {
+  "plural": false,
+  "en": [
+   "qml/LiveMenu.qml",
+   "qml/MusicPage.qml",
+   "qml/ProfilePage.qml",
+   "qml/SharePopup.qml",
+   "qml/VideoCard.qml",
+   "qml/VideoMenu.qml"
+  ]
+ },
+ "Copiar enlace": {
+  "plural": false,
+  "en": [
+   "qml/LiveMenu.qml",
+   "qml/LiveRoomView.qml",
+   "qml/SharePopup.qml",
+   "qml/VideoMenu.qml"
+  ]
+ },
+ "Para ti": {
+  "plural": false,
+  "en": [
+   "qml/LivePage.qml",
+   "qml/Main.qml",
+   "qml/QuickOpen.qml",
+   "qml/SettingsContent.qml",
+   "qml/Sidebar.qml",
+   "qml/TabStrip.qml"
+  ]
+ },
+ "Siguiendo": {
+  "plural": false,
+  "en": [
+   "qml/LivePage.qml",
+   "qml/Main.qml",
+   "qml/QuickOpen.qml",
+   "qml/SettingsContent.qml",
+   "qml/Sidebar.qml",
+   "qml/UserListPanel.qml"
+  ]
+ },
+ "Gaming": {
+  "plural": false,
+  "en": [
+   "qml/LivePage.qml"
+  ]
+ },
+ "Estilo de vida": {
+  "plural": false,
+  "en": [
+   "qml/LivePage.qml"
+  ]
+ },
+ "Haz clic para ver el LIVE": {
+  "plural": false,
+  "en": [
+   "qml/LivePage.qml",
+   "qml/VideoCard.qml"
+  ]
+ },
+ "Míralo ahora e interactúa con otros espectadores en tiempo real": {
+  "plural": false,
+  "en": [
+   "qml/LivePage.qml"
+  ]
+ },
+ "%n espectador(es)": {
+  "plural": true,
+  "en": [
+   "qml/LivePage.qml"
+  ]
+ },
+ "No hay LIVE para mostrar": {
+  "plural": false,
+  "en": [
+   "qml/LivePage.qml"
+  ]
+ },
+ "Recomendados": {
+  "plural": false,
+  "en": [
+   "qml/LivePage.qml"
+  ]
+ },
+ "Ver todos": {
+  "plural": false,
+  "en": [
+   "qml/LivePage.qml"
+  ]
+ },
+ "Categorías recomendadas": {
+  "plural": false,
+  "en": [
+   "qml/LivePage.qml"
+  ]
+ },
+ "Nadie que sigues está en vivo ahora": {
+  "plural": false,
+  "en": [
+   "qml/LivePage.qml"
+  ]
+ },
+ "No hay LIVE en esta categoría ahora": {
+  "plural": false,
+  "en": [
+   "qml/LivePage.qml"
+  ]
+ },
+ "Enlace copiado": {
+  "plural": false,
+  "en": [
+   "qml/LiveRoomView.qml",
+   "qml/SharePopup.qml",
+   "qml/VideoCard.qml"
+  ]
+ },
+ "No se pudo compartir": {
+  "plural": false,
+  "en": [
+   "qml/LiveRoomView.qml",
+   "qml/SharePopup.qml"
+  ]
+ },
+ "%1 siguió al anfitrión": {
+  "plural": false,
+  "en": [
+   "qml/LiveRoomView.qml"
+  ]
+ },
+ "%1 compartió el LIVE": {
+  "plural": false,
+  "en": [
+   "qml/LiveRoomView.qml"
+  ]
+ },
+ "%1 se ha unido": {
+  "plural": false,
+  "en": [
+   "qml/LiveRoomView.qml"
+  ]
+ },
+ "%1 le dio %n me gusta al LIVE": {
+  "plural": true,
+  "en": [
+   "qml/LiveRoomView.qml"
+  ]
+ },
+ "%1 le dio me gusta al LIVE": {
+  "plural": false,
+  "en": [
+   "qml/LiveRoomView.qml"
+  ]
+ },
+ "No se pudo enviar el comentario": {
+  "plural": false,
+  "en": [
+   "qml/LiveRoomView.qml",
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "El video de este LIVE usa un formato (H.265) que la app no puede mostrar; se escucha el audio.": {
+  "plural": false,
+  "en": [
+   "qml/LiveRoomView.qml"
+  ]
+ },
+ "Usa las flechas para ver otro LIVE": {
+  "plural": false,
+  "en": [
+   "qml/LiveRoomView.qml"
+  ]
+ },
+ "Terminado": {
+  "plural": false,
+  "en": [
+   "qml/LiveRoomView.qml"
+  ]
+ },
+ "EN VIVO": {
+  "plural": false,
+  "en": [
+   "qml/LiveRoomView.qml",
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Espectadores": {
+  "plural": false,
+  "en": [
+   "qml/LiveRoomView.qml"
+  ]
+ },
+ "Todavía no hay espectadores destacados": {
+  "plural": false,
+  "en": [
+   "qml/LiveRoomView.qml"
+  ]
+ },
+ "Popular⟦el comentario que más se repite⟧": {
+  "plural": false,
+  "en": [
+   "qml/LiveRoomView.qml"
+  ]
+ },
+ "Ver comentarios anteriores": {
+  "plural": false,
+  "en": [
+   "qml/LiveRoomView.qml"
+  ]
+ },
+ "Cargando el chat…": {
+  "plural": false,
+  "en": [
+   "qml/LiveRoomView.qml"
+  ]
+ },
+ "Ver lo más reciente": {
+  "plural": false,
+  "en": [
+   "qml/LiveRoomView.qml"
+  ]
+ },
+ "Escribe algo…": {
+  "plural": false,
+  "en": [
+   "qml/LiveRoomView.qml"
+  ]
+ },
+ "Compartir LIVE": {
+  "plural": false,
+  "en": [
+   "qml/LiveRoomView.qml"
+  ]
+ },
+ "Enviar a amigos": {
+  "plural": false,
+  "en": [
+   "qml/LiveRoomView.qml",
+   "qml/ProfileStickers.qml",
+   "qml/SharePopup.qml"
+  ]
+ },
+ "Enviado": {
+  "plural": false,
+  "en": [
+   "qml/LiveRoomView.qml",
+   "qml/MessagesPage.qml",
+   "qml/SharePopup.qml"
+  ]
+ },
+ "Generando código…": {
+  "plural": false,
+  "en": [
+   "qml/LoginPage.qml"
+  ]
+ },
+ "Escanea el código con la app de TikTok": {
+  "plural": false,
+  "en": [
+   "qml/LoginPage.qml"
+  ]
+ },
+ "Código leído. Confirma en tu teléfono": {
+  "plural": false,
+  "en": [
+   "qml/LoginPage.qml"
+  ]
+ },
+ "El código caducó, generando otro…": {
+  "plural": false,
+  "en": [
+   "qml/LoginPage.qml"
+  ]
+ },
+ "TikTok pide verificar tu identidad": {
+  "plural": false,
+  "en": [
+   "qml/LoginPage.qml"
+  ]
+ },
+ "TikTok no respondió, reintentando…": {
+  "plural": false,
+  "en": [
+   "qml/LoginPage.qml"
+  ]
+ },
+ "TikTok pide verificar que eres tú": {
+  "plural": false,
+  "en": [
+   "qml/LoginPage.qml"
+  ]
+ },
+ "Verificado. Entrando…": {
+  "plural": false,
+  "en": [
+   "qml/LoginPage.qml"
+  ]
+ },
+ "Sesión iniciada": {
+  "plural": false,
+  "en": [
+   "qml/LoginPage.qml"
+  ]
+ },
+ "Inicia sesión con el código QR": {
+  "plural": false,
+  "en": [
+   "qml/LoginPage.qml"
+  ]
+ },
+ "Inicia sesión con las cookies de tu navegador": {
+  "plural": false,
+  "en": [
+   "qml/LoginPage.qml"
+  ]
+ },
+ "Abre TikTok en el teléfono → Perfil → menú ≡ → Mi código QR → Escanear": {
+  "plural": false,
+  "en": [
+   "qml/LoginPage.qml"
+  ]
+ },
+ "Elige cómo quieres verificar tu identidad:": {
+  "plural": false,
+  "en": [
+   "qml/LoginPage.qml"
+  ]
+ },
+ "Demasiados intentos, prueba otro método": {
+  "plural": false,
+  "en": [
+   "qml/LoginPage.qml"
+  ]
+ },
+ "TikTok envió un código a %1. Escríbelo aquí:": {
+  "plural": false,
+  "en": [
+   "qml/LoginPage.qml"
+  ]
+ },
+ "TikTok envió un código. Escríbelo aquí:": {
+  "plural": false,
+  "en": [
+   "qml/LoginPage.qml"
+  ]
+ },
+ "Código de 6 dígitos": {
+  "plural": false,
+  "en": [
+   "qml/LoginPage.qml"
+  ]
+ },
+ "Verificando…": {
+  "plural": false,
+  "en": [
+   "qml/LoginPage.qml"
+  ]
+ },
+ "Verificar": {
+  "plural": false,
+  "en": [
+   "qml/LoginPage.qml"
+  ]
+ },
+ "Reenviar código en %1 s": {
+  "plural": false,
+  "en": [
+   "qml/LoginPage.qml"
+  ]
+ },
+ "Reenviar código": {
+  "plural": false,
+  "en": [
+   "qml/LoginPage.qml"
+  ]
+ },
+ "Usar otro método": {
+  "plural": false,
+  "en": [
+   "qml/LoginPage.qml"
+  ]
+ },
+ "Escribe la contraseña de tu cuenta de TikTok para confirmar que eres tú:": {
+  "plural": false,
+  "en": [
+   "qml/LoginPage.qml"
+  ]
+ },
+ "Contraseña": {
+  "plural": false,
+  "en": [
+   "qml/LoginPage.qml"
+  ]
+ },
+ "Confirmar": {
+  "plural": false,
+  "en": [
+   "qml/LoginPage.qml"
+  ]
+ },
+ "1. En el navegador, entra a tiktok.com con tu cuenta.": {
+  "plural": false,
+  "en": [
+   "qml/LoginPage.qml"
+  ]
+ },
+ "2. Con una extensión como Cookie-Editor, exporta las cookies (Export → JSON).": {
+  "plural": false,
+  "en": [
+   "qml/LoginPage.qml"
+  ]
+ },
+ "3. Pégalas aquí. También sirve la línea \"Cookie:\" de las herramientas de desarrollador.": {
+  "plural": false,
+  "en": [
+   "qml/LoginPage.qml"
+  ]
+ },
+ "Pega aquí las cookies…": {
+  "plural": false,
+  "en": [
+   "qml/LoginPage.qml"
+  ]
+ },
+ "Entrar con esta sesión": {
+  "plural": false,
+  "en": [
+   "qml/LoginPage.qml"
+  ]
+ },
+ "Las cookies dan acceso total a tu cuenta: no las compartas con nadie.": {
+  "plural": false,
+  "en": [
+   "qml/LoginPage.qml"
+  ]
+ },
+ "Generar otro código": {
+  "plural": false,
+  "en": [
+   "qml/LoginPage.qml"
+  ]
+ },
+ "Volver al código QR": {
+  "plural": false,
+  "en": [
+   "qml/LoginPage.qml"
+  ]
+ },
+ "Usar la sesión del navegador": {
+  "plural": false,
+  "en": [
+   "qml/LoginPage.qml"
+  ]
+ },
+ "%1 y %n más⟦personas⟧": {
+  "plural": true,
+  "en": [
+   "qml/Main.qml",
+   "src/dmClient.cpp"
+  ]
+ },
+ "Alguien": {
+  "plural": false,
+  "en": [
+   "qml/Main.qml",
+   "src/dmClient.cpp"
+  ]
+ },
+ "Y %n notificación(es) más": {
+  "plural": true,
+  "en": [
+   "qml/Main.qml"
+  ]
+ },
+ "Tu racha con %1 se vence pronto": {
+  "plural": false,
+  "en": [
+   "qml/Main.qml"
+  ]
+ },
+ "Racha de %n día(s) · quedan %1. Escríbanse antes de las %2.": {
+  "plural": true,
+  "en": [
+   "qml/Main.qml"
+  ]
+ },
+ "%1: “%2”⟦aviso: comentario⟧": {
+  "plural": false,
+  "en": [
+   "qml/Main.qml"
+  ]
+ },
+ "LinkTok sigue abierto": {
+  "plural": false,
+  "en": [
+   "qml/Main.qml"
+  ]
+ },
+ "Está junto al reloj. Para cerrarlo del todo: clic derecho en su ícono › Salir.": {
+  "plural": false,
+  "en": [
+   "qml/Main.qml"
+  ]
+ },
+ "%1 en %2⟦persona en un grupo⟧": {
+  "plural": false,
+  "en": [
+   "qml/Main.qml"
+  ]
+ },
+ "Mensaje nuevo": {
+  "plural": false,
+  "en": [
+   "qml/Main.qml"
+  ]
+ },
+ "Nuevo mensaje": {
+  "plural": false,
+  "en": [
+   "qml/Main.qml",
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Te envió un mensaje": {
+  "plural": false,
+  "en": [
+   "qml/Main.qml"
+  ]
+ },
+ "Solicitud de mensaje · %1": {
+  "plural": false,
+  "en": [
+   "qml/Main.qml"
+  ]
+ },
+ "No se pudo descargar: %1": {
+  "plural": false,
+  "en": [
+   "qml/Main.qml"
+  ]
+ },
+ "%n archivo(s) guardado(s) en LinkTok Downloads": {
+  "plural": true,
+  "en": [
+   "qml/Main.qml"
+  ]
+ },
+ "Guardado en Descargas › LinkTok Downloads": {
+  "plural": false,
+  "en": [
+   "qml/Main.qml",
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "No se pudo completar": {
+  "plural": false,
+  "en": [
+   "qml/Main.qml"
+  ]
+ },
+ "Guardados": {
+  "plural": false,
+  "en": [
+   "qml/Main.qml",
+   "qml/ProfilePage.qml",
+   "qml/QuickOpen.qml",
+   "qml/SavedPage.qml",
+   "qml/Sidebar.qml"
+  ]
+ },
+ "Mensajes": {
+  "plural": false,
+  "en": [
+   "qml/Main.qml",
+   "qml/MessagesPage.qml",
+   "qml/QuickOpen.qml",
+   "qml/Sidebar.qml"
+  ]
+ },
+ "Explorar": {
+  "plural": false,
+  "en": [
+   "qml/Main.qml",
+   "qml/QuickOpen.qml",
+   "qml/Sidebar.qml"
+  ]
+ },
+ "Verificación lista, ya puedes seguir": {
+  "plural": false,
+  "en": [
+   "qml/Main.qml"
+  ]
+ },
+ "TikTok pide verificación": {
+  "plural": false,
+  "en": [
+   "qml/Main.qml"
+  ]
+ },
+ "Resuelve el captcha para seguir usando la app": {
+  "plural": false,
+  "en": [
+   "qml/Main.qml"
+  ]
+ },
+ "Resolver captcha": {
+  "plural": false,
+  "en": [
+   "qml/Main.qml"
+  ]
+ },
+ "Verificación de TikTok": {
+  "plural": false,
+  "en": [
+   "qml/Main.qml",
+   "src/captchaHelper.cpp"
+  ]
+ },
+ "Cargando el captcha…": {
+  "plural": false,
+  "en": [
+   "qml/Main.qml"
+  ]
+ },
+ "¿No carga? Abrir en una ventana aparte": {
+  "plural": false,
+  "en": [
+   "qml/Main.qml"
+  ]
+ },
+ "No está en vivo": {
+  "plural": false,
+  "en": [
+   "qml/Main.qml",
+   "src/liveClient.cpp"
+  ]
+ },
+ "Copiado": {
+  "plural": false,
+  "en": [
+   "qml/Main.qml"
+  ]
+ },
+ "Aceptar": {
+  "plural": false,
+  "en": [
+   "qml/Main.qml",
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Sticker agregado a favoritos": {
+  "plural": false,
+  "en": [
+   "qml/Main.qml"
+  ]
+ },
+ "Sticker quitado de favoritos": {
+  "plural": false,
+  "en": [
+   "qml/Main.qml"
+  ]
+ },
+ "No se pudo enviar el GIF": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "No se pudo enviar el sticker": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "No se pudo enviar la tarjeta": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "No se pudo enviar la invitación": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "No se pudo enviar el sonido": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "No se pudo enviar el mensaje": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "%1: %2⟦aviso: motivo⟧": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Hasta 20 archivos a la vez": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Solo se pueden adjuntar fotos y videos": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Nuevo grupo": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Creando el grupo…": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Añadir": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Ocultar el mensaje a…": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Susurrar a…": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Reenviar a": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "todos⟦mención a todo el grupo⟧": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Enviar un GIF": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Compartir la invitación de un grupo": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "https://…  (enlace del GIF)": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Enlace del grupo": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "TikTok no dejó añadir a %1": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "No se pudo hacer el cambio": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Nombre cambiado": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Descripción cambiada": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Foto del grupo cambiada": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Apodo cambiado": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Se añadió al grupo": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Ya no está en el grupo": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Rol cambiado": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Solicitud respondida": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Saliste del grupo": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml",
+   "src/dmClient.cpp"
+  ]
+ },
+ "Grupo cerrado": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "No se pudo traducir: %1": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Guardada en Descargas › LinkTok Downloads": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "No se pudo guardar: %1": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml",
+   "qml/SettingsContent.qml",
+   "qml/SettingsPage.qml",
+   "qml/SettingsScreenTime.qml"
+  ]
+ },
+ "Nadie lo ha visto todavía": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Visto por %n": {
+  "plural": true,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Adjuntar fotos y videos": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Foto del grupo": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Imágenes": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml",
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Subiendo la foto…": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Subiendo el fondo…": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Racha de %n día(s)": {
+  "plural": true,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Racha de %n día(s), encendida hoy.\nSe apaga %1 y desde ahí tendrán hasta %2 para mantenerla.": {
+  "plural": true,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Racha de %n día(s), encendida hoy.\nSe apaga %1.": {
+  "plural": true,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Racha de %n día(s) apagada.\nTienen hasta %1 (quedan %2) para escribirse y revivirla.": {
+  "plural": true,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Racha de %n día(s): el plazo para revivirla ya pasó.": {
+  "plural": true,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Chat fijado arriba": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Chat desfijado": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Chat silenciado": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Notificaciones activadas": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Chat destacado": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Ya no está destacado": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Usuario bloqueado": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Usuario desbloqueado": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Fondo cambiado para todos": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Fondo quitado": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Chat eliminado": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Marcar como leído": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Desfijar": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Fijar arriba": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Activar notificaciones": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Silenciar⟦avisos de un chat⟧": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Poner un fondo": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Eliminar chat": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "¿Eliminar este chat? Se borra solo para ti; seguirás en el grupo.": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "¿Eliminar este chat? Se borra solo para ti; la otra persona lo conserva.": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Escribiendo…": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "%1 está escribiendo…": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "%1 y %2 están escribiendo…": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "%1 y %n más están escribiendo…": {
+  "plural": true,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Mensaje copiado": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Mensaje fijado": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Mensaje desfijado": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "No se pudo fijar": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "No se pudo desfijar": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "No se pudo anular el envío": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "No se pudo eliminar": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Se anuló el envío": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Mensaje eliminado para ti": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Video": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml",
+   "qml/SettingsComments.qml",
+   "qml/TabStrip.qml",
+   "src/dmClient.cpp"
+  ]
+ },
+ "Publicación": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml",
+   "src/dmClient.cpp"
+  ]
+ },
+ "Sticker": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml",
+   "src/apiClient.cpp",
+   "src/dmClient.cpp"
+  ]
+ },
+ "📷 Foto": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml",
+   "src/dmClient.cpp"
+  ]
+ },
+ "🎬 Video": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml",
+   "src/dmClient.cpp"
+  ]
+ },
+ "🎤 Mensaje de voz %1": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Sonido": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml",
+   "qml/MusicPage.qml",
+   "qml/TabStrip.qml",
+   "src/dmClient.cpp"
+  ]
+ },
+ "Perfil": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml",
+   "qml/QuickOpen.qml",
+   "src/dmClient.cpp"
+  ]
+ },
+ "LIVE de %1": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml",
+   "src/dmClient.cpp"
+  ]
+ },
+ "📞 Llamada": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml",
+   "src/dmClient.cpp"
+  ]
+ },
+ "Tarjeta": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "🥚 Mascota de racha": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml",
+   "src/dmClient.cpp"
+  ]
+ },
+ "Invitación a %1": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Invitación a un grupo": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Comentario": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "No se encontró el mensaje original": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Oculto para %1": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml",
+   "src/dmClient.cpp"
+  ]
+ },
+ "Solo lo ve %1": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml",
+   "src/dmClient.cpp"
+  ]
+ },
+ "TikTok usó la burbuja que tienes elegida en el teléfono": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "activo ahora en el chat": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "activo aquí hace %n min": {
+  "plural": true,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "activo aquí %1": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Hoy %1": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Solicitudes de mensajes": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Buscar un chat": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Abrirlas aquí no avisa que las viste. Solo se aceptan con el botón Aceptar.": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Visto": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "No se pudieron cargar los mensajes": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Aún no tienes mensajes": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Tus mensajes": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Elige un chat para leerlo y responder": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Tú: %1": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml",
+   "src/dmClient.cpp"
+  ]
+ },
+ "Recuperar racha": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Respondiendo a ti": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Respondiendo a %1": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Respondiendo a un mensaje": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Eliminó: %1": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Anulaste el envío de este mensaje": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Se eliminó este mensaje": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "%1 eliminó un mensaje": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Alguien eliminó un mensaje": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "👤 Perfil compartido: %1": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Mensaje no disponible en la web": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml",
+   "src/dmClient.cpp"
+  ]
+ },
+ "Mensaje no compatible": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "No se pudo cargar la foto": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "%1 videos": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml",
+   "qml/MusicPage.qml"
+  ]
+ },
+ "Ver sonido": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Escúchala en el teléfono": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "LIVE terminado": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Ver LIVE": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Ya no está\ndisponible": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "No enviado": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Leído": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "No se pudo cargar el chat": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "%1 quiere enviarte mensajes. No sabrá que los viste hasta que aceptes.": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Esta persona quiere enviarte mensajes. No sabrá que los viste hasta que aceptes.": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "No se pudo aceptar: %1": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Aceptando…": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Sí, aceptar solicitud": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "No lo verá %1": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Susurro: solo lo verá %1": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Avisar a todo el grupo": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "GIF desde un enlace": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Invitar a una mascota de racha": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Burbuja de mis mensajes": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Los stickers no se pueden mandar en susurro": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Conectando…": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Añade un mensaje (se manda al final)": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Enviar un mensaje…": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Suelta aquí las fotos y videos": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Este sonido no se puede escuchar aquí": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "No se pudo cargar el sonido": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml",
+   "src/apiClient.cpp"
+  ]
+ },
+ "Guardando el video…": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "No se pudo cargar el video. Cierra e inténtalo de nuevo.": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Video no disponible": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml",
+   "src/apiClient.cpp"
+  ]
+ },
+ "Lo enviaste tú": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Enviado por %1": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Buscando videos más antiguos…": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "No hay videos más antiguos en este chat": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Copiar texto": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Reenviar": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Traducir": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Guardar foto": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Guardar video": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Quién lo vio": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Responder en susurro": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Enviar este sticker": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Quitar de favoritos": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Agregar a favoritos": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Fijar en el chat": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Anular envío": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Eliminar para mí": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "¿Anular el envío? El mensaje desaparecerá para todos en el chat.": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "¿Eliminar este mensaje para ti? Los demás lo seguirán viendo.": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Anular⟦el envío de un mensaje⟧": {
+  "plural": false,
+  "en": [
+   "qml/MessagesPage.qml"
+  ]
+ },
+ "Compartir sonido": {
+  "plural": false,
+  "en": [
+   "qml/MusicPage.qml"
+  ]
+ },
+ "%n video(s)": {
+  "plural": true,
+  "en": [
+   "qml/MusicPage.qml"
+  ]
+ },
+ "Sonido original": {
+  "plural": false,
+  "en": [
+   "qml/MusicPage.qml"
+  ]
+ },
+ "Videos con este sonido": {
+  "plural": false,
+  "en": [
+   "qml/MusicPage.qml"
+  ]
+ },
+ "No hay videos con este sonido": {
+  "plural": false,
+  "en": [
+   "qml/MusicPage.qml"
+  ]
+ },
+ "Me gusta": {
+  "plural": false,
+  "en": [
+   "qml/NotificationsPage.qml",
+   "qml/SettingsPage.qml",
+   "qml/Sidebar.qml"
+  ]
+ },
+ "Menciones": {
+  "plural": false,
+  "en": [
+   "qml/NotificationsPage.qml",
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Seguidores": {
+  "plural": false,
+  "en": [
+   "qml/NotificationsPage.qml",
+   "qml/ProfilePage.qml",
+   "qml/UserCardPopup.qml",
+   "qml/UserListPanel.qml"
+  ]
+ },
+ "Avisos": {
+  "plural": false,
+  "en": [
+   "qml/NotificationsPage.qml",
+   "qml/QuickOpen.qml"
+  ]
+ },
+ "%1 y %n persona(s) más le gustó tu video": {
+  "plural": true,
+  "en": [
+   "qml/NotificationsPage.qml"
+  ]
+ },
+ "%1 le gustó tu video": {
+  "plural": false,
+  "en": [
+   "qml/NotificationsPage.qml"
+  ]
+ },
+ "%1 y %n persona(s) más le gustó tu comentario": {
+  "plural": true,
+  "en": [
+   "qml/NotificationsPage.qml"
+  ]
+ },
+ "%1 le gustó tu comentario": {
+  "plural": false,
+  "en": [
+   "qml/NotificationsPage.qml"
+  ]
+ },
+ "%1 y %n persona(s) más": {
+  "plural": true,
+  "en": [
+   "qml/NotificationsPage.qml"
+  ]
+ },
+ "%1 comentó tu video": {
+  "plural": false,
+  "en": [
+   "qml/NotificationsPage.qml"
+  ]
+ },
+ "%1 respondió a tu comentario": {
+  "plural": false,
+  "en": [
+   "qml/NotificationsPage.qml"
+  ]
+ },
+ "%1 te mencionó": {
+  "plural": false,
+  "en": [
+   "qml/NotificationsPage.qml"
+  ]
+ },
+ "%1 empezó a seguirte": {
+  "plural": false,
+  "en": [
+   "qml/NotificationsPage.qml"
+  ]
+ },
+ "Se siguen mutuamente": {
+  "plural": false,
+  "en": [
+   "qml/NotificationsPage.qml"
+  ]
+ },
+ "Te sigue": {
+  "plural": false,
+  "en": [
+   "qml/NotificationsPage.qml"
+  ]
+ },
+ "No se pudieron cargar las notificaciones": {
+  "plural": false,
+  "en": [
+   "qml/NotificationsPage.qml"
+  ]
+ },
+ "No hay notificaciones aquí": {
+  "plural": false,
+  "en": [
+   "qml/NotificationsPage.qml"
+  ]
+ },
+ "LinkTok — avisos": {
+  "plural": false,
+  "en": [
+   "qml/NotificationToasts.qml"
+  ]
+ },
+ "LinkTok · ahora": {
+  "plural": false,
+  "en": [
+   "qml/NotificationToasts.qml"
+  ]
+ },
+ "Sonido guardado en tu cuenta": {
+  "plural": false,
+  "en": [
+   "qml/ProfileMusic.qml"
+  ]
+ },
+ "Sonido quitado de guardados": {
+  "plural": false,
+  "en": [
+   "qml/ProfileMusic.qml"
+  ]
+ },
+ "No se pudo reproducir la canción": {
+  "plural": false,
+  "en": [
+   "qml/ProfileMusic.qml"
+  ]
+ },
+ "Se usa en %n video(s)": {
+  "plural": true,
+  "en": [
+   "qml/ProfileMusic.qml"
+  ]
+ },
+ "Se usa en %1 videos": {
+  "plural": false,
+  "en": [
+   "qml/ProfileMusic.qml"
+  ]
+ },
+ "TikTok no entregó las cifras del perfil: %1": {
+  "plural": false,
+  "en": [
+   "qml/ProfilePage.qml"
+  ]
+ },
+ "Videos": {
+  "plural": false,
+  "en": [
+   "qml/ProfilePage.qml",
+   "qml/SearchPage.qml"
+  ]
+ },
+ "Este usuario aún no ha publicado videos": {
+  "plural": false,
+  "en": [
+   "qml/ProfilePage.qml"
+  ]
+ },
+ "Reposts": {
+  "plural": false,
+  "en": [
+   "qml/ProfilePage.qml"
+  ]
+ },
+ "Este usuario no ha reposteado videos": {
+  "plural": false,
+  "en": [
+   "qml/ProfilePage.qml"
+  ]
+ },
+ "Stickers": {
+  "plural": false,
+  "en": [
+   "qml/ProfilePage.qml"
+  ]
+ },
+ "Música": {
+  "plural": false,
+  "en": [
+   "qml/ProfilePage.qml"
+  ]
+ },
+ "Este artista no tiene canciones disponibles": {
+  "plural": false,
+  "en": [
+   "qml/ProfilePage.qml"
+  ]
+ },
+ "No tienes videos guardados en tu cuenta": {
+  "plural": false,
+  "en": [
+   "qml/ProfilePage.qml"
+  ]
+ },
+ "Me gusta⟦pestaña con los videos que te gustaron⟧": {
+  "plural": false,
+  "en": [
+   "qml/ProfilePage.qml"
+  ]
+ },
+ "Todavía no te ha gustado ningún video": {
+  "plural": false,
+  "en": [
+   "qml/ProfilePage.qml"
+  ]
+ },
+ "Nombre copiado": {
+  "plural": false,
+  "en": [
+   "qml/ProfilePage.qml"
+  ]
+ },
+ "Usuario copiado": {
+  "plural": false,
+  "en": [
+   "qml/ProfilePage.qml"
+  ]
+ },
+ "Artista": {
+  "plural": false,
+  "en": [
+   "qml/ProfilePage.qml"
+  ]
+ },
+ "Cuenta privada": {
+  "plural": false,
+  "en": [
+   "qml/ProfilePage.qml",
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Editar perfil": {
+  "plural": false,
+  "en": [
+   "qml/ProfilePage.qml",
+   "qml/QuickOpen.qml",
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Abrir en TikTok": {
+  "plural": false,
+  "en": [
+   "qml/ProfilePage.qml",
+   "qml/SubscriptionPopup.qml"
+  ]
+ },
+ "Siguiendo⟦cifra del perfil⟧": {
+  "plural": false,
+  "en": [
+   "qml/ProfilePage.qml"
+  ]
+ },
+ "Me gusta⟦cifra del perfil⟧": {
+  "plural": false,
+  "en": [
+   "qml/ProfilePage.qml",
+   "qml/UserCardPopup.qml"
+  ]
+ },
+ "Sin biografía.": {
+  "plural": false,
+  "en": [
+   "qml/ProfilePage.qml"
+  ]
+ },
+ "Descripción copiada": {
+  "plural": false,
+  "en": [
+   "qml/ProfilePage.qml"
+  ]
+ },
+ "Suscripción": {
+  "plural": false,
+  "en": [
+   "qml/ProfilePage.qml",
+   "qml/SubscriptionPopup.qml"
+  ]
+ },
+ "Perfil cargado parcialmente": {
+  "plural": false,
+  "en": [
+   "qml/ProfilePage.qml"
+  ]
+ },
+ "No se pudo cargar el perfil": {
+  "plural": false,
+  "en": [
+   "qml/ProfilePage.qml"
+  ]
+ },
+ "Esta cuenta es privada": {
+  "plural": false,
+  "en": [
+   "qml/ProfilePage.qml"
+  ]
+ },
+ "Compartir perfil": {
+  "plural": false,
+  "en": [
+   "qml/ProfilePage.qml"
+  ]
+ },
+ "Enviar sticker": {
+  "plural": false,
+  "en": [
+   "qml/ProfileStickers.qml"
+  ]
+ },
+ "Ver el video original": {
+  "plural": false,
+  "en": [
+   "qml/ProfileStickers.qml"
+  ]
+ },
+ "Ir a": {
+  "plural": false,
+  "en": [
+   "qml/QuickOpen.qml"
+  ]
+ },
+ "Configuración": {
+  "plural": false,
+  "en": [
+   "qml/QuickOpen.qml",
+   "qml/SettingsPage.qml",
+   "qml/Sidebar.qml",
+   "qml/TabStrip.qml"
+  ]
+ },
+ "Tema": {
+  "plural": false,
+  "en": [
+   "qml/QuickOpen.qml"
+  ]
+ },
+ "Acción": {
+  "plural": false,
+  "en": [
+   "qml/QuickOpen.qml"
+  ]
+ },
+ "Chat": {
+  "plural": false,
+  "en": [
+   "qml/QuickOpen.qml"
+  ]
+ },
+ "Mi perfil": {
+  "plural": false,
+  "en": [
+   "qml/QuickOpen.qml"
+  ]
+ },
+ "Privacidad": {
+  "plural": false,
+  "en": [
+   "qml/QuickOpen.qml",
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Historial": {
+  "plural": false,
+  "en": [
+   "qml/QuickOpen.qml",
+   "qml/SettingsHistory.qml",
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Mis comentarios": {
+  "plural": false,
+  "en": [
+   "qml/QuickOpen.qml",
+   "qml/SettingsComments.qml",
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Tiempo en pantalla": {
+  "plural": false,
+  "en": [
+   "qml/QuickOpen.qml",
+   "qml/SettingsPage.qml",
+   "qml/SettingsScreenTime.qml"
+  ]
+ },
+ "Contenido": {
+  "plural": false,
+  "en": [
+   "qml/QuickOpen.qml",
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Cuentas bloqueadas": {
+  "plural": false,
+  "en": [
+   "qml/QuickOpen.qml",
+   "qml/SettingsBlocked.qml",
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Apariencia": {
+  "plural": false,
+  "en": [
+   "qml/QuickOpen.qml",
+   "qml/SettingsAppearance.qml",
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Aplicación": {
+  "plural": false,
+  "en": [
+   "qml/QuickOpen.qml",
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Activar el sonido": {
+  "plural": false,
+  "en": [
+   "qml/QuickOpen.qml"
+  ]
+ },
+ "Silenciar": {
+  "plural": false,
+  "en": [
+   "qml/QuickOpen.qml",
+   "qml/Sidebar.qml"
+  ]
+ },
+ "Quitar subtítulos": {
+  "plural": false,
+  "en": [
+   "qml/QuickOpen.qml"
+  ]
+ },
+ "Poner subtítulos": {
+  "plural": false,
+  "en": [
+   "qml/QuickOpen.qml"
+  ]
+ },
+ "Dejar de pasar videos solo": {
+  "plural": false,
+  "en": [
+   "qml/QuickOpen.qml"
+  ]
+ },
+ "Pasar videos solo": {
+  "plural": false,
+  "en": [
+   "qml/QuickOpen.qml"
+  ]
+ },
+ "Buscar “%1”": {
+  "plural": false,
+  "en": [
+   "qml/QuickOpen.qml"
+  ]
+ },
+ "Ir a una sección, ajuste, tema, chat o @usuario": {
+  "plural": false,
+  "en": [
+   "qml/QuickOpen.qml"
+  ]
+ },
+ "Lo que guardaste en tu cuenta de TikTok, del más reciente al más antiguo": {
+  "plural": false,
+  "en": [
+   "qml/SavedPage.qml"
+  ]
+ },
+ "No se pudieron cargar los guardados de tu cuenta: %1": {
+  "plural": false,
+  "en": [
+   "qml/SavedPage.qml"
+  ]
+ },
+ "Todavía no tienes videos guardados": {
+  "plural": false,
+  "en": [
+   "qml/SavedPage.qml"
+  ]
+ },
+ "Toca el ícono de guardar en cualquier video del feed y aparecerá aquí.": {
+  "plural": false,
+  "en": [
+   "qml/SavedPage.qml"
+  ]
+ },
+ "Búsqueda · %1": {
+  "plural": false,
+  "en": [
+   "qml/SearchHint.qml"
+  ]
+ },
+ "Buscar: %1": {
+  "plural": false,
+  "en": [
+   "qml/SearchHint.qml"
+  ]
+ },
+ "Buscar en TikTok": {
+  "plural": false,
+  "en": [
+   "qml/SearchPage.qml"
+  ]
+ },
+ "Usuarios": {
+  "plural": false,
+  "en": [
+   "qml/SearchPage.qml"
+  ]
+ },
+ "Fotos": {
+  "plural": false,
+  "en": [
+   "qml/SearchPage.qml"
+  ]
+ },
+ "%1 Seguidores  ·  %2 Me gusta": {
+  "plural": false,
+  "en": [
+   "qml/SearchPage.qml"
+  ]
+ },
+ "No se pudo buscar": {
+  "plural": false,
+  "en": [
+   "qml/SearchPage.qml"
+  ]
+ },
+ "Sin resultados para “%1”": {
+  "plural": false,
+  "en": [
+   "qml/SearchPage.qml"
+  ]
+ },
+ "Solo para esta PC. Los videos, las historias y los LIVE siempre van sobre fondo oscuro.": {
+  "plural": false,
+  "en": [
+   "qml/SettingsAppearance.qml"
+  ]
+ },
+ "Temas oscuros": {
+  "plural": false,
+  "en": [
+   "qml/SettingsAppearance.qml"
+  ]
+ },
+ "Temas claros": {
+  "plural": false,
+  "en": [
+   "qml/SettingsAppearance.qml"
+  ]
+ },
+ "Color de acento": {
+  "plural": false,
+  "en": [
+   "qml/SettingsAppearance.qml"
+  ]
+ },
+ "El del tema": {
+  "plural": false,
+  "en": [
+   "qml/SettingsAppearance.qml"
+  ]
+ },
+ "El mismo color en todos los temas. La paleta vuelve al de cada tema.": {
+  "plural": false,
+  "en": [
+   "qml/SettingsAppearance.qml"
+  ]
+ },
+ "Más⟦más opciones⟧": {
+  "plural": false,
+  "en": [
+   "qml/SettingsAppearance.qml"
+  ]
+ },
+ "Colores del video": {
+  "plural": false,
+  "en": [
+   "qml/SettingsAppearance.qml"
+  ]
+ },
+ "Los colores del video que ves tiñen un poco toda la app": {
+  "plural": false,
+  "en": [
+   "qml/SettingsAppearance.qml"
+  ]
+ },
+ "Claro u oscuro según el sistema": {
+  "plural": false,
+  "en": [
+   "qml/SettingsAppearance.qml"
+  ]
+ },
+ "Cambia solo entre %1 y %2, los últimos que elegiste": {
+  "plural": false,
+  "en": [
+   "qml/SettingsAppearance.qml"
+  ]
+ },
+ "No se pudo cambiar: %1": {
+  "plural": false,
+  "en": [
+   "qml/SettingsBlocked.qml"
+  ]
+ },
+ "Cuenta bloqueada": {
+  "plural": false,
+  "en": [
+   "qml/SettingsBlocked.qml"
+  ]
+ },
+ "Cuenta desbloqueada": {
+  "plural": false,
+  "en": [
+   "qml/SettingsBlocked.qml"
+  ]
+ },
+ "No pueden ver tus videos, comentarte ni escribirte.": {
+  "plural": false,
+  "en": [
+   "qml/SettingsBlocked.qml"
+  ]
+ },
+ "No has bloqueado a nadie": {
+  "plural": false,
+  "en": [
+   "qml/SettingsBlocked.qml"
+  ]
+ },
+ "Ese video ya no está disponible": {
+  "plural": false,
+  "en": [
+   "qml/SettingsComments.qml"
+  ]
+ },
+ "Más recientes": {
+  "plural": false,
+  "en": [
+   "qml/SettingsComments.qml"
+  ]
+ },
+ "Más antiguos": {
+  "plural": false,
+  "en": [
+   "qml/SettingsComments.qml"
+  ]
+ },
+ "En respuesta a %1": {
+  "plural": false,
+  "en": [
+   "qml/SettingsComments.qml"
+  ]
+ },
+ "En respuesta a alguien": {
+  "plural": false,
+  "en": [
+   "qml/SettingsComments.qml"
+  ]
+ },
+ "El video ya no está disponible": {
+  "plural": false,
+  "en": [
+   "qml/SettingsComments.qml",
+   "src/dmClient.cpp"
+  ]
+ },
+ "Video de %1": {
+  "plural": false,
+  "en": [
+   "qml/SettingsComments.qml"
+  ]
+ },
+ "¿Borrar comentario?": {
+  "plural": false,
+  "en": [
+   "qml/SettingsComments.qml"
+  ]
+ },
+ "Borrar": {
+  "plural": false,
+  "en": [
+   "qml/SettingsComments.qml",
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "No hay más comentarios": {
+  "plural": false,
+  "en": [
+   "qml/SettingsComments.qml"
+  ]
+ },
+ "No se pudieron cargar tus comentarios": {
+  "plural": false,
+  "en": [
+   "qml/SettingsComments.qml"
+  ]
+ },
+ "Aún no has comentado nada": {
+  "plural": false,
+  "en": [
+   "qml/SettingsComments.qml"
+  ]
+ },
+ "Esa palabra ya está en la lista": {
+  "plural": false,
+  "en": [
+   "qml/SettingsContent.qml"
+  ]
+ },
+ "Elige al menos un feed": {
+  "plural": false,
+  "en": [
+   "qml/SettingsContent.qml"
+  ]
+ },
+ "No se pudieron cargar las palabras: %1": {
+  "plural": false,
+  "en": [
+   "qml/SettingsContent.qml"
+  ]
+ },
+ "Palabra filtrada": {
+  "plural": false,
+  "en": [
+   "qml/SettingsContent.qml"
+  ]
+ },
+ "Palabra quitada": {
+  "plural": false,
+  "en": [
+   "qml/SettingsContent.qml"
+  ]
+ },
+ "Preferencias de contenido": {
+  "plural": false,
+  "en": [
+   "qml/SettingsContent.qml"
+  ]
+ },
+ "No verás publicaciones con estas palabras en el título, la descripción o los stickers. TikTok no deja filtrar algunas.": {
+  "plural": false,
+  "en": [
+   "qml/SettingsContent.qml"
+  ]
+ },
+ "Palabra o hashtag": {
+  "plural": false,
+  "en": [
+   "qml/SettingsContent.qml"
+  ]
+ },
+ "Filtrar⟦no ver videos con esa palabra⟧": {
+  "plural": false,
+  "en": [
+   "qml/SettingsContent.qml"
+  ]
+ },
+ "En:⟦en qué feeds se filtra⟧": {
+  "plural": false,
+  "en": [
+   "qml/SettingsContent.qml"
+  ]
+ },
+ "No has filtrado ninguna palabra": {
+  "plural": false,
+  "en": [
+   "qml/SettingsContent.qml"
+  ]
+ },
+ "Quitar los LIVE del feed": {
+  "plural": false,
+  "en": [
+   "qml/SettingsContent.qml"
+  ]
+ },
+ "En Para ti, Siguiendo y Amigos saldrán solo videos. Los LIVE siguen en su sección.": {
+  "plural": false,
+  "en": [
+   "qml/SettingsContent.qml"
+  ]
+ },
+ "Omitir videos con destellos de luz": {
+  "plural": false,
+  "en": [
+   "qml/SettingsContent.qml"
+  ]
+ },
+ "Los que TikTok marca con advertencia para personas fotosensibles no saldrán en tus feeds.": {
+  "plural": false,
+  "en": [
+   "qml/SettingsContent.qml"
+  ]
+ },
+ "Aquí solo sale lo que viste en el celular. TikTok ya no guarda en el historial lo que ves en la web ni en esta app.": {
+  "plural": false,
+  "en": [
+   "qml/SettingsHistory.qml"
+  ]
+ },
+ "Buscar en tu historial": {
+  "plural": false,
+  "en": [
+   "qml/SettingsHistory.qml"
+  ]
+ },
+ "No hay más videos": {
+  "plural": false,
+  "en": [
+   "qml/SettingsHistory.qml"
+  ]
+ },
+ "No se pudo cargar el historial": {
+  "plural": false,
+  "en": [
+   "qml/SettingsHistory.qml"
+  ]
+ },
+ "No viste nada con “%1”": {
+  "plural": false,
+  "en": [
+   "qml/SettingsHistory.qml"
+  ]
+ },
+ "Aún no has visto videos": {
+  "plural": false,
+  "en": [
+   "qml/SettingsHistory.qml"
+  ]
+ },
+ "Ajuste guardado": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml",
+   "qml/SettingsScreenTime.qml"
+  ]
+ },
+ "Perfil actualizado": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "No se pudo actualizar: %1": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Todos": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Nadie": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Bandeja de entrada": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Solicitudes": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "No recibir": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Solo las personas que apruebes podrán seguirte y ver tus videos.": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Quién puede comentar tus videos": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Quién puede hacer dúos con tus videos": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Quién puede hacer Stitch con tus videos": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Quién puede remezclar tus videos": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Mensajes de amigos": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Mensajes de otras personas": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Mensajes de posibles contactos": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Notificaciones en el navegador": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Nuevos seguidores": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Menciones y etiquetas": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Mensajes directos": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Videos de cuentas que sigues": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Videos recomendados": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Directos": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Actividad durante directos": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Otras notificaciones": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Elegir foto de perfil": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Solo para esta PC.": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Al cerrar la ventana": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Cerrar LinkTok": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Se cierra del todo y dejan de llegar avisos": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Dejarla abierta junto al reloj": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Sigue recibiendo mensajes y avisos. Para salir: clic derecho en su ícono › Salir": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Tu escritorio no tiene un sitio para el ícono": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Automático: el mismo de tu sistema": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Cambiar": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Mensajes guardados": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "%1 MB en esta PC": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Los chats que abres se guardan aquí para no volver a pedirlos. Se borran solos al cerrar la sesión.": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "¿Seguro?": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Mensajes guardados borrados": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Foto de perfil": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Cambiar foto": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Descartar": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Tu nombre": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "El nombre solo se puede cambiar una vez cada 7 días.": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Biografía": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Cuéntale al mundo sobre ti": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Guardar cambios": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Cerrar sesión": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Se cierra la sesión en TikTok y se borra la sesión guardada en este equipo.": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Controla quién puede ver e interactuar con tu contenido.": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Elige qué avisos quieres recibir.": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Avisos en esta PC": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Solicitudes de mensaje": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Mostrar el texto del mensaje": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Si lo apagas, solo dice quién te escribió": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Rachas por vencer": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Cuando quedan 3 h y en la última hora": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Comentarios y respuestas": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Avisos de TikTok": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Sonido⟦que los avisos suenen⟧": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Avisar también con la app abierta": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Si no estás mirando esa sección": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Reproducción": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Pausar si no estoy en la PC": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Tras 3 min sin mover el mouse ni el teclado, para no contar videos que no viste": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "En tu cuenta de TikTok (teléfono y web)": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "No se pudo cargar la configuración: %1": {
+  "plural": false,
+  "en": [
+   "qml/SettingsPage.qml"
+  ]
+ },
+ "Esta semana": {
+  "plural": false,
+  "en": [
+   "qml/SettingsScreenTime.qml"
+  ]
+ },
+ "Lo que pasas en TikTok, contando el teléfono y la web. Estos ajustes son de tu cuenta: valen en todos lados.": {
+  "plural": false,
+  "en": [
+   "qml/SettingsScreenTime.qml"
+  ]
+ },
+ "Límite diario": {
+  "plural": false,
+  "en": [
+   "qml/SettingsScreenTime.qml"
+  ]
+ },
+ "TikTok te avisa en el teléfono cuando llegas a ese tiempo.": {
+  "plural": false,
+  "en": [
+   "qml/SettingsScreenTime.qml"
+  ]
+ },
+ "Sin límite": {
+  "plural": false,
+  "en": [
+   "qml/SettingsScreenTime.qml"
+  ]
+ },
+ "Horario de sueño": {
+  "plural": false,
+  "en": [
+   "qml/SettingsScreenTime.qml"
+  ]
+ },
+ "Un recordatorio cuando llega tu hora de dormir.": {
+  "plural": false,
+  "en": [
+   "qml/SettingsScreenTime.qml"
+  ]
+ },
+ "De qué hora a qué hora": {
+  "plural": false,
+  "en": [
+   "qml/SettingsScreenTime.qml"
+  ]
+ },
+ "Resumen semanal": {
+  "plural": false,
+  "en": [
+   "qml/SettingsScreenTime.qml"
+  ]
+ },
+ "Te llega a la bandeja de entrada de TikTok.": {
+  "plural": false,
+  "en": [
+   "qml/SettingsScreenTime.qml"
+  ]
+ },
+ "Uso por día": {
+  "plural": false,
+  "en": [
+   "qml/SettingsScreenTime.qml"
+  ]
+ },
+ "Día %1⟦tiempo de uso durante el día⟧": {
+  "plural": false,
+  "en": [
+   "qml/SettingsScreenTime.qml"
+  ]
+ },
+ "Noche %1⟦tiempo de uso durante la noche⟧": {
+  "plural": false,
+  "en": [
+   "qml/SettingsScreenTime.qml"
+  ]
+ },
+ "Durante el día": {
+  "plural": false,
+  "en": [
+   "qml/SettingsScreenTime.qml"
+  ]
+ },
+ "Durante la noche": {
+  "plural": false,
+  "en": [
+   "qml/SettingsScreenTime.qml"
+  ]
+ },
+ "Total": {
+  "plural": false,
+  "en": [
+   "qml/SettingsScreenTime.qml"
+  ]
+ },
+ "Espacio": {
+  "plural": false,
+  "en": [
+   "qml/Sidebar.qml"
+  ]
+ },
+ "ATAJOS": {
+  "plural": false,
+  "en": [
+   "qml/Sidebar.qml"
+  ]
+ },
+ "Cambiar video": {
+  "plural": false,
+  "en": [
+   "qml/Sidebar.qml"
+  ]
+ },
+ "Pausar": {
+  "plural": false,
+  "en": [
+   "qml/Sidebar.qml"
+  ]
+ },
+ "Ir a…": {
+  "plural": false,
+  "en": [
+   "qml/Sidebar.qml"
+  ]
+ },
+ "Ahora": {
+  "plural": false,
+  "en": [
+   "qml/StoryViewer.qml"
+  ]
+ },
+ "Hace %1 min": {
+  "plural": false,
+  "en": [
+   "qml/StoryViewer.qml"
+  ]
+ },
+ "Hace %1 h": {
+  "plural": false,
+  "en": [
+   "qml/StoryViewer.qml"
+  ]
+ },
+ "No se pudo abrir la historia: %1": {
+  "plural": false,
+  "en": [
+   "qml/StoryViewer.qml"
+  ]
+ },
+ "La historia ya no está disponible": {
+  "plural": false,
+  "en": [
+   "qml/StoryViewer.qml"
+  ]
+ },
+ "Mensaje…": {
+  "plural": false,
+  "en": [
+   "qml/StoryViewer.qml"
+  ]
+ },
+ "Compartir historia": {
+  "plural": false,
+  "en": [
+   "qml/StoryViewer.qml"
+  ]
+ },
+ "No se pudo enviar: %1": {
+  "plural": false,
+  "en": [
+   "qml/StoryViewer.qml"
+  ]
+ },
+ "Mensaje enviado": {
+  "plural": false,
+  "en": [
+   "qml/StoryViewer.qml"
+  ]
+ },
+ "¡Racha recuperada!": {
+  "plural": false,
+  "en": [
+   "qml/StreakRestorePopup.qml"
+  ]
+ },
+ "Recupera tu racha de %n día(s)": {
+  "plural": true,
+  "en": [
+   "qml/StreakRestorePopup.qml"
+  ]
+ },
+ "Recupera tu racha": {
+  "plural": false,
+  "en": [
+   "qml/StreakRestorePopup.qml"
+  ]
+ },
+ "Escríbanse hoy para no perderla otra vez.": {
+  "plural": false,
+  "en": [
+   "qml/StreakRestorePopup.qml"
+  ]
+ },
+ "Queda(n) %n hora(s) para hacerlo. TikTok solo da unas pocas recuperaciones al mes por chat.": {
+  "plural": true,
+  "en": [
+   "qml/StreakRestorePopup.qml"
+  ]
+ },
+ "Recuperando…": {
+  "plural": false,
+  "en": [
+   "qml/StreakRestorePopup.qml"
+  ]
+ },
+ "Recuperar": {
+  "plural": false,
+  "en": [
+   "qml/StreakRestorePopup.qml"
+  ]
+ },
+ "Ahora no": {
+  "plural": false,
+  "en": [
+   "qml/StreakRestorePopup.qml"
+  ]
+ },
+ "%1 al mes": {
+  "plural": false,
+  "en": [
+   "qml/SubscriptionPopup.qml"
+  ]
+ },
+ "Nivel %1": {
+  "plural": false,
+  "en": [
+   "qml/UserCardPopup.qml"
+  ]
+ },
+ "No se pudo cargar la información": {
+  "plural": false,
+  "en": [
+   "qml/UserCardPopup.qml"
+  ]
+ },
+ "No se pudo cargar la lista": {
+  "plural": false,
+  "en": [
+   "qml/UserListPanel.qml"
+  ]
+ },
+ "Aún no tiene seguidores": {
+  "plural": false,
+  "en": [
+   "qml/UserListPanel.qml"
+  ]
+ },
+ "No sigue a nadie todavía": {
+  "plural": false,
+  "en": [
+   "qml/UserListPanel.qml"
+  ]
+ },
+ "¿Sigues ahí?": {
+  "plural": false,
+  "en": [
+   "qml/VideoCard.qml"
+  ]
+ },
+ "Pausamos el video por inactividad. Tócalo para seguir.": {
+  "plural": false,
+  "en": [
+   "qml/VideoCard.qml"
+  ]
+ },
+ "Este LIVE ya terminó o no se pudo cargar": {
+  "plural": false,
+  "en": [
+   "qml/VideoCard.qml"
+  ]
+ },
+ "No se pudo reproducir este video": {
+  "plural": false,
+  "en": [
+   "qml/VideoCard.qml"
+  ]
+ },
+ "No me gusta": {
+  "plural": false,
+  "en": [
+   "qml/VideoCard.qml"
+  ]
+ },
+ "Este video no tiene un archivo para descargar": {
+  "plural": false,
+  "en": [
+   "qml/VideoCard.qml"
+  ]
+ },
+ "Subtítulos desactivados": {
+  "plural": false,
+  "en": [
+   "qml/VideoCard.qml"
+  ]
+ },
+ "Subtítulos activados (automáticos)": {
+  "plural": false,
+  "en": [
+   "qml/VideoCard.qml"
+  ]
+ },
+ "Subtítulos activados": {
+  "plural": false,
+  "en": [
+   "qml/VideoCard.qml"
+  ]
+ },
+ "Compartir publicación": {
+  "plural": false,
+  "en": [
+   "qml/VideoCard.qml"
+  ]
+ },
+ "Compartir video": {
+  "plural": false,
+  "en": [
+   "qml/VideoCard.qml"
+  ]
+ },
+ "Advertencia para personas fotosensibles": {
+  "plural": false,
+  "en": [
+   "qml/VideoCover.qml"
+  ]
+ },
+ "Contenido sensible": {
+  "plural": false,
+  "en": [
+   "qml/VideoCover.qml"
+  ]
+ },
+ "Este video tiene destellos de luz que pueden provocar convulsiones en personas con sensibilidad visual. Si los omites, tampoco te saldrán los demás.": {
+  "plural": false,
+  "en": [
+   "qml/VideoCover.qml"
+  ]
+ },
+ "Este video podría ser molesto para algunas personas.": {
+  "plural": false,
+  "en": [
+   "qml/VideoCover.qml"
+  ]
+ },
+ "Ver de todos modos": {
+  "plural": false,
+  "en": [
+   "qml/VideoCover.qml"
+  ]
+ },
+ "Omitir todos": {
+  "plural": false,
+  "en": [
+   "qml/VideoCover.qml"
+  ]
+ },
+ "Omitir video": {
+  "plural": false,
+  "en": [
+   "qml/VideoCover.qml"
+  ]
+ },
+ "Cargando más videos": {
+  "plural": false,
+  "en": [
+   "qml/VideoFeedView.qml"
+  ]
+ },
+ "Velocidad": {
+  "plural": false,
+  "en": [
+   "qml/VideoMenu.qml"
+  ]
+ },
+ "Auto (%1p)": {
+  "plural": false,
+  "en": [
+   "qml/VideoMenu.qml"
+  ]
+ },
+ "Auto": {
+  "plural": false,
+  "en": [
+   "qml/VideoMenu.qml"
+  ]
+ },
+ "Pasar automáticamente": {
+  "plural": false,
+  "en": [
+   "qml/VideoMenu.qml"
+  ]
+ },
+ "Subtítulos": {
+  "plural": false,
+  "en": [
+   "qml/VideoMenu.qml"
+  ]
+ },
+ "Descargar video": {
+  "plural": false,
+  "en": [
+   "qml/VideoMenu.qml"
+  ]
+ },
+ "Descargar fotos": {
+  "plural": false,
+  "en": [
+   "qml/VideoMenu.qml"
+  ]
+ },
+ "El creador lo etiquetó como «Generado por IA»": {
+  "plural": false,
+  "en": [
+   "qml/VideoNotices.qml"
+  ]
+ },
+ "Incluye contenido generado por IA": {
+  "plural": false,
+  "en": [
+   "qml/VideoNotices.qml"
+  ]
+ },
+ "Colaboración de pago @%1": {
+  "plural": false,
+  "en": [
+   "qml/VideoNotices.qml"
+  ]
+ },
+ "Colaboración de pago": {
+  "plural": false,
+  "en": [
+   "qml/VideoNotices.qml"
+  ]
+ },
+ "Contenido promocional": {
+  "plural": false,
+  "en": [
+   "qml/VideoNotices.qml"
+  ]
+ },
+ "Participar en esta actividad puede causarte daños a ti o a otras personas.": {
+  "plural": false,
+  "en": [
+   "qml/VideoNotices.qml"
+  ]
+ },
+ "Profesionales realizaron o supervisaron lo que se ve en este video. No lo intentes.": {
+  "plural": false,
+  "en": [
+   "qml/VideoNotices.qml"
+  ]
+ },
+ "Lo que se ve en este video lo hacen profesionales cualificados.": {
+  "plural": false,
+  "en": [
+   "qml/VideoNotices.qml"
+  ]
+ },
+ "Abrir en el navegador": {
+  "plural": false,
+  "en": [
+   "qml/VideoPage.qml"
+  ]
+ },
+ "TikTok rechazó la petición (respuesta vacía)": {
+  "plural": false,
+  "en": [
+   "src/apiClient.cpp"
+  ]
+ },
+ "No encontré la cookie sessionid: inicia sesión en tiktok.com en el navegador y vuelve a exportar las cookies": {
+  "plural": false,
+  "en": [
+   "src/apiClient.cpp"
+  ]
+ },
+ "Estado de la cuenta": {
+  "plural": false,
+  "en": [
+   "src/apiClient.cpp"
+  ]
+ },
+ "Es posible que tu cuenta esté en peligro. Ponte en contacto con el servicio de asistencia o inicia sesión y cambia tu contraseña para proteger tu cuenta.": {
+  "plural": false,
+  "en": [
+   "src/apiClient.cpp"
+  ]
+ },
+ "Sesión caducada": {
+  "plural": false,
+  "en": [
+   "src/apiClient.cpp"
+  ]
+ },
+ "Tu sesión caducó. Vuelve a iniciar sesión.": {
+  "plural": false,
+  "en": [
+   "src/apiClient.cpp"
+  ]
+ },
+ "No hay sesión cargada": {
+  "plural": false,
+  "en": [
+   "src/apiClient.cpp"
+  ]
+ },
+ "TikTok pide resolver un captcha": {
+  "plural": false,
+  "en": [
+   "src/apiClient.cpp"
+  ]
+ },
+ "Respuesta inválida de TikTok": {
+  "plural": false,
+  "en": [
+   "src/apiClient.cpp"
+  ]
+ },
+ "TikTok rechazó la acción (respuesta vacía)": {
+  "plural": false,
+  "en": [
+   "src/apiClient.cpp"
+  ]
+ },
+ "No hay sesión o usuario desconocido": {
+  "plural": false,
+  "en": [
+   "src/apiClient.cpp"
+  ]
+ },
+ "TikTok no te deja seguir más cuentas por ahora": {
+  "plural": false,
+  "en": [
+   "src/apiClient.cpp"
+  ]
+ },
+ "TikTok sigue pidiendo verificación (WAF)": {
+  "plural": false,
+  "en": [
+   "src/apiClient.cpp"
+  ]
+ },
+ "No se pudo resolver la verificación de TikTok (WAF)": {
+  "plural": false,
+  "en": [
+   "src/apiClient.cpp"
+  ]
+ },
+ "libcurl-impersonate no disponible: %1": {
+  "plural": false,
+  "en": [
+   "src/apiClient.cpp"
+  ]
+ },
+ "TikTok sigue pidiendo verificación (WAF, Chrome)": {
+  "plural": false,
+  "en": [
+   "src/apiClient.cpp"
+  ]
+ },
+ "No se pudo resolver la verificación de TikTok (WAF, Chrome)": {
+  "plural": false,
+  "en": [
+   "src/apiClient.cpp"
+  ]
+ },
+ "Esta cuenta no existe": {
+  "plural": false,
+  "en": [
+   "src/apiClient.cpp"
+  ]
+ },
+ "La página del perfil no trae datos": {
+  "plural": false,
+  "en": [
+   "src/apiClient.cpp"
+  ]
+ },
+ "No se encontraron cuentas": {
+  "plural": false,
+  "en": [
+   "src/apiClient.cpp"
+  ]
+ },
+ "Sin subtítulos": {
+  "plural": false,
+  "en": [
+   "src/apiClient.cpp"
+  ]
+ },
+ "No se pudo cargar la música": {
+  "plural": false,
+  "en": [
+   "src/apiClient.cpp"
+  ]
+ },
+ "No se pudieron cargar los stickers": {
+  "plural": false,
+  "en": [
+   "src/apiClient.cpp"
+  ]
+ },
+ "TikTok no guardó el sonido": {
+  "plural": false,
+  "en": [
+   "src/apiClient.cpp"
+  ]
+ },
+ "Tu sesión de TikTok se cerró; vuelve a iniciar sesión": {
+  "plural": false,
+  "en": [
+   "src/apiClient.cpp"
+  ]
+ },
+ "No hay una sesión iniciada": {
+  "plural": false,
+  "en": [
+   "src/apiClient.cpp"
+  ]
+ },
+ "HTTP %1, código %2": {
+  "plural": false,
+  "en": [
+   "src/apiClient.cpp"
+  ]
+ },
+ "TikTok respondió con el código %1": {
+  "plural": false,
+  "en": [
+   "src/apiClient.cpp"
+  ]
+ },
+ "código %1": {
+  "plural": false,
+  "en": [
+   "src/apiClient.cpp"
+  ]
+ },
+ "Audio": {
+  "plural": false,
+  "en": [
+   "src/apiClient.cpp"
+  ]
+ },
+ "Foto": {
+  "plural": false,
+  "en": [
+   "src/apiClient.cpp"
+  ]
+ },
+ "(foto, sticker o audio)": {
+  "plural": false,
+  "en": [
+   "src/apiClient.cpp"
+  ]
+ },
+ "TikTok no aceptó la solicitud (HTTP %1)": {
+  "plural": false,
+  "en": [
+   "src/apiClient.cpp"
+  ]
+ },
+ "TikTok no aplicó el cambio (HTTP %1)": {
+  "plural": false,
+  "en": [
+   "src/apiClient.cpp"
+  ]
+ },
+ "TikTok no lo tradujo (HTTP %1)": {
+  "plural": false,
+  "en": [
+   "src/apiClient.cpp"
+  ]
+ },
+ "No se obtuvo el token CSRF": {
+  "plural": false,
+  "en": [
+   "src/apiClient.cpp"
+  ]
+ },
+ "TikTok rechazó el cambio (control de riesgo o captcha)": {
+  "plural": false,
+  "en": [
+   "src/apiClient.cpp"
+  ]
+ },
+ "Estás editando demasiado rápido, espera un rato": {
+  "plural": false,
+  "en": [
+   "src/apiClient.cpp"
+  ]
+ },
+ "TikTok no deja subir la foto con esta cuenta": {
+  "plural": false,
+  "en": [
+   "src/apiClient.cpp"
+  ]
+ },
+ "No se pudo leer la imagen": {
+  "plural": false,
+  "en": [
+   "src/apiClient.cpp",
+   "src/dmClient.cpp",
+   "src/dmUpload.cpp"
+  ]
+ },
+ "No se pudo subir la foto": {
+  "plural": false,
+  "en": [
+   "src/apiClient.cpp"
+  ]
+ },
+ "le gustó tu comentario⟦detrás del nombre⟧": {
+  "plural": false,
+  "en": [
+   "src/apiClient.cpp"
+  ]
+ },
+ "le gustó tu video⟦detrás del nombre⟧": {
+  "plural": false,
+  "en": [
+   "src/apiClient.cpp"
+  ]
+ },
+ "comentó tu video⟦detrás del nombre⟧": {
+  "plural": false,
+  "en": [
+   "src/apiClient.cpp"
+  ]
+ },
+ "respondió a tu comentario⟦detrás del nombre⟧": {
+  "plural": false,
+  "en": [
+   "src/apiClient.cpp"
+  ]
+ },
+ "te mencionó⟦detrás del nombre⟧": {
+  "plural": false,
+  "en": [
+   "src/apiClient.cpp"
+  ]
+ },
+ "empezó a seguirte⟦detrás del nombre⟧": {
+  "plural": false,
+  "en": [
+   "src/apiClient.cpp"
+  ]
+ },
+ "TikTok pide comprobar que eres una persona": {
+  "plural": false,
+  "en": [
+   "src/captchaHelper.cpp"
+  ]
+ },
+ "No se encontró Edge ni Chrome para mostrar el captcha": {
+  "plural": false,
+  "en": [
+   "src/captchaHelper.cpp"
+  ]
+ },
+ "Abriendo el captcha…": {
+  "plural": false,
+  "en": [
+   "src/captchaHelper.cpp"
+  ]
+ },
+ "Se cerró la ventana del captcha sin resolverlo": {
+  "plural": false,
+  "en": [
+   "src/captchaHelper.cpp"
+  ]
+ },
+ "No se pudo abrir el navegador": {
+  "plural": false,
+  "en": [
+   "src/captchaHelper.cpp"
+  ]
+ },
+ "El navegador no respondió": {
+  "plural": false,
+  "en": [
+   "src/captchaHelper.cpp"
+  ]
+ },
+ "Se perdió la conexión con la ventana del captcha": {
+  "plural": false,
+  "en": [
+   "src/captchaHelper.cpp"
+  ]
+ },
+ "No se encontró la ventana del captcha": {
+  "plural": false,
+  "en": [
+   "src/captchaHelper.cpp"
+  ]
+ },
+ "No se pudo controlar la ventana": {
+  "plural": false,
+  "en": [
+   "src/captchaHelper.cpp"
+  ]
+ },
+ "Cargando el captcha de TikTok…": {
+  "plural": false,
+  "en": [
+   "src/captchaHelper.cpp"
+  ]
+ },
+ "TikTok pide comprobar que eres una persona. Resuelve el captcha y esta ventana se cerrará sola.": {
+  "plural": false,
+  "en": [
+   "src/captchaHelper.cpp"
+  ]
+ },
+ "No se pudo cargar el captcha de TikTok": {
+  "plural": false,
+  "en": [
+   "src/captchaHelper.cpp"
+  ]
+ },
+ "Resuelve el captcha": {
+  "plural": false,
+  "en": [
+   "src/captchaHelper.cpp"
+  ]
+ },
+ "Resuelve el captcha en la ventana que se abrió": {
+  "plural": false,
+  "en": [
+   "src/captchaHelper.cpp"
+  ]
+ },
+ "Se cerró el captcha sin resolverlo": {
+  "plural": false,
+  "en": [
+   "src/captchaHelper.cpp"
+  ]
+ },
+ "Error al mostrar el captcha": {
+  "plural": false,
+  "en": [
+   "src/captchaHelper.cpp"
+  ]
+ },
+ "Abriendo el captcha en una ventana…": {
+  "plural": false,
+  "en": [
+   "src/captchaHelper.cpp"
+  ]
+ },
+ "LinkTok — %n notificación(es) nueva(s)": {
+  "plural": true,
+  "en": [
+   "src/desktopNotifier.cpp"
+  ]
+ },
+ "Abrir LinkTok": {
+  "plural": false,
+  "en": [
+   "src/desktopNotifier.cpp"
+  ]
+ },
+ "Salir": {
+  "plural": false,
+  "en": [
+   "src/desktopNotifier.cpp"
+  ]
+ },
+ "TikTok no aceptó el cambio (código %1)": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "TikTok no confirmó el envío": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "Respuesta inválida del servidor de mensajes": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "Error %1": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "🎤 Mensaje de voz": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "Llamada": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "ti": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "Oculto para alguien": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "Solo tú y quien lo envió lo ven": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "Solo lo ve una persona": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "Mensaje eliminado": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "Compartió un video": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "Compartió una publicación": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "Te animó": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "Mensaje de voz": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "Compartió un sonido": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "Compartió un perfil": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "Compartió un comentario": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "💌 Tarjeta": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "Invitación al grupo %1": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "Chat desconocido": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "TikTok restringió el envío de mensajes de esta cuenta": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "TikTok no deja mandar videos a grupos desde la PC": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "TikTok no aceptó el mensaje (código %1)": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "TikTok rechazó el mensaje (código %1)": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "Sin conexión con el servidor de mensajes": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "LIVE desconocido": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "Perfil desconocido": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "Video desconocido": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "Acepta la solicitud antes de responder": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "Comentario desconocido": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "Sonido desconocido": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "Este sticker no se puede reenviar": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "Este sticker no se puede guardar": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "Este sticker no trae su imagen": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "No se pudo bajar el sticker": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "No se pudo guardar el sticker": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "Recientes": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "Favoritos": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "Sticker desconocido": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "TikTok no deja subir archivos con esta cuenta": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "El GIF tiene que ser un enlace https": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "No se pudo descifrar la foto": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp",
+   "src/dmMedia.cpp"
+  ]
+ },
+ "No se pudo escribir en %1": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp",
+   "src/videoProxy.cpp"
+  ]
+ },
+ "No se pudo guardar el video": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "No se pudo preparar la foto": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "Este mensaje no se puede reenviar": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "Ese enlace no es de un grupo": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "Chat no disponible": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "Ya usaron las recuperaciones de este mes en este chat": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "No se puede recuperar porque ya no se siguen mutuamente": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "Esta racha ya no se puede recuperar": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "Invitación desconocida": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "Grupo desconocido": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "TikTok no creó el grupo": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "Usuario desconocido": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp",
+   "src/liveClient.cpp"
+  ]
+ },
+ "TikTok no abrió el chat": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "TikTok no respondió": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "TikTok no dejó cambiar el fondo": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "Mensaje desconocido": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "No es una solicitud de mensajes": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "Chat no encontrado": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "TikTok no aplicó el cambio": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "Solo se puede bloquear en chats privados": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "Creaste el grupo": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "Sacaste a %1 del grupo": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "Ahora eres administrador del grupo": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "Añadiste a %1 al grupo": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "Cambiaste el nombre del grupo a “%1”": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "Ya no estás en el grupo": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "Creaste el grupo y añadiste a %1": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "%1 creó el grupo": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "%1 eliminó a %2 del grupo": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "%1 ahora son administradores": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "%1 ahora es administrador del grupo": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "%1 salieron del grupo": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "%1 salió del grupo": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "%1 añadió a %2 al grupo": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "%1 cambió el nombre del grupo a “%2”": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "%1 no es amigo de nadie de este grupo. Repórtalo si te envía mensajes inapropiados.": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "Se restableció el nombre del grupo porque no cumplía las Normas de la comunidad.": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "Tu seguridad es nuestra prioridad. Si ves mensajes inapropiados en el grupo, repórtalos.": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "%1 fueron eliminados del grupo": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "%1 fue eliminado del grupo": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "%1 creó el grupo y añadió a %2 y %n más": {
+  "plural": true,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "%1 creó el grupo y añadió a %2": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "Actividad del grupo": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "%1 actualizó el grupo": {
+  "plural": false,
+  "en": [
+   "src/dmClient.cpp"
+  ]
+ },
+ "No se pudo mostrar la foto": {
+  "plural": false,
+  "en": [
+   "src/dmMedia.cpp"
+  ]
+ },
+ "No se pudo cargar la burbuja": {
+  "plural": false,
+  "en": [
+   "src/dmMedia.cpp"
+  ]
+ },
+ "TikTok no aceptó el archivo (HTTP %1)": {
+  "plural": false,
+  "en": [
+   "src/dmUpload.cpp"
+  ]
+ },
+ "No se pudo subir el archivo (HTTP %1)": {
+  "plural": false,
+  "en": [
+   "src/dmUpload.cpp"
+  ]
+ },
+ "La imagen pesa demasiado": {
+  "plural": false,
+  "en": [
+   "src/dmUpload.cpp"
+  ]
+ },
+ "No se pudo cifrar la foto": {
+  "plural": false,
+  "en": [
+   "src/dmUpload.cpp"
+  ]
+ },
+ "TikTok no dijo dónde subir la foto": {
+  "plural": false,
+  "en": [
+   "src/dmUpload.cpp"
+  ]
+ },
+ "No se pudo leer el video": {
+  "plural": false,
+  "en": [
+   "src/dmUpload.cpp"
+  ]
+ },
+ "El video pesa más de 200 MB": {
+  "plural": false,
+  "en": [
+   "src/dmUpload.cpp"
+  ]
+ },
+ "TikTok no dijo dónde subir el video": {
+  "plural": false,
+  "en": [
+   "src/dmUpload.cpp"
+  ]
+ },
+ "TikTok no reconoce el video: tiene que ser MP4 (H.264)": {
+  "plural": false,
+  "en": [
+   "src/dmUpload.cpp"
+  ]
+ },
+ "No se encontró libcurl-impersonate: %1": {
+  "plural": false,
+  "en": [
+   "src/impersonateHttp.cpp"
+  ]
+ },
+ "libcurl-impersonate está incompleta (faltan funciones)": {
+  "plural": false,
+  "en": [
+   "src/impersonateHttp.cpp"
+  ]
+ },
+ "…": {
+  "plural": false,
+  "en": [
+   "src/language.h"
+  ]
+ },
+ "Respuesta vacía de TikTok": {
+  "plural": false,
+  "en": [
+   "src/liveClient.cpp"
+  ]
+ },
+ "Error %1 de TikTok": {
+  "plural": false,
+  "en": [
+   "src/liveClient.cpp"
+  ]
+ },
+ "Mensual": {
+  "plural": false,
+  "en": [
+   "src/liveClient.cpp"
+  ]
+ },
+ "No se pudo cargar el chat (HTTP %1)": {
+  "plural": false,
+  "en": [
+   "src/liveClient.cpp"
+  ]
+ },
+ "No se pudo conectar al chat": {
+  "plural": false,
+  "en": [
+   "src/liveClient.cpp"
+  ]
+ },
+ "Sin cuenta no se puede escribir": {
+  "plural": false,
+  "en": [
+   "src/liveClient.cpp"
+  ]
+ },
+ "No se pudo obtener el código QR": {
+  "plural": false,
+  "en": [
+   "src/loginFlow.cpp"
+  ]
+ },
+ "No se pudo obtener el código QR: %1": {
+  "plural": false,
+  "en": [
+   "src/loginFlow.cpp"
+  ]
+ },
+ "Respuesta de get_qrcode incompleta": {
+  "plural": false,
+  "en": [
+   "src/loginFlow.cpp"
+  ]
+ },
+ "El código QR caducó demasiadas veces": {
+  "plural": false,
+  "en": [
+   "src/loginFlow.cpp"
+  ]
+ },
+ "TikTok confirmó el QR pero no envió la cookie de sesión (cookies: %1)": {
+  "plural": false,
+  "en": [
+   "src/loginFlow.cpp"
+  ]
+ },
+ "SMS a %1": {
+  "plural": false,
+  "en": [
+   "src/loginFlow.cpp"
+  ]
+ },
+ "Correo a %1": {
+  "plural": false,
+  "en": [
+   "src/loginFlow.cpp"
+  ]
+ },
+ "Contraseña de TikTok": {
+  "plural": false,
+  "en": [
+   "src/loginFlow.cpp"
+  ]
+ },
+ "TikTok pide verificación adicional pero no entregó cómo hacerla": {
+  "plural": false,
+  "en": [
+   "src/loginFlow.cpp"
+  ]
+ },
+ "No se pudo enviar el código": {
+  "plural": false,
+  "en": [
+   "src/loginFlow.cpp"
+  ]
+ },
+ "No se pudo enviar el código: %1": {
+  "plural": false,
+  "en": [
+   "src/loginFlow.cpp"
+  ]
+ },
+ "Escribe el código": {
+  "plural": false,
+  "en": [
+   "src/loginFlow.cpp"
+  ]
+ },
+ "Código incorrecto": {
+  "plural": false,
+  "en": [
+   "src/loginFlow.cpp"
+  ]
+ },
+ "Escribe la contraseña": {
+  "plural": false,
+  "en": [
+   "src/loginFlow.cpp"
+  ]
+ },
+ "Contraseña incorrecta": {
+  "plural": false,
+  "en": [
+   "src/loginFlow.cpp"
+  ]
+ },
+ "Esta edición de Windows (N o KN) no incluye los componentes multimedia, así que los videos y los LIVE no se van a reproducir.\n\nPara arreglarlo, instala el \"Paquete de características multimedia\" (Media Feature Pack):\nConfiguración > Aplicaciones > Características opcionales > Agregar una característica.\n\nDespués reinicia la PC y vuelve a abrir LinkTok.": {
+  "plural": false,
+  "en": [
+   "src/main.cpp"
+  ]
+ },
+ "No hay nada para descargar": {
+  "plural": false,
+  "en": [
+   "src/videoProxy.cpp"
+  ]
+ },
+ "No se pudo crear la carpeta %1": {
+  "plural": false,
+  "en": [
+   "src/videoProxy.cpp"
+  ]
+ },
+ "El servidor respondió %1": {
+  "plural": false,
+  "en": [
+   "src/videoProxy.cpp"
+  ]
+ },
+ "La sesión se guarda cifrada: solo la puede abrir tu usuario de Windows en este equipo": {
+  "plural": false,
+  "en": [
+   "lk-api/src/session.rs"
+  ]
+ },
+ "La sesión se guarda cifrada, con la clave en el llavero del sistema": {
+  "plural": false,
+  "en": [
+   "lk-api/src/session.rs"
+  ]
+ },
+ "La sesión se guarda sin cifrar, en un archivo que solo tu usuario puede leer: este sistema no tiene un llavero disponible": {
+  "plural": false,
+  "en": [
+   "lk-api/src/session.rs"
+  ]
+ },
+ "Actualizaciones": {
+  "plural": false,
+  "en": [
+   "lk-ui (actualizaciones)"
+  ]
+ },
+ "Buscar actualizaciones automáticamente": {
+  "plural": false,
+  "en": [
+   "lk-ui (actualizaciones)"
+  ]
+ },
+ "Buscar ahora": {
+  "plural": false,
+  "en": [
+   "lk-ui (actualizaciones)"
+  ]
+ },
+ "Buscando actualizaciones…": {
+  "plural": false,
+  "en": [
+   "lk-ui (actualizaciones)"
+  ]
+ },
+ "LinkTok está al día": {
+  "plural": false,
+  "en": [
+   "lk-ui (actualizaciones)"
+  ]
+ },
+ "Hay una versión nueva: %1": {
+  "plural": false,
+  "en": [
+   "lk-ui (actualizaciones)"
+  ]
+ },
+ "Descargando la versión %1…": {
+  "plural": false,
+  "en": [
+   "lk-ui (actualizaciones)"
+  ]
+ },
+ "La versión %1 está lista": {
+  "plural": false,
+  "en": [
+   "lk-ui (actualizaciones)"
+  ]
+ },
+ "Reiniciar y actualizar": {
+  "plural": false,
+  "en": [
+   "lk-ui (actualizaciones)"
+  ]
+ },
+ "Actualizar ahora": {
+  "plural": false,
+  "en": [
+   "lk-ui (actualizaciones)"
+  ]
+ },
+ "Más tarde": {
+  "plural": false,
+  "en": [
+   "lk-ui (actualizaciones)"
+  ]
+ },
+ "Ver novedades": {
+  "plural": false,
+  "en": [
+   "lk-ui (actualizaciones)"
+  ]
+ },
+ "Versión %1": {
+  "plural": false,
+  "en": [
+   "lk-ui (actualizaciones)"
+  ]
+ },
+ "Sin conexión a internet": {
+  "plural": false,
+  "en": [
+   "lk-ui/src/updates.rs"
+  ]
+ },
+ "No se pudo escribir en el disco": {
+  "plural": false,
+  "en": [
+   "lk-ui/src/updates.rs"
+  ]
+ },
+ "Faltan %1 MB libres en el disco": {
+  "plural": false,
+  "en": [
+   "lk-ui/src/updates.rs"
+  ]
+ },
+ "La descarga no es de confianza: su firma no es válida": {
+  "plural": false,
+  "en": [
+   "lk-ui/src/updates.rs"
+  ]
+ },
+ "La descarga llegó dañada. Inténtalo otra vez": {
+  "plural": false,
+  "en": [
+   "lk-ui/src/updates.rs"
+  ]
+ },
+ "No hay versión para este equipo": {
+  "plural": false,
+  "en": [
+   "lk-ui/src/updates.rs"
+  ]
+ },
+ "Hace falta Windows %1 o más nuevo": {
+  "plural": false,
+  "en": [
+   "lk-ui/src/updates.rs"
+  ]
+ },
+ "Falta WebView2": {
+  "plural": false,
+  "en": [
+   "lk-ui/src/captcha_view.rs"
+  ]
+ },
+ "Es un componente gratuito de Microsoft que hace falta para resolver los captchas de TikTok. No pide permisos de administrador.": {
+  "plural": false,
+  "en": [
+   "lk-ui/src/captcha_view.rs"
+  ]
+ },
+ "Instalar WebView2": {
+  "plural": false,
+  "en": [
+   "lk-ui/src/captcha_view.rs"
+  ]
+ },
+ "Instalando WebView2…": {
+  "plural": false,
+  "en": [
+   "lk-ui/src/captcha_view.rs"
+  ]
+ },
+ "No se pudo instalar WebView2. Revisa tu conexión, o instala Edge o Chrome, y vuelve a intentarlo.": {
+  "plural": false,
+  "en": [
+   "lk-api/src/captcha.rs"
+  ]
+ },
+ "Para resolver los captchas de TikTok hace falta WebKitGTK, o un navegador como Chromium o Chrome": {
+  "plural": false,
+  "en": [
+   "lk-api/src/captcha.rs"
+  ]
+ },
+ "Descargado": {
+  "plural": false,
+  "en": [
+   "lk-ui/src/pages/profile/songs.rs"
+  ]
+ },
+ "Mostrar en la carpeta": {
+  "plural": false,
+  "en": [
+   "lk-ui/src/pages/profile/songs.rs"
+  ]
+ },
+ "Ver traducción": {
+  "plural": false,
+  "en": [
+   "lk-ui (traducción de videos)"
+  ]
+ },
+ "Ver original": {
+  "plural": false,
+  "en": [
+   "lk-ui (traducción de videos)"
+  ]
+ },
+ "Traducir videos automáticamente": {
+  "plural": false,
+  "en": [
+   "lk-ui (traducción de videos)"
+  ]
+ },
+ "La descripción y los textos que van encima del video, en el idioma de la app": {
+  "plural": false,
+  "en": [
+   "lk-ui (traducción de videos)"
+  ]
+ },
+ "No se pudo crear una conexión segura: revisa la fecha y la hora del equipo y el antivirus": {
+  "plural": false,
+  "en": [
+   "lk-net/src/http.rs"
+  ]
+ },
+ "Este equipo no puede mostrar este video (formato H.265); solo se escucha": {
+  "plural": false,
+  "en": [
+   "lk-ui/src/shared/video_card/stage.rs"
+  ]
+ },
+ "Todavía no tienes sonidos guardados": {
+  "plural": false,
+  "en": [
+   "lk-ui/src/pages/saved.rs"
+  ]
+ },
+ "La versión %1 no pudo arrancar y se volvió a la anterior": {
+  "plural": false,
+  "en": [
+   "lk-ui/src/updates.rs"
+  ]
+ },
+ "Apoya LinkTok": {
+  "plural": false,
+  "en": [
+   "lk-ui/src/pages/settings/device.rs"
+  ]
+ },
+ "¿Te gusta LinkTok?": {
+  "plural": false,
+  "en": [
+   "lk-ui/src/pages/settings/device.rs"
+  ]
+ },
+ "Es gratis. Una estrella en GitHub ayuda a que más gente lo encuentre.": {
+  "plural": false,
+  "en": [
+   "lk-ui/src/pages/settings/device.rs"
+  ]
+ },
+ "Dar una estrella": {
+  "plural": false,
+  "en": [
+   "lk-ui/src/pages/settings/device.rs"
+  ]
+ },
+ "Seguir en GitHub": {
+  "plural": false,
+  "en": [
+   "lk-ui/src/pages/settings/device.rs"
+  ]
+ },
+ "Caché": {
+  "plural": false,
+  "en": [
+   "lk-ui/src/pages/settings/device.rs"
+  ]
+ },
+ "Videos, imágenes y fotos de los chats que ya viste. Cuando no cabe más, se borra sola lo más viejo.": {
+  "plural": false,
+  "en": [
+   "lk-ui/src/pages/settings/device.rs"
+  ]
+ },
+ "Espacio máximo": {
+  "plural": false,
+  "en": [
+   "lk-ui/src/pages/settings/device.rs"
+  ]
+ },
+ "Caché borrada": {
+  "plural": false,
+  "en": [
+   "lk-ui/src/pages/settings/device.rs"
+  ]
+ },
+ "Tu conexión cambió de país": {
+  "plural": false,
+  "en": [
+   "lk-ui/src/moved.rs"
+  ]
+ },
+ "Antes salías por %1 y ahora por %2, quizá por una VPN o un proxy. TikTok puede creer que robaron tu cuenta y cerrar la sesión en todos tus dispositivos.": {
+  "plural": false,
+  "en": [
+   "lk-ui/src/moved.rs"
+  ]
+ },
+ "LinkTok está en pausa. Si vuelves a la conexión de antes, sigue solo.": {
+  "plural": false,
+  "en": [
+   "lk-ui/src/moved.rs"
+  ]
+ },
+ "Comprobar otra vez": {
+  "plural": false,
+  "en": [
+   "lk-ui/src/moved.rs"
+  ]
+ },
+ "Comprobando la conexión…": {
+  "plural": false,
+  "en": [
+   "lk-ui/src/moved.rs"
+  ]
+ },
+ "Continuar con esta conexión": {
+  "plural": false,
+  "en": [
+   "lk-ui/src/moved.rs"
+  ]
+ },
+ "Protección de la cuenta": {
+  "plural": false,
+  "en": [
+   "lk-ui/src/pages/settings/device.rs"
+  ]
+ },
+ "Avisar si la conexión cambia de país": {
+  "plural": false,
+  "en": [
+   "lk-ui/src/pages/settings/device.rs"
+  ]
+ },
+ "Con una VPN o un proxy, TikTok puede creer que robaron tu cuenta y cerrar tus sesiones. LinkTok se pone en pausa y te pregunta.": {
+  "plural": false,
+  "en": [
+   "lk-ui/src/pages/settings/device.rs"
+  ]
+ },
+ "Sirve cualquier formato: JSON, cookies.txt, la cabecera Cookie o un cURL.": {
+  "plural": false,
+  "en": [
+   "lk-ui/src/pages/login.rs"
+  ]
+ },
+ "¿Quieres un acceso directo a LinkTok en el escritorio y en el menú de inicio?": {
+  "plural": false,
+  "en": [
+   "lk-ui/src/updates.rs"
+  ]
+ },
+ "Crear accesos directos": {
+  "plural": false,
+  "en": [
+   "lk-ui/src/updates.rs"
+  ]
+ },
+ "Accesos directos creados": {
+  "plural": false,
+  "en": [
+   "lk-ui/src/updates.rs"
+  ]
+ }
+}

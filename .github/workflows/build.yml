@@ -1,0 +1,56 @@
+name: Build
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  windows:
+    name: Windows ${{ matrix.id }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { id: x64, target: x86_64-pc-windows-msvc, cpu: x86-64 }
+          - { id: x86, target: i686-pc-windows-msvc, cpu: pentium4 }
+          - { id: arm64, target: aarch64-pc-windows-msvc, cpu: generic }
+    runs-on: windows-2022
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal && rustup default stable && rustup target add ${{ matrix.target }}
+      - run: choco install nasm -y --no-progress && echo "C:\Program Files\NASM" >> "$GITHUB_PATH"
+      - run: echo "LIBCLANG_PATH=C:\Program Files\LLVM\bin" >> "$GITHUB_ENV"
+      - run: cargo build --release --locked --target ${{ matrix.target }}
+        env:
+          RUSTFLAGS: -C target-feature=+crt-static -C target-cpu=${{ matrix.cpu }} --remap-path-prefix=C:\Users\runneradmin=pc
+      - uses: actions/upload-artifact@v4
+        with: { name: "LinkTok-windows-${{ matrix.id }}", path: "target/${{ matrix.target }}/release/LinkTok.exe", if-no-files-found: error }
+
+  linux:
+    name: Linux x64
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y nasm cmake ninja-build pkg-config libclang-dev
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - run: J=4 bash tools/ffmpeg_linux.sh "$HOME/ffmpeg"
+      - run: CFLAGS="-ffile-prefix-map=$HOME=pc" CXXFLAGS="-ffile-prefix-map=$HOME=pc" FFMPEG_DIR="$HOME/ffmpeg" RUSTFLAGS="--remap-path-prefix=$HOME=pc" cargo build --release --locked
+      - uses: actions/upload-artifact@v4
+        with: { name: LinkTok-linux-x64, path: target/release/LinkTok, if-no-files-found: error }
+
+  installer:
+    name: Installer
+    runs-on: windows-2022
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal -c rust-src && rustup default stable
+      - run: cargo build --locked --profile instalador -Zbuild-std=std,panic_abort --target i686-win7-windows-msvc -p lk-setup
+        env:
+          RUSTC_BOOTSTRAP: 1
+          RUSTFLAGS: -C target-feature=+crt-static --remap-path-prefix=C:\Users\runneradmin=pc
+      - uses: actions/upload-artifact@v4
+        with: { name: LinkTok-Instalador, path: target/i686-win7-windows-msvc/instalador/LinkTok-Instalador.exe, if-no-files-found: error }

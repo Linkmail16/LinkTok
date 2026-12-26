@@ -1,0 +1,63 @@
+[package]
+name = "lk-ui"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+name = "lk_ui"
+
+[[bin]]
+name = "LinkTok"
+path = "src/main.rs"
+
+[features]
+default = ["media"]
+media = ["dep:lk-media"]
+pruebas = ["lk-update/pruebas"]
+
+[dependencies]
+lk-data.workspace = true
+lk-lang.workspace = true
+lk-model.workspace = true
+lk-net.workspace = true
+lk-api.workspace = true
+lk-dm.workspace = true
+lk-live.workspace = true
+lk-spot.workspace = true
+lk-update.workspace = true
+lk-desktop = { path = "../lk-desktop" }
+lk-media = { workspace = true, optional = true }
+bytes.workspace = true
+crossbeam-channel.workspace = true
+eframe.workspace = true
+egui.workspace = true
+epaint = { version = "0.37", default-features = false, features = ["color_fonts"] }
+vello_cpu = { version = "0.2", default-features = false, features = ["std", "u8_pipeline", "f32_pipeline", "text", "png"] }
+harfrust = "0.12"
+skrifa = "0.44"
+egui_system_font_provider = "0.37"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+image = { workspace = true, features = ["webp"] }
+log.workspace = true
+parking_lot.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+regex.workspace = true
+url = "2"
+memmap2 = "0.9"
+
+[target.'cfg(unix)'.dependencies]
+eframe = { workspace = true, features = ["x11", "wayland"] }
+
+[target.'cfg(windows)'.dependencies]
+raw-window-handle = "0.6"
+windows = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Imaging",
+    "Win32_Security",
+    "Win32_System_Com",
+] }
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1"

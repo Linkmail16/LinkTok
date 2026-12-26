@@ -1,0 +1,9 @@
+[package]
+name = "lk-spot"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+harfrust = "0.12"
+skrifa = "0.44"
