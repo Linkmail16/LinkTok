@@ -645,8 +645,8 @@ impl Shell {
         crate::moved::show(&ctx, &mut self.cx);
         crate::components::confirm_sheet(&ctx, &mut self.cx);
         crate::components::toast(&ctx, &mut self.cx, content);
-        if !settings && !over && self.login.is_none() {
-            crate::updates::notice(&ctx, &mut self.cx, content);
+        let updating = self.login.is_none() && crate::updates::popup(&ctx, &mut self.cx);
+        if !settings && !over && !updating && self.login.is_none() {
             crate::updates::offer_shortcuts(&mut self.cx);
         }
 

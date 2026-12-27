@@ -167,6 +167,10 @@ impl Runner {
                 return Some(6000);
             }
             "quick" => cx.go(Go::Quick(arg.into())),
+            "update" => {
+                let news = lk_update::News { version: "9.9.9".into(), notes: arg.replace("\\n", "\n"), ..Default::default() };
+                cx.updates.sample = Some(lk_update::State::Ready(news));
+            }
             "close" => cx.go(Go::CloseTab),
             "look" => {
                 crate::theme::apply(&cx.ctx, crate::theme::Theme::new(crate::theme::find(arg), None));

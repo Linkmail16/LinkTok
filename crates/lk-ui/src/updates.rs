@@ -1,11 +1,11 @@
 use crate::app::AppCtx;
 use crate::clients::Wake;
-use crate::components::{LkButton, Toggle, at, overlay, touch_as};
+use crate::components::{LkButton, Modal, Toggle, at, touch_as};
 use crate::icons::Icon;
 use crate::pages::settings::parts::{Label, button, card, rule, wrap};
-use crate::text::{self, Regular, SemiBold};
+use crate::text::{self, Bold, Regular, SemiBold, Text};
 use crate::theme::{alpha, theme};
-use egui::{Align2, Color32, Context, Order, Rect, Stroke, Ui, pos2, vec2};
+use egui::{Align, Align2, Color32, Context, Rect, Sense, Ui, pos2, vec2};
 use lk_lang::tr;
 use lk_update::{Error, News, Options, State, Updater, install::Installed};
 
@@ -16,6 +16,8 @@ pub struct Updates {
     asked: String,
     failed: Option<String>,
     later: String,
+    restart: bool,
+    pub sample: Option<State>,
     pub quit: bool,
     notes: bool,
 }
@@ -29,6 +31,8 @@ impl Default for Updates {
             asked: String::new(),
             failed: None,
             later: String::new(),
+            restart: false,
+            sample: None,
             quit: false,
             notes: false,
         }
@@ -59,7 +63,7 @@ impl Updates {
     }
 
     fn state(&self) -> State {
-        self.updater.as_ref().map_or(State::Off, Updater::state)
+        self.sample.clone().unwrap_or_else(|| self.updater.as_ref().map_or(State::Off, Updater::state))
     }
 
     pub fn tick(&mut self, automatic: bool) {
@@ -221,40 +225,61 @@ pub(crate) fn offer_shortcuts(cx: &mut AppCtx) {
     }
 }
 
-pub(crate) fn notice(ctx: &Context, cx: &mut AppCtx, content: Rect) {
+pub(crate) fn popup(ctx: &Context, cx: &mut AppCtx) -> bool {
     if let Some(v) = cx.updates.failed.take() {
         cx.toast(tr!("La versión %1 no pudo arrancar y se volvió a la anterior", v), "alert");
     }
-    let State::Ready(n) = cx.updates.state() else { return };
-    if cx.updates.later == n.version || cx.updates.quit {
-        return;
+    let state = cx.updates.state();
+    if cx.updates.restart {
+        match &state {
+            State::Ready(_) => cx.updates.act(&Act::Restart),
+            State::Error(_) => {
+                cx.updates.restart = false;
+                cx.toast(status(&state).0, "alert");
+            }
+            _ => {}
+        }
     }
-    let t = theme();
-    let (go, later) = (tr!("Reiniciar y actualizar"), tr!("Más tarde"));
-    let p = ctx.debug_painter();
-    let (gw, lw) = (button(&p, go), button(&p, later).max(110.0));
-    let size = vec2((gw + lw + 40.0).max(300.0), 104.0);
-    let r = Rect::from_min_size(content.max - vec2(20.0, 20.0) - size, size);
-    let mut done = false;
-    let act = overlay(ctx, "actualización lista", Order::Foreground, r.expand(12.0), |ui| {
-        let p = ui.painter().clone();
-        p.add(egui::epaint::Shadow { offset: [0, 4], blur: 16, spread: 0, color: alpha(Color32::BLACK, 0.35) }.as_shape(r, 14.0));
-        crate::paint::rect(&p, r, 14.0, t.surface, Stroke::new(1.0, t.border));
-        Icon::new("download").size(18.0).color(t.accent).paint(&p, r.min + vec2(25.0, 26.0));
-        let title = tr!("La versión %1 está lista", n.version);
-        text::elide(&p, r.min + vec2(44.0, 26.0), Align2::LEFT_CENTER, &title, text::font(14.0, SemiBold), t.text, size.x - 60.0);
-        let slot = |x: f32, w: f32| Rect::from_min_size(pos2(x, r.bottom() - 52.0), vec2(w, 36.0));
-        let b = |name, w| LkButton::new(name).width(w).min_size(w, 36.0);
-        done =
-            at(ui, slot(r.right() - 24.0 - gw - lw, lw), |ui| ui.push_id("tarde", |ui| ui.add(b(later, lw).secondary())).inner).clicked();
-        at(ui, slot(r.right() - 16.0 - gw, gw), |ui| ui.push_id("ya", |ui| ui.add(b(go, gw))).inner).clicked()
+    let news = match &state {
+        State::Ready(n) => n,
+        State::Available(n) | State::Downloading { news: n, .. } if cx.settings.app.check_updates => n,
+        _ => return false,
+    };
+    if cx.updates.later == news.version || cx.updates.quit {
+        return false;
+    }
+    let (t, mut open) = (theme(), true);
+    let (mut go, mut later) = (false, false);
+    let waiting = cx.updates.restart;
+    Modal::new("versión nueva").width(440.0).style(26.0, 18.0).show(ctx, &mut open, |ui| {
+        let w = ui.available_width();
+        let (r, _) = ui.allocate_exact_size(vec2(w, 60.0), Sense::hover());
+        ui.painter().circle_filled(r.center(), 28.0, alpha(t.accent, 0.15));
+        Icon::new("download").size(28.0).color(t.accent).paint(ui.painter(), r.center());
+        ui.add_space(12.0);
+        let title = tr!("Hay una versión nueva: %1", news.version);
+        Text::new(&title).size(20.0).weight(Bold).align(Align::Center).width(w).show(ui);
+        if !news.notes.is_empty() {
+            ui.add_space(12.0);
+            Text::new(&news.notes).size(14.0).weight(Regular).color(t.text_dim).line_height(1.3).lines(12).width(w).show(ui);
+        }
+        ui.add_space(20.0);
+        let label = if waiting { status(&state).0 } else { tr!("Reiniciar y actualizar").into() };
+        go = ui.add(LkButton::new(&label).width(w).min_size(w, 44.0).busy(waiting)).clicked();
+        ui.add_space(10.0);
+        let b = LkButton::new(tr!("Más tarde")).secondary().width(w).min_size(w, 44.0);
+        later = ui.push_id("tarde", |ui| ui.add(b)).inner.clicked();
     });
-    if done {
-        cx.updates.later = n.version;
+    if later || !open {
+        (cx.updates.later, cx.updates.restart) = (news.version.clone(), false);
+    } else if go {
+        cx.updates.restart = true;
+        if matches!(state, State::Available(_)) {
+            cx.updates.act(&Act::Download);
+        }
+        ctx.request_repaint();
     }
-    if act {
-        cx.updates.act(&Act::Restart);
-    }
+    true
 }
 
 #[cfg(test)]
@@ -273,6 +298,25 @@ mod tests {
         assert_eq!(said(State::Error(Error::NoRelease)), "LinkTok está al día");
         assert_eq!(said(State::Error(Error::Server(500))), "No se pudo actualizar: El servidor respondió 500");
         assert_eq!(said(State::Off), "");
+    }
+
+    #[test]
+    fn avisa_al_detectarla() {
+        let ctx = Context::default();
+        crate::install(&ctx);
+        let mut cx = AppCtx::offline(&ctx);
+        let seen = |cx: &mut AppCtx| {
+            let mut seen = false;
+            ctx.run_ui(Default::default(), |ui| seen = popup(&ui.ctx().clone(), cx)).drop_without_applying_deltas();
+            seen
+        };
+        assert!(!seen(&mut cx));
+        for s in [State::Available(news()), State::Downloading { news: news(), done: 1, total: 2 }, State::Ready(news())] {
+            cx.updates.sample = Some(s);
+            assert!(seen(&mut cx));
+        }
+        cx.updates.later = "1.2.0".into();
+        assert!(!seen(&mut cx));
     }
 
     #[test]
