@@ -102,7 +102,7 @@ impl PeoplePicker {
             if self.friends.is_empty() {
                 cx.clients.api.fetch_mention_candidates();
             }
-            let chats = cx.clients.dm.conversations().into_iter().filter(|c| !c.is_group);
+            let chats = cx.clients.dm.conversations().into_iter().filter(|c| !c.is_group && c.name != "…");
             self.chats = chats
                 .map(|c| Person { uid: c.peer_uid, username: c.username, nickname: c.name, avatar: c.avatar, ..Default::default() })
                 .collect();

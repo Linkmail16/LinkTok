@@ -252,3 +252,42 @@ fn un_video_con_el_token_viejo() {
     });
     assert_eq!(id, "5");
 }
+
+#[test]
+fn videos_del_perfil_por_la_otra_ruta() {
+    let asked = Arc::new(Mutex::new(Vec::<String>::new()));
+    let log = asked.clone();
+    let w = world("perfil", move |path, r, _| {
+        let arg = |k: &str| r.url.split(['?', '&']).find_map(|p| p.strip_prefix(k)).unwrap_or("").to_owned();
+        match path {
+            "/api/post/item_list" => {
+                assert_eq!((arg("count="), arg("needPinnedItemIds="), arg("secUid=")), ("16".into(), "true".into(), "SEC".into()));
+                log.lock().push("normal".into());
+                Reply::default()
+            }
+            "/api/creator/item_list" => {
+                log.lock().push(format!("otra {} {}", arg("count="), arg("cursor=").len()));
+                let item = |id: &str, t: i64| json!({ "id": id, "createTime": t, "author": { "id": "7", "uniqueId": "ana", "secUid": "SEC" }, "video": { "playAddr": "https://v.tiktok.com/a", "duration": 5 } });
+                say(json!({ "statusCode": 0, "hasMorePrevious": true, "itemList": [item("2", 1_700_000_200), item("1", 1_700_000_100)] }))
+            }
+            _ => say(json!({ "message": "success", "data": {} })),
+        }
+    });
+    let file = w.dir.join("prueba.json");
+    std::fs::write(&file, r#"{"sessionid":"galleta","msToken":"t"}"#).unwrap();
+    assert!(w.api.load_session(&file));
+    let page = |cursor: &str| {
+        w.api.fetch_user_videos("SEC", cursor, "posts");
+        w.wait("los videos", |e| match e {
+            Event::UserVideosReceived { items, next_cursor, has_more, .. } => Some((items.len(), next_cursor, has_more)),
+            Event::UserVideosError { message, .. } => panic!("{message}"),
+            _ => None,
+        })
+    };
+    assert_eq!(page(""), (2, "1700000100000".into(), true));
+    let tried = asked.lock().iter().filter(|a| *a == "normal").count();
+    assert_eq!(page("1700000100000"), (2, "1700000100000".into(), true));
+    let asked = asked.lock();
+    assert_eq!(asked.iter().filter(|a| *a == "normal").count(), tried);
+    assert_eq!(asked.iter().filter(|a| *a == "otra 15 13").count(), 2);
+}

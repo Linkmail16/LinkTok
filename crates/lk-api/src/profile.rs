@@ -1,16 +1,19 @@
-use crate::http::{CLIENT_AB, FORM, HOME, NO_SESSION, error_of, message_or, query, split, split_list, status_of};
+use crate::http::{CLIENT_AB, FORM, HOME, NO_SESSION, Query, error_of, message_or, query, split, split_list, status_of};
 use crate::json::{self, Json, enc};
 use crate::parse::{parse_found_sticker, parse_items, parse_list_user, parse_profile_sticker, parse_user_info, parse_vtt};
-use crate::{Api, Event};
+use crate::{Api, Event, now_ms};
 use base64::Engine;
 use base64::engine::general_purpose::STANDARD as B64;
 use lk_lang::{key, tr};
 use lk_model::{Music, Profile, ProfileChanges, Song, User};
+use lk_net::web::REJECTED;
 use regex::{Regex, bytes};
 use serde_json::Value;
 use sha2::{Digest, Sha256};
 use std::sync::LazyLock;
 use std::time::Duration;
+
+const POSTS_PAUSE: i64 = 10 * 60 * 1000;
 
 const NOT_FOUND: &str = key!("Esta cuenta no existe");
 const PHONE: &str = "https://api16-normal-c-useast1a.tiktokv.com/aweme/v1";
@@ -90,13 +93,8 @@ impl Api {
         let fail = |message: String| ProfileFail { message, definitive: false };
         let mut retries = 2;
         loop {
-            let token = self.web().ms_token();
             let obj = match self.get_object("/api/user/detail/", &q, &format!("https://www.tiktok.com/@{username}")).await {
                 Ok(o) => o,
-                Err(_) if retries > 0 && self.web().ms_token() != token => {
-                    retries -= 1;
-                    continue;
-                }
                 Err(e) => return Err(fail(format!("user/detail: {e}"))),
             };
             let status = status_of(&obj, -1);
@@ -233,8 +231,28 @@ impl Api {
         self.emit(Event::MeReceived(me));
     }
 
+    async fn creator_videos(&self, sec_uid: &str, cursor: &str, count: i32) -> Result<Value, String> {
+        let start = cursor.parse().ok().filter(|c| *c > 0).unwrap_or_else(now_ms);
+        let q = query!["count" => count.min(15), "cursor" => start, "language" => lk_lang::server(), "secUid" => enc(sec_uid), "type" => 1];
+        let mut o = self.get_json("/api/creator/item_list/", &q, HOME).await?;
+        let last = o.list("itemList").iter().map(|i| i.num("createTime")).filter(|t| *t > 0).min();
+        o["hasMore"] = (last.is_some() && o.flag("hasMorePrevious")).into();
+        o["cursor"] = last.map_or(-1, |t| t * 1000).to_string().into();
+        Ok(o)
+    }
+
+    async fn posts(&self, path: &str, q: &Query<'_>, sec_uid: &str, cursor: &str, count: i32) -> Result<Value, String> {
+        if now_ms() >= self.state().posts_blocked {
+            match self.get_json(path, q, HOME).await {
+                Err(e) if e == lk_lang::text(REJECTED) => self.state().posts_blocked = now_ms() + POSTS_PAUSE,
+                r => return r,
+            }
+        }
+        self.creator_videos(sec_uid, cursor, count).await.inspect_err(|_| self.state().posts_blocked = 0)
+    }
+
     pub fn fetch_user_videos(&self, sec_uid: &str, cursor: &str, kind: &str) {
-        let (sec_uid, kind) = (sec_uid.to_owned(), kind.to_owned());
+        let (sec_uid, kind, cursor) = (sec_uid.to_owned(), kind.to_owned(), cursor.to_owned());
         if !self.has_session() {
             return self.emit(Event::UserVideosError { sec_uid, kind, message: lk_lang::text(NO_SESSION).into() });
         }
@@ -246,12 +264,16 @@ impl Api {
             _ => ("/api/post/item_list/", 16),
         };
         let q = query![
-            "count" => count, "coverFormat" => 2, "cursor" => if cursor.is_empty() { "0" } else { cursor },
+            "count" => count, "coverFormat" => 2, "cursor" => if cursor.is_empty() { "0" } else { &cursor },
             "language" => lk_lang::server(), "needPinnedItemIds" => kind != "search",
             "post_item_list_request_type" => 0, "secUid" => enc(&sec_uid), "video_encoding" => "mp4",
         ];
         self.run(move |api| async move {
-            let obj = match api.get_json(path, &q, HOME).await {
+            let r = match kind.as_str() {
+                "saved" | "liked" | "reposts" => api.get_json(path, &q, HOME).await,
+                _ => api.posts(path, &q, &sec_uid, &cursor, count).await,
+            };
+            let obj = match r {
                 Ok(o) => o,
                 Err(message) => return api.emit(Event::UserVideosError { sec_uid, kind, message }),
             };

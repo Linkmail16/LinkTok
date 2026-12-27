@@ -10,6 +10,8 @@ use std::sync::atomic::Ordering;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 const WWW: &str = "https://www.tiktok.com";
+const ENTER: &str = "/webcast/room/enter/";
+const CAPTCHA: [&str; 2] = ["x-vc-bdturing-parameters", "bdturing-verify"];
 const JSON: &str = "application/json; charset=UTF-8";
 
 pub fn enc(v: &str) -> String {
@@ -211,7 +213,7 @@ pub fn parse_ended(o: &Value, room_id: &str) -> bool {
     list(&o["data"]).iter().any(|r| r["room_id_str"] == room_id && !flag(&r["alive"]))
 }
 
-#[derive(Default)]
+#[derive(Clone, Default)]
 pub struct Call<'a> {
     pub host: Option<&'a str>,
     pub params: &'a [(&'a str, String)],
@@ -240,6 +242,13 @@ impl Core {
 
     async fn webcast(&self, path: &str, call: Call<'_>) -> Result<Response, String> {
         self.account.servers_ready().await;
+        let reads = call.body.is_none() || path == ENTER;
+        let r = self.webcast_as(path, call.clone(), false).await?;
+        let captcha = CAPTCHA.iter().any(|h| !r.header(h).is_empty());
+        if reads && r.status == 200 && r.body.is_empty() && !captcha { self.webcast_as(path, call, true).await } else { Ok(r) }
+    }
+
+    async fn webcast_as(&self, path: &str, call: Call<'_>, fresh: bool) -> Result<Response, String> {
         let mut params = call.params.to_vec();
         if !params.iter().any(|p| p.0 == "device_type") {
             params.push(("device_type", "web_h264".into()));
@@ -247,7 +256,8 @@ impl Core {
         if self.is_anonymous() {
             params.push(("user_is_login", "false".into()));
         }
-        let (query, token) = (self.account.web_query(&params), self.account.ms_token());
+        let token = if fresh { String::new() } else { self.account.ms_token() };
+        let query = self.account.web_query(&params);
         let base = format!("{}{path}?{query}&msToken={token}", self.server(call.host));
         let user_agent = self.account.user_agent();
         let method = if call.body.is_some() { "POST" } else { "GET" };
@@ -271,14 +281,14 @@ impl Core {
             method,
             url: signed_url(&base, &user_agent, &body),
             headers: list,
-            cookie: self.cookies(),
+            cookie: if fresh { lk_net::web::without_token(&self.cookies()) } else { self.cookies() },
             body,
             timeout: Duration::from_secs(30),
             progress: None,
         };
         let r = lk_net::send(request).await?;
         self.absorb(&r);
-        let captcha = ["x-vc-bdturing-parameters", "bdturing-verify"].map(|h| r.header(h));
+        let captcha = CAPTCHA.map(|h| r.header(h));
         if let Some(c) = captcha.iter().find(|c| !c.is_empty()) {
             self.emit(vec![Event::CaptchaRequired((*c).to_owned())]);
         }
@@ -316,7 +326,7 @@ impl Core {
     pub async fn enter_info(&self, room_id: &str) -> Result<LiveRoom, String> {
         let form = format!("enter_source={}&room_id={room_id}", enc("homepage_hot-live_cell"));
         let body = Some(("application/x-www-form-urlencoded; charset=UTF-8", form.into_bytes()));
-        let o = read_json(&self.webcast("/webcast/room/enter/", Call { body, ..Default::default() }).await?)?;
+        let o = read_json(&self.webcast(ENTER, Call { body, ..Default::default() }).await?)?;
         Ok(live_room::from_json(&o["data"]))
     }
 

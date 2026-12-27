@@ -7,16 +7,18 @@ use rand::Rng;
 use serde_json::Value;
 use std::collections::{BTreeMap, HashMap};
 use std::path::Path;
-use std::sync::atomic::{AtomicI64, Ordering::Relaxed};
+use std::sync::atomic::{AtomicI64, AtomicU64, Ordering::Relaxed};
 use std::sync::{Arc, OnceLock};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 pub const SITE: &str = "https://www.tiktok.com";
 const HOST: &str = "www.tiktok.com";
+const TOKEN: &str = "msToken";
 const FORM: &str = "application/x-www-form-urlencoded";
 pub const REJECTED: &str = lk_lang::key!("TikTok rechazó la petición (respuesta vacía)");
 const CAPTCHA: &str = lk_lang::key!("TikTok pide resolver un captcha");
 const TIMEOUT: Duration = Duration::from_secs(30);
+const RETRIES: u32 = 2;
 pub const COUNTRY: &str = "store-country-code";
 pub const DATA_CENTER: &str = "tt-target-idc";
 const SERVERS_WAIT: Duration = if cfg!(test) { Duration::from_millis(400) } else { Duration::from_secs(8) };
@@ -94,8 +96,16 @@ impl Jar {
     }
 
     pub fn header(&self) -> String {
-        self.iter().map(|(k, v)| format!("{k}={v}")).collect::<Vec<_>>().join("; ")
+        join(self.iter())
     }
+}
+
+fn join<'a>(cookies: impl Iterator<Item = (&'a str, &'a str)>) -> String {
+    cookies.map(|(k, v)| format!("{k}={v}")).collect::<Vec<_>>().join("; ")
+}
+
+pub fn without_token(cookies: &str) -> String {
+    join(cookies.split("; ").filter_map(|c| c.split_once('=')).filter(|(k, _)| *k != TOKEN))
 }
 
 fn http_date(text: &str) -> Option<i64> {
@@ -191,6 +201,7 @@ struct Known {
 
 pub struct WebSession {
     jar: RwLock<Jar>,
+    series: AtomicU64,
     uid: RwLock<String>,
     name: String,
     device_id: String,
@@ -229,6 +240,7 @@ impl WebSession {
             learning: tokio::sync::watch::Sender::new(false),
             patience: OnceLock::new(),
             jar: RwLock::new(jar),
+            series: AtomicU64::new(0),
         }
     }
 
@@ -409,7 +421,7 @@ impl WebSession {
             timeout: TIMEOUT,
             progress: None,
         };
-        let r = self.transmit(request).await;
+        let r = self.transmit(request, false).await;
         let servers = r.and_then(|r| {
             Servers::from_page(&r.body, &self.guessed_servers()).ok_or_else(|| format!("la página no los trae (HTTP {})", r.status))
         });
@@ -427,7 +439,7 @@ impl WebSession {
     }
 
     pub fn ms_token(&self) -> String {
-        percent_encode(&self.cookie("msToken"), "=")
+        percent_encode(&self.cookie(TOKEN), "=")
     }
 
     pub fn web_query(&self, extra: &[(&str, String)]) -> String {
@@ -483,12 +495,20 @@ impl WebSession {
     }
 
     pub fn unsigned_url(&self, url: &str, extra: &[(&str, String)]) -> String {
+        self.url_with(url, extra, &self.ms_token())
+    }
+
+    fn url_with(&self, url: &str, extra: &[(&str, String)], token: &str) -> String {
         let site = if url.starts_with("https://") { "" } else { SITE };
-        format!("{site}{url}?{}&msToken={}", self.web_query(extra), self.ms_token())
+        format!("{site}{url}?{}&msToken={token}", self.web_query(extra))
     }
 
     pub fn signed_url(&self, url: &str, extra: &[(&str, String)]) -> String {
-        sign::sign_url(&self.unsigned_url(url, extra), &self.user_agent, Default::default()).url
+        self.signed_with(url, extra, &self.ms_token())
+    }
+
+    fn signed_with(&self, url: &str, extra: &[(&str, String)], token: &str) -> String {
+        sign::sign_url(&self.url_with(url, extra, token), &self.user_agent, Default::default()).url
     }
 
     pub async fn request(
@@ -513,6 +533,21 @@ impl WebSession {
         timeout: Duration,
         progress: Option<Progress>,
     ) -> Result<Response> {
+        self.request_as(method, url, referer, headers, body, timeout, progress, false).await
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    async fn request_as(
+        &self,
+        method: &'static str,
+        url: &str,
+        referer: &str,
+        headers: &[(&str, String)],
+        body: Vec<u8>,
+        timeout: Duration,
+        progress: Option<Progress>,
+        fresh: bool,
+    ) -> Result<Response> {
         let own = |k: &str, v: &str| (k.to_string(), v.to_string());
         let mut all = vec![
             own("User-Agent", &self.user_agent),
@@ -527,8 +562,8 @@ impl WebSession {
             all.push(own("Origin", SITE));
         }
         all.extend(headers.iter().map(|(k, v)| own(k, v)));
-        let request = Request { method, url: url.into(), headers: all, cookie: self.cookie_header(), body, timeout, progress };
-        let r = self.transmit(request).await?;
+        let cookie = if fresh { without_token(&self.cookie_header()) } else { self.cookie_header() };
+        let r = self.transmit(Request { method, url: url.into(), headers: all, cookie, body, timeout, progress }, fresh).await?;
         let hook = self.hook.read().clone();
         if let Some(hook) = hook {
             hook(&r);
@@ -536,7 +571,8 @@ impl WebSession {
         Ok(r)
     }
 
-    async fn transmit(&self, request: Request) -> Result<Response> {
+    async fn transmit(&self, request: Request, fresh: bool) -> Result<Response> {
+        let series = self.series.load(Relaxed);
         let transport = self.transport.read().clone();
         let r = match transport {
             Some(send) => send(request).await?,
@@ -546,19 +582,27 @@ impl WebSession {
             self.ahead.store(now() - theirs, Relaxed);
         }
         let (mut jar, ahead) = (self.jar.write(), self.ahead.load(Relaxed));
-        for line in &r.set_cookies {
+        let is_token = |line: &str| line.split_once('=').is_some_and(|(k, _)| k.trim() == TOKEN);
+        let token = r.header("x-ms-token");
+        let current = fresh || series == self.series.load(Relaxed);
+        if fresh && (!token.is_empty() || r.set_cookies.iter().any(|l| is_token(l))) {
+            self.series.fetch_add(1, Relaxed);
+        }
+        for line in r.set_cookies.iter().filter(|l| current || !is_token(l)) {
             jar.absorb(line, HOST, ahead);
         }
-        let token = r.header("x-ms-token");
-        if !token.is_empty() {
-            jar.set("msToken", token);
+        if current && !token.is_empty() {
+            jar.set(TOKEN, token);
         }
         drop(jar);
         Ok(r)
     }
 
     pub async fn get(&self, url: &str, referer: &str) -> Result<bytes::Bytes> {
-        let r = self.request("GET", url, referer, &[], Vec::new()).await?;
+        Self::content(self.request("GET", url, referer, &[], Vec::new()).await?)
+    }
+
+    fn content(r: Response) -> Result<bytes::Bytes> {
         match r.status {
             200 if r.body.is_empty() => Err(lk_lang::text(REJECTED).into()),
             200 => Ok(r.body),
@@ -567,10 +611,32 @@ impl WebSession {
     }
 
     pub async fn signed_get(&self, url: &str, extra: &[(&str, String)], referer: &str) -> Result<bytes::Bytes> {
-        let token = self.ms_token();
-        match self.get(&self.signed_url(url, extra), referer).await {
-            Err(e) if e == lk_lang::text(REJECTED) && self.ms_token() != token => self.get(&self.signed_url(url, extra), referer).await,
-            r => r,
+        Self::content(self.signed_read("GET", url, extra, referer, &[], RETRIES).await?)
+    }
+
+    async fn signed_read(
+        &self,
+        method: &'static str,
+        url: &str,
+        extra: &[(&str, String)],
+        referer: &str,
+        headers: &[(&str, String)],
+        mut retries: u32,
+    ) -> Result<Response> {
+        let (mut fresh, mut refused) = (false, String::new());
+        loop {
+            let token = if fresh { String::new() } else { self.ms_token() };
+            let url = self.signed_with(url, extra, &token);
+            let r = self.request_as(method, &url, referer, headers, Vec::new(), TIMEOUT, None, fresh).await?;
+            if retries == 0 || method != "GET" || r.status != 200 || !r.body.is_empty() || !captcha(&r).is_empty() {
+                return Ok(r);
+            }
+            if fresh && self.ms_token() == refused {
+                return Ok(r);
+            }
+            retries -= 1;
+            fresh = !token.is_empty();
+            refused = token;
         }
     }
 
@@ -579,7 +645,7 @@ impl WebSession {
     }
 
     pub async fn signed_json(&self, method: &'static str, url: &str, extra: &[(&str, String)], referer: &str) -> Result<Value> {
-        self.signed_json_retry(method, url, extra, referer, 1).await
+        self.signed_json_retry(method, url, extra, referer, RETRIES).await
     }
 
     pub async fn signed_json_retry(
@@ -588,31 +654,15 @@ impl WebSession {
         url: &str,
         extra: &[(&str, String)],
         referer: &str,
-        mut retries: u32,
+        retries: u32,
     ) -> Result<Value> {
-        loop {
-            let token = self.ms_token();
-            let mut headers = Vec::new();
-            if method == "POST" {
-                headers = vec![("Content-Type", FORM.to_string()), self.csrf()];
-            }
-            let r = self.request(method, &self.signed_url(url, extra), referer, &headers, Vec::new()).await?;
-            if !captcha(&r).is_empty() {
-                return Err(lk_lang::text(CAPTCHA).into());
-            }
-            if r.status != 200 {
-                return Err(format!("HTTP {}", r.status));
-            }
-            if r.body.is_empty() {
-                if retries > 0 && method == "GET" && self.ms_token() != token {
-                    retries -= 1;
-                    continue;
-                }
-                return Err(lk_lang::text(REJECTED).into());
-            }
-            let o = json_object(&r.body);
-            return if is_empty(&o) { Err(lk_lang::tr!("Respuesta inválida de TikTok").into()) } else { Ok(o) };
+        let headers = if method == "POST" { vec![("Content-Type", FORM.to_string()), self.csrf()] } else { Vec::new() };
+        let r = self.signed_read(method, url, extra, referer, &headers, retries).await?;
+        if !captcha(&r).is_empty() {
+            return Err(lk_lang::text(CAPTCHA).into());
         }
+        let o = json_object(&Self::content(r)?);
+        if is_empty(&o) { Err(lk_lang::tr!("Respuesta inválida de TikTok").into()) } else { Ok(o) }
     }
 
     async fn ware_token(&self, path: &str, referer: &str) -> Result<String> {
@@ -1025,6 +1075,46 @@ mod tests {
             "p=1; Path=/otra".into(),
         ]);
         assert_eq!(s.cookie_header(), "c=3; a=9");
+    }
+
+    #[test]
+    fn token_que_ya_no_vale() {
+        let s = Arc::new(session(&[("sessionid", "g"), ("msToken", "malo")]));
+        let asked = Arc::new(parking_lot::Mutex::new(Vec::<String>::new()));
+        let log = asked.clone();
+        s.set_transport(Arc::new(move |r| {
+            let token = r.url.split('&').find_map(|p| p.strip_prefix("msToken=")).unwrap().to_owned();
+            assert_eq!(r.cookie.contains("msToken="), !token.is_empty());
+            assert!(r.cookie.contains("sessionid=g"));
+            log.lock().push(token.clone());
+            let slow = r.url.contains("/lenta");
+            let ok = token.starts_with("bueno") || token.is_empty() && !r.url.contains("/estricta");
+            let next = if token.starts_with("malo") { "malo2" } else { "bueno" };
+            let r = Response {
+                status: 200,
+                body: if ok { "{\"a\":1}" } else { "" }.into(),
+                headers: vec![("x-ms-token".into(), next.into())],
+                set_cookies: vec![format!("msToken={next}; Domain=tiktok.com; Path=/")],
+            };
+            Box::pin(async move {
+                if slow {
+                    tokio::time::sleep(Duration::from_millis(300)).await;
+                }
+                Ok(r)
+            })
+        }));
+        crate::rt().block_on(async {
+            assert!(s.signed_json("POST", "/publica", &[], SITE).await.is_err());
+            assert_eq!(std::mem::take(&mut *asked.lock()), ["malo"]);
+            let slow = s.signed_url("/lenta", &[]);
+            let (late, now) =
+                tokio::join!(s.request("GET", &slow, SITE, &[], Vec::new()), async { s.signed_json("GET", "/estricta", &[], SITE).await });
+            assert!(late.is_ok() && now.is_ok());
+            assert_eq!(std::mem::take(&mut *asked.lock()), ["malo2", "malo2", "", "bueno"]);
+            assert_eq!(s.ms_token(), "bueno");
+            assert!(s.signed_get("/otra", &[], SITE).await.is_ok());
+            assert_eq!(*asked.lock(), ["bueno"]);
+        });
     }
 
     #[test]

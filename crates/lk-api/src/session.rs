@@ -38,6 +38,7 @@ impl State {
         self.list_cursors.clear();
         self.stories = Default::default();
         self.video_search.clear();
+        self.posts_blocked = 0;
     }
 }
 

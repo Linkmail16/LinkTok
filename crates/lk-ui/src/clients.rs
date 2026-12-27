@@ -256,7 +256,7 @@ impl Services {
     }
 
     pub fn chats(&self) -> Vec<Chat> {
-        let list = self.dm.conversations().into_iter();
+        let list = self.dm.conversations().into_iter().filter(|c| c.is_group || c.name != "…");
         list.map(|c| Chat { id: c.id, name: c.name, username: c.username, avatar: c.avatar, group: c.is_group }).collect()
     }
 }

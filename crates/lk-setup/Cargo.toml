@@ -6,7 +6,7 @@ publish.workspace = true
 description = "Instalador de LinkTok"
 
 [[bin]]
-name = "LinkTok-Instalador"
+name = "LinkTok-Installer"
 path = "src/main.rs"
 
 [features]

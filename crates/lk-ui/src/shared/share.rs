@@ -60,6 +60,9 @@ impl SharePopup {
     }
 
     pub fn event(&mut self, e: &Event, cx: &mut AppCtx) {
+        if self.open && matches!(e, Event::Dm(DmEvent::UsersReady | DmEvent::ConversationsChanged)) {
+            self.chats = cx.clients.services.chats();
+        }
         let Event::Dm(DmEvent::SendResult { conv_id, client_id, ok, error }) = e else { return };
         if self.sent.remove(client_id).is_none() {
             return;

@@ -1,14 +1,14 @@
 use crate::anim::{self, Ease};
 use crate::app::{AppCtx, Go, Page};
 use crate::clients::Event;
-use crate::components::{Avatar, Spinner, at, touch_as};
+use crate::components::{Avatar, LkButton, Spinner, at, touch_as};
 use crate::icons::Icon;
 use crate::images::Img;
 use crate::paint;
 use crate::player::{Input, Options, Player};
 use crate::text::{self, Bold, Regular, SemiBold, Text};
 use crate::theme::{argb, rgb, theme};
-use egui::{Align2, Color32, Rect, ScrollArea, Sense, Stroke, Ui, Vec2, pos2, vec2};
+use egui::{Align2, Color32, Pos2, Rect, ScrollArea, Sense, Stroke, Ui, Vec2, pos2, vec2};
 use lk_lang::{key, tr};
 use lk_live::Category;
 use lk_model::LiveRoom;
@@ -131,6 +131,13 @@ struct Live {
     peek: Peek,
 }
 
+fn retry(ui: &mut Ui, center: Pos2) -> bool {
+    let label = tr!("Reintentar");
+    let w = (text::width(ui.painter(), label, text::font(14.0, SemiBold)) + 65.0).max(140.0);
+    let r = Rect::from_center_size(center, vec2(w, 44.0));
+    at(ui, r, |ui| ui.add(LkButton::new(label).icon("refresh").secondary().width(w))).clicked()
+}
+
 pub(crate) fn new(_cx: &mut AppCtx) -> Box<dyn Page> {
     Box::new(Live::new())
 }
@@ -168,6 +175,14 @@ impl Live {
         f.loading = true;
         f.error.clear();
         cx.clients.live.fetch_feed(&t.key, t.channel, t.from, &t.tag, &f.max_time);
+    }
+
+    fn reload_failed(&mut self, cx: &AppCtx) {
+        for i in 0..self.tabs.len() {
+            if self.feeds.get(&self.tabs[i].key).is_some_and(|f| !f.error.is_empty()) {
+                self.load(i, true, cx);
+            }
+        }
     }
 
     fn more(&mut self, key: &str, cx: &AppCtx) {
@@ -402,6 +417,9 @@ impl Live {
             } else {
                 let said = if error.is_empty() { tr!("No hay LIVE para mostrar") } else { error };
                 text::elide(&p, r.center(), Align2::CENTER_CENTER, said, text::font(14.0, Regular), t.text_mute, r.width() - 40.0);
+                if !error.is_empty() && retry(ui, r.center() + vec2(0.0, 44.0)) {
+                    self.reload_failed(cx);
+                }
             }
             return;
         };
@@ -550,6 +568,9 @@ impl Live {
                 t.text_mute,
                 area.width() - 40.0,
             );
+            if !error.is_empty() && retry(ui, c + vec2(0.0, 68.0)) {
+                self.reload_failed(cx);
+            }
         }
         if out.inner && count > 0 && again {
             self.load(self.current, true, cx);
@@ -572,6 +593,8 @@ impl Page for Live {
             cx.clients.live.fetch_categories(1);
             self.load(0, false, cx);
             self.load(GAMING, false, cx);
+        } else if on {
+            self.reload_failed(cx);
         }
     }
 
@@ -580,11 +603,7 @@ impl Page for Live {
             cx.clients.live.language_changed();
         }
         if matches!(e, Event::Recovered) {
-            for i in 0..self.tabs.len() {
-                if self.feeds.get(&self.tabs[i].key).is_some_and(|f| !f.error.is_empty()) {
-                    self.load(i, true, cx);
-                }
-            }
+            self.reload_failed(cx);
         }
         let Event::Live(e) = e else { return };
         match e {

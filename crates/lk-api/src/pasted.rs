@@ -99,7 +99,7 @@ fn from_lines(text: &str) -> Found {
 
 fn from_headers(text: &str) -> Found {
     static COOKIE: LazyLock<Regex> =
-        LazyLock::new(|| Regex::new(r#"(?im)(?:^|['"\s$])cookies?['"]?\s*[:=]\s*['"]?((?:[^\s=;'"]+=[^;'"\r\n]*;?[ \t]*)+)"#).unwrap());
+        LazyLock::new(|| Regex::new(r#"(?im)(?:^|['"\s$])cookies?['"]?\s*[:=]\s*['"]?((?:[^=;'"\r\n]+=[^;'"\r\n]*[; \t]*)+)"#).unwrap());
     static CURL: LazyLock<Regex> = LazyLock::new(|| Regex::new(r#"(?s)(?:\s-b|--cookie)[\s=]+(?:'([^']*)'|"([^"]*)"|(\S+))"#).unwrap());
     static SET: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?im)set-cookie\s*:?\s*([^\s=;]+=[^;\r\n]*)").unwrap());
     let plain;

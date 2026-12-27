@@ -381,7 +381,7 @@ pub(crate) mod tests {
                 "Pesado",
             ),
             ("look", MeError(String::new()), "Color de acento"),
-            ("app", MeError(String::new()), "Mensajes guardados"),
+            ("app", MeError(String::new()), "Caché"),
         ];
         for (part, event, seen) in cases {
             page.goto(&Go::Settings(part.into()), &mut cx);

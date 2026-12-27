@@ -1,6 +1,6 @@
 import pathlib, re, struct, sys
 
-MACHINE = {"windows-x64": 0x8664, "windows-x64-v3": 0x8664, "windows-x86": 0x14C, "windows-arm64": 0xAA64, "Instalador": 0x14C}
+MACHINE = {"windows-x64": 0x8664, "windows-x64-v3": 0x8664, "windows-x86": 0x14C, "windows-arm64": 0xAA64, "Installer": 0x14C}
 WIN7 = set((pathlib.Path(__file__).parent / "windows7.txt").read_text(encoding="utf8").split("\n"))
 
 
@@ -42,7 +42,7 @@ for f in sorted(pathlib.Path(sys.argv[1]).iterdir()):
         asked = imports(b)
         if dll := {m.split("!")[0] for m in asked if re.match(r"(?i)vcruntime|msvcp|api-ms-win-crt|libcurl|libgcc|libstdc", m)}:
             say(f"pide {sorted(dll)}")
-        if "Instalador" in f.name and (new := sorted(set(asked) - WIN7)):
+        if "Installer" in f.name and (new := sorted(set(asked) - WIN7)):
             say(f"mira si esto existe en Windows 7 y, si sí, añádelo a tools/windows7.txt: {new}")
         pe = struct.unpack_from("<I", b, 0x3C)[0]
         machine, sub = struct.unpack_from("<H", b, pe + 4)[0], struct.unpack_from("<HH", b, pe + 24 + 48)

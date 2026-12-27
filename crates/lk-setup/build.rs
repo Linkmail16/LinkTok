@@ -6,11 +6,11 @@ fn main() {
         let mut r = winresource::WindowsResource::new();
         r.set_icon("../../assets/app/linktok.ico");
         r.set_manifest(include_str!("manifest.xml"));
-        r.set("FileDescription", "Instalador de LinkTok");
+        r.set("FileDescription", "LinkTok Installer");
         r.set("ProductName", "LinkTok");
         r.set("CompanyName", "Linkmail");
         r.set("LegalCopyright", "By Linkmail");
-        r.set("OriginalFilename", "LinkTok-Instalador.exe");
+        r.set("OriginalFilename", "LinkTok-Installer.exe");
         if let Err(e) = r.compile() {
             println!("cargo::error=sin manifiesto, Windows pediría administrador: {e}");
         }

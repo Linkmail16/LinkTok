@@ -95,6 +95,7 @@ pub(crate) struct State {
     window: (i32, i32),
     list_cursors: HashMap<String, ListCursor>,
     stories: stories::Asked,
+    posts_blocked: i64,
     video_search: HashMap<String, String>,
     translations: translate::Known,
 }
