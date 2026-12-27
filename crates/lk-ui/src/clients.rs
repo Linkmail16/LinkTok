@@ -162,6 +162,9 @@ impl Clients {
             None => _ = self.api.load_saved_session(),
         }
         log::info!("cuenta: {}", self.api.has_session());
+        if let Some(s) = &self.storage {
+            s.set_owner(&self.api.uid());
+        }
         if self.api.has_session() {
             self.api.fetch_me();
         } else {
@@ -178,10 +181,11 @@ impl Clients {
         lk_net::guard::arm(last, home);
     }
 
-    pub(crate) fn forget_account(&self, images: &Images) -> bool {
-        let videos = self.storage.as_ref().is_none_or(Storage::clear);
+    pub(crate) fn forget_account(&self, uid: &str, others: bool, images: &Images) -> bool {
+        let videos = self.storage.as_ref().is_none_or(|s| if others { s.clear_of(uid) } else { s.clear() });
         let images = images.forget();
-        self.api.confirm_wipe(videos && images && self.dm.nothing_stored())
+        let messages = if others { self.dm.nothing_of(uid) } else { self.dm.nothing_stored() };
+        self.api.confirm_wipe(videos && images && messages)
     }
 
     pub fn serve(&self, images: &Images) {
@@ -226,6 +230,7 @@ pub struct Chat {
     pub username: String,
     pub avatar: String,
     pub group: bool,
+    pub blocked: bool,
 }
 
 #[derive(Clone)]
@@ -257,7 +262,8 @@ impl Services {
 
     pub fn chats(&self) -> Vec<Chat> {
         let list = self.dm.conversations().into_iter().filter(|c| c.is_group || c.name != "…");
-        list.map(|c| Chat { id: c.id, name: c.name, username: c.username, avatar: c.avatar, group: c.is_group }).collect()
+        list.map(|c| Chat { id: c.id, name: c.name, username: c.username, avatar: c.avatar, group: c.is_group, blocked: c.blocked })
+            .collect()
     }
 }
 
@@ -300,6 +306,7 @@ mod tests {
         }
         prefs.add_search(SECRETS[2]);
         prefs.set("look/mode", "light");
+        settings.set("accounts/list", serde_json::json!([{ "uid": "9", "username": "vieja" }]));
 
         let ctx = egui::Context::default();
         let dm = lk_dm::Dirs { data: data.clone(), cache: cache.clone(), settings: false };
@@ -310,6 +317,7 @@ mod tests {
         store.set_owner("1001");
         store.put("0:1:1001:2001", &[lk_dm::store::Row::new("1", 1, SECRETS[1].as_bytes())]);
         c.storage = Storage::open(&data.join("videos.db")).ok();
+        c.storage.as_ref().unwrap().set_owner("1001");
         c.storage.as_ref().unwrap().dislike_video(SECRETS[1]);
         let images = Images::new(&ctx, Some(cache.join("imagenes")));
         assert!(c.api.load_saved_session() && c.api.session_protection().is_some() && !c.dm.nothing_stored());
@@ -317,11 +325,11 @@ mod tests {
 
         c.api.logout();
         let end = Instant::now() + Duration::from_secs(20);
-        while !c.poll().iter().any(|e| matches!(e, Event::Api(lk_api::Event::AccountRemoved(_)))) {
+        while !c.poll().iter().any(|e| matches!(e, Event::Api(lk_api::Event::AccountRemoved(..)))) {
             assert!(Instant::now() < end, "no llegó el aviso");
             std::thread::sleep(Duration::from_millis(20));
         }
-        assert!(c.forget_account(&images));
+        assert!(c.forget_account("1001", false, &images));
         assert!(!c.api.has_session() && c.api.session_protection().is_none() && c.dm.nothing_stored());
         std::fs::remove_file(data.join("stickers/1.webp")).unwrap();
         assert_eq!(readable(&root), [""; 0], "{:?}", files(&root));

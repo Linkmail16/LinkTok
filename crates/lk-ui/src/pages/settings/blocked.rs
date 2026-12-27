@@ -50,15 +50,8 @@ impl Blocked {
                 (self.more, self.next) = (*more, *next_offset);
                 self.users.extend(users.iter().filter(|u| self.seen.insert(u.uid.clone())).cloned());
             }
-            lk_api::Event::UserBlockResult { ok: false, error, .. } => cx.toast(tr!("No se pudo cambiar: %1", error), "alert"),
-            lk_api::Event::UserBlockResult { uid, blocked, .. } => {
-                if *blocked {
-                    self.freed.remove(uid)
-                } else {
-                    self.freed.insert(uid.clone())
-                };
-                cx.toast(if *blocked { tr!("Cuenta bloqueada") } else { tr!("Cuenta desbloqueada") }, "check");
-            }
+            lk_api::Event::UserBlockResult { ok: true, uid, blocked: true, .. } => _ = self.freed.remove(uid),
+            lk_api::Event::UserBlockResult { ok: true, uid, .. } => _ = self.freed.insert(uid.clone()),
             _ => {}
         }
     }

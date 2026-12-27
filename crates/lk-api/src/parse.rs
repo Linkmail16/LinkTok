@@ -480,6 +480,11 @@ fn notice_video(a: &Value) -> Option<NoticeVideo> {
     })
 }
 
+fn shown_comment(c: &Value) -> String {
+    let clean = |key| Some(id_text(c, key)).filter(|id| !id.is_empty() && id != "0");
+    clean("reply_id").or_else(|| clean("cid")).unwrap_or_default()
+}
+
 pub fn parse_notice(it: &Value) -> Notice {
     let code = it.int("type");
     let nid = it.text("nid_str");
@@ -502,6 +507,7 @@ pub fn parse_notice(it: &Value) -> Notice {
             n.users_count = d.int("merge_count").max(1);
             n.video = notice_video(d.at("aweme"));
             n.comment = d.at("comment").text("text");
+            n.comment_id = shown_comment(d.at("comment"));
             if on_comment {
                 say("like_comment", tr!("le gustó tu comentario⟦detrás del nombre⟧"));
             } else {
@@ -515,6 +521,7 @@ pub fn parse_notice(it: &Value) -> Notice {
             n.user = Some(notice_user(cm.at("user")));
             n.video = notice_video(c.at("aweme"));
             n.comment = cm.text("text");
+            n.comment_id = shown_comment(cm);
             let main = ["", "0"].contains(&id_text(cm, "reply_id").as_str());
             if main {
                 say("comment", tr!("comentó tu video⟦detrás del nombre⟧"));
@@ -529,6 +536,7 @@ pub fn parse_notice(it: &Value) -> Notice {
             n.video = notice_video(a.at("aweme"));
             let text = a.at("comment").text("text");
             n.comment = if text.is_empty() { a.text("content") } else { text };
+            n.comment_id = shown_comment(a.at("comment"));
             say("mention", tr!("te mencionó⟦detrás del nombre⟧"));
         }
         33 if it.has("follow") => {
@@ -644,4 +652,24 @@ pub fn parse_vtt(body: &str) -> Vec<Cue> {
             (!text.is_empty()).then(|| Cue { start: time(start), end: time(end), text })
         })
         .collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn el_comentario_de_una_notificacion() {
+        let shown = |v: Value| parse_notice(&v).comment_id;
+        let user = serde_json::json!({ "uid": "1" });
+        let comment =
+            |cid: &str, to: &str| serde_json::json!({ "type": 31, "comment": { "comment": { "cid": cid, "reply_id": to, "user": user } } });
+        assert_eq!(shown(comment("55", "0")), "55");
+        assert_eq!(shown(comment("55", "44")), "44");
+        assert_eq!(
+            shown(serde_json::json!({ "type": 41, "digg": { "from_user": user, "comment": { "cid": "66", "text": "hola" } } })),
+            "66"
+        );
+        assert_eq!(shown(serde_json::json!({ "type": 41, "digg": { "from_user": user, "aweme": { "aweme_id": "9" } } })), "");
+    }
 }

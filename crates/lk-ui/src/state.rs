@@ -3,6 +3,8 @@ use lk_model::{User, UserEntry};
 use std::collections::{HashMap, HashSet};
 use std::time::{Duration, Instant};
 
+pub const BLOCKED: i32 = 4;
+
 pub struct AppState {
     pub volume: f32,
     pub muted: bool,
@@ -21,6 +23,7 @@ pub struct AppState {
     stories: HashMap<String, Vec<String>>,
     seen: HashSet<String>,
     lists: HashMap<String, UserList>,
+    pub downloads: Option<HashSet<String>>,
 }
 
 #[derive(Clone, Debug, Default)]
@@ -58,6 +61,7 @@ impl Default for AppState {
             stories: HashMap::new(),
             seen: HashSet::new(),
             lists: HashMap::new(),
+            downloads: None,
         }
     }
 }

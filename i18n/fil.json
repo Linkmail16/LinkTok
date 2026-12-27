@@ -1168,5 +1168,17 @@
  "Sirve cualquier formato: JSON, cookies.txt, la cabecera Cookie o un cURL.": "Puwede ang anumang format: JSON, cookies.txt, ang Cookie header o cURL.",
  "¿Quieres un acceso directo a LinkTok en el escritorio y en el menú de inicio?": "Gusto mo ba ng shortcut ng LinkTok sa desktop at sa Start menu?",
  "Crear accesos directos": "Gumawa ng mga shortcut",
- "Accesos directos creados": "Nagawa na ang mga shortcut"
+ "Accesos directos creados": "Nagawa na ang mga shortcut",
+ "Has bloqueado a este usuario": "Na-block mo ang user na ito",
+ "Desbloquéalo para escribirle o ver sus videos": "I-unblock siya para makapag-message o makita ang mga video niya",
+ "Descargas": "Mga download",
+ "Calidad de los videos": "Kalidad ng video",
+ "La más alta": "Pinakamataas",
+ "Los de más calidad pueden venir en H.265, que no todos los programas abren.": "Maaaring H.265 ang mga video na pinakamataas ang kalidad, at hindi ito nabubuksan ng lahat ng program.",
+ "Cuentas": "Mga account",
+ "Añadir cuenta": "Magdagdag ng account",
+ "Cuentas guardadas": "Mga naka-save na account",
+ "Solo llegan mensajes y avisos de la cuenta abierta.": "Mga mensahe at abiso lang ng nakabukas na account ang dumarating.",
+ "No se pudo abrir esa cuenta. Inicia sesión en ella otra vez.": "Hindi mabuksan ang account na iyon. Mag-log in ulit dito.",
+ "No se pudo guardar la cuenta abierta": "Hindi ma-save ang nakabukas na account"
 }

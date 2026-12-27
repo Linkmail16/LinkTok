@@ -1139,5 +1139,17 @@
  "Sirve cualquier formato: JSON, cookies.txt, la cabecera Cookie o un cURL.": "任何格式都可以：JSON、cookies.txt、Cookie 標頭或 cURL。",
  "¿Quieres un acceso directo a LinkTok en el escritorio y en el menú de inicio?": "要在桌面和開始功能表中建立 LinkTok 捷徑嗎？",
  "Crear accesos directos": "建立捷徑",
- "Accesos directos creados": "捷徑已建立"
+ "Accesos directos creados": "捷徑已建立",
+ "Has bloqueado a este usuario": "你已封鎖此使用者",
+ "Desbloquéalo para escribirle o ver sus videos": "解除封鎖後才能傳送訊息或觀看其影片",
+ "Descargas": "下載",
+ "Calidad de los videos": "影片畫質",
+ "La más alta": "最高",
+ "Los de más calidad pueden venir en H.265, que no todos los programas abren.": "最高畫質的影片可能是 H.265 格式，並非所有程式都能開啟。",
+ "Cuentas": "帳號",
+ "Añadir cuenta": "新增帳號",
+ "Cuentas guardadas": "已儲存的帳號",
+ "Solo llegan mensajes y avisos de la cuenta abierta.": "只會收到目前開啟帳號的訊息和通知。",
+ "No se pudo abrir esa cuenta. Inicia sesión en ella otra vez.": "無法開啟該帳號，請重新登入。",
+ "No se pudo guardar la cuenta abierta": "無法儲存目前開啟的帳號"
 }

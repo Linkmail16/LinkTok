@@ -483,19 +483,19 @@ impl Dm {
         out
     }
 
-    pub fn send_sticker_id(&self, conv_id: &str, id: &str) -> String {
+    pub fn send_sticker_id(&self, conv_id: &str, id: &str, reply_to: Option<&crate::Message>) -> String {
         let me = &self.0;
         let found = me.find_sticker(&mut me.favorites.lock(), &me.own(), id);
         let Some(x) = found else { return me.send_failed(conv_id, self.new_client_id(), tr!("Sticker desconocido")) };
-        self.send_sticker_data(conv_id, &x)
+        self.send_sticker_data(conv_id, &x, reply_to)
     }
 
-    pub fn send_sticker_data(&self, conv_id: &str, x: &Sticker) -> String {
+    pub fn send_sticker_data(&self, conv_id: &str, x: &Sticker, reply_to: Option<&crate::Message>) -> String {
         if !valid(&x.id) || x.uri.is_empty() {
             return self.0.send_failed(conv_id, self.new_client_id(), tr!("Sticker desconocido"));
         }
         self.0.remember_sticker(x);
-        self.send_sticker(conv_id, &format!("sticker:{}", B64.encode(card(x))))
+        self.send_sticker_to(conv_id, &format!("sticker:{}", B64.encode(card(x))), reply_to)
     }
 
     pub fn toggle_favorite_sticker(&self, sticker: &Sticker) {

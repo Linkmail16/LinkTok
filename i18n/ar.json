@@ -1284,5 +1284,17 @@
  "Sirve cualquier formato: JSON, cookies.txt, la cabecera Cookie o un cURL.": "أي تنسيق يصلح: JSON أو cookies.txt أو ترويسة Cookie أو cURL.",
  "¿Quieres un acceso directo a LinkTok en el escritorio y en el menú de inicio?": "هل تريد اختصارًا لـ LinkTok على سطح المكتب وفي قائمة ابدأ؟",
  "Crear accesos directos": "إنشاء الاختصارات",
- "Accesos directos creados": "تم إنشاء الاختصارات"
+ "Accesos directos creados": "تم إنشاء الاختصارات",
+ "Has bloqueado a este usuario": "لقد حظرت هذا المستخدم",
+ "Desbloquéalo para escribirle o ver sus videos": "ألغِ حظره لمراسلته أو مشاهدة مقاطع الفيديو الخاصة به",
+ "Descargas": "التنزيلات",
+ "Calidad de los videos": "جودة الفيديو",
+ "La más alta": "الأعلى",
+ "Los de más calidad pueden venir en H.265, que no todos los programas abren.": "قد تأتي الفيديوهات الأعلى جودة بصيغة H.265، ولا تفتحها كل البرامج.",
+ "Cuentas": "الحسابات",
+ "Añadir cuenta": "إضافة حساب",
+ "Cuentas guardadas": "الحسابات المحفوظة",
+ "Solo llegan mensajes y avisos de la cuenta abierta.": "تصلك الرسائل والإشعارات للحساب المفتوح فقط.",
+ "No se pudo abrir esa cuenta. Inicia sesión en ella otra vez.": "تعذّر فتح هذا الحساب. سجّل الدخول إليه مرة أخرى.",
+ "No se pudo guardar la cuenta abierta": "تعذّر حفظ الحساب المفتوح"
 }

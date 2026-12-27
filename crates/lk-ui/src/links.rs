@@ -187,7 +187,7 @@ async fn follow(original: Url) -> Target {
 
 pub(crate) fn go(target: Target, cx: &mut AppCtx) {
     match target {
-        Target::Video { id, username } => cx.go(Go::Video { id, username }),
+        Target::Video { id, username } => cx.go(Go::Video { id, username, comment: String::new() }),
         Target::Profile(name) => cx.go(Go::profile(&name, "", "")),
         Target::Live(name) => cx.go(Go::LiveUser(name)),
         Target::Music { id, title } => cx.go(Go::Music(lk_model::Music { id, title, ..Default::default() })),

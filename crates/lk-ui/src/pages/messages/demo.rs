@@ -111,7 +111,7 @@ impl Messages {
                 let s = self.input.stickers.nth(arg.parse().unwrap_or(0))?;
                 self.input.stickers.close();
                 let conv = self.conv_id.clone();
-                self.send_extra("sticker", cx, |dm| dm.send_sticker_data(&conv, &s));
+                self.send_extra("sticker", cx, |dm| dm.send_sticker_data(&conv, &s, None));
                 return Some(7000);
             }
             "streak" => {
@@ -132,7 +132,7 @@ impl Messages {
             }
             "menu" => {
                 let i = find(self, &|m| m.kind.as_str() == arg && !m.id.is_empty())?;
-                self.open_msg_menu(i, button, cx);
+                self.open_msg_menu(i, Ok(button), cx);
             }
             "picker" => {
                 let i = find(self, &|m| m.kind == Kind::Text && !m.id.is_empty())?;
@@ -159,6 +159,14 @@ impl Messages {
                 let i = find(self, &|m| m.kind == Kind::Clip)?;
                 self.do_act(Act::Clip(i), cx);
                 return Some(6000);
+            }
+            "seefile" => {
+                self.see_file(arg.parse().unwrap_or(0), cx);
+                return Some(1500);
+            }
+            "savemenu" => {
+                let i = find(self, &|m| m.kind == Kind::Image)?;
+                self.do_act(Act::MenuAt(i, pos2(800.0, 300.0)), cx);
             }
             "seephoto" => {
                 let i = find(self, &|m| m.kind == Kind::Image)?;
@@ -257,6 +265,10 @@ impl Messages {
                 self.typing = true;
                 let who = |uid: &str, name: &str| TypingUser { uid: uid.into(), name: name.into(), avatar: String::new() };
                 self.typing_people = vec![who("2", "Ana"), who("3", "Luis")];
+                return 800;
+            }
+            "blocked" => {
+                self.conv.blocked = true;
                 return 800;
             }
             "accept" => {
@@ -753,6 +765,46 @@ mod tests {
             b.frames(2);
         }
         lk_lang::only_here(None);
+    }
+
+    #[test]
+    fn se_responde_viendo_el_video() {
+        let mut b = Bench::new("", vec2(1100.0, 800.0));
+        let id = b.page.thread.rows.iter().find(|r| r.m.kind == Kind::Video).unwrap().m.video_id.clone();
+        b.page.open_video(&id, None, &mut b.cx);
+        b.frames(2);
+        assert!(b.page.videos.current().is_some_and(|(m, _)| m.video_id == id) && b.page.quick.id.is_some());
+        b.page.quick = Default::default();
+        b.page.conv.blocked = true;
+        b.frames(2);
+        assert!(b.page.videos.is_open() && b.page.quick.id.is_none());
+    }
+
+    #[test]
+    fn pasar_por_la_lista_no_marca_leido() {
+        let mut b = Bench::new("", vec2(1100.0, 800.0));
+        b.cx.focused = true;
+        b.page.conv_id = "x".into();
+        let back = |b: &mut Bench, unread: i32, wanted: bool| {
+            b.page.active(false, &mut b.cx);
+            (b.page.conv_id, b.page.conv.unread) = ("x".into(), unread);
+            if wanted {
+                b.page.goto(&crate::app::Go::Chat("x".into()), &mut b.cx);
+            }
+            b.page.active(true, &mut b.cx);
+            (b.page.conv_id.clone(), b.page.watching)
+        };
+        assert_eq!(back(&mut b, 3, false), (String::new(), false));
+        assert_eq!(back(&mut b, 3, true), ("x".into(), true));
+        assert_eq!(back(&mut b, 0, false), ("x".into(), true));
+        for (unread, reads) in [(2, false), (0, true)] {
+            b.cx.focused = false;
+            b.page.watch(&b.cx);
+            b.page.conv.unread = unread;
+            b.cx.focused = true;
+            b.page.watch(&b.cx);
+            assert_eq!(b.page.watching, reads);
+        }
     }
 
     #[test]

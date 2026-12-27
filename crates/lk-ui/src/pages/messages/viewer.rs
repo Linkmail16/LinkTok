@@ -1,10 +1,11 @@
 use super::chat::sender_name;
+use super::kit::{MenuLook, menu_rows, menu_width};
 use super::model::or;
 use super::row::Sound;
 use super::{photo_urls, when};
 use crate::app::AppCtx;
 use crate::clients::Event;
-use crate::components::{Avatar, IconButton, ProgressSpinner, Spinner, at, touch_as};
+use crate::components::{Avatar, IconButton, Popup, ProgressSpinner, Side, Spinner, at, touch_as};
 use crate::decode::Fit;
 use crate::icons::Icon;
 use crate::images::Img;
@@ -40,17 +41,40 @@ fn backdrop(ui: &Ui, r: Rect) -> bool {
 }
 
 #[derive(Default)]
+struct SaveMenu(Popup);
+impl SaveMenu {
+    fn show(&mut self, ui: &Ui, r: Rect, label: &'static str) -> (bool, bool) {
+        let was = self.0.is_open();
+        let clicked = ui.input(|i| i.pointer.secondary_clicked().then(|| i.pointer.interact_pos()).flatten());
+        if let Some(at) = clicked.filter(|p| r.contains(*p)) {
+            self.0.open_at(ui.ctx(), at);
+        }
+        let items = [((), "download", label, false)];
+        self.0.width(menu_width(ui.ctx(), &items, 200.0));
+        let save = self.0.show(ui.ctx(), Rect::NOTHING, Side::Point, |ui| menu_rows(ui, MenuLook::message(), &items)).flatten().is_some();
+        if save {
+            self.0.close();
+        }
+        (was, save)
+    }
+}
+
+#[derive(Default)]
 pub struct PhotoViewer {
     url: String,
     thumb: String,
     media: Media,
     open: bool,
+    mine: bool,
+    menu: SaveMenu,
 }
 
 impl PhotoViewer {
     pub fn open(&mut self, m: &Media, local: Option<&Path>, ctx: &egui::Context) {
         let (url, thumb) = photo_urls(m);
-        *self = Self { url, thumb: local.map_or(thumb, crate::images::local), media: m.clone(), open: true };
+        let mine = url.is_empty() && thumb.is_empty();
+        let thumb = local.map_or(thumb, crate::images::local);
+        *self = Self { url: if mine { thumb.clone() } else { url }, thumb, media: m.clone(), open: true, mine, ..Default::default() };
         ctx.request_repaint();
     }
 
@@ -59,7 +83,8 @@ impl PhotoViewer {
     }
 
     pub fn ui(&mut self, ui: &mut Ui, r: Rect, cx: &AppCtx) {
-        let mut shut = backdrop(ui, r);
+        let (busy, mut save) = if self.mine { (false, false) } else { self.menu.show(ui, r, tr!("Guardar foto")) };
+        let mut shut = backdrop(ui, r) && !busy;
         let area = r.shrink(40.0);
         let fit = |i: &crate::images::Ready| {
             let k = (area.width() / i.natural.x).min(area.height() / i.natural.y);
@@ -82,12 +107,13 @@ impl PhotoViewer {
             }
         }
         let (url, key) = super::model::full(&self.media);
-        let done = u32::try_from(cx.clients.dm.transfers().value(url_key(url))).ok();
+        let done = if self.mine { None } else { u32::try_from(cx.clients.dm.transfers().value(url_key(url))).ok() };
         if matches!(full, Img::Loading) || done.is_some() {
             ProgressSpinner::new(done).size(58.0).paint(ui.painter(), r.center());
         }
         shut |= round(ui, pos2(r.right() - 38.0, r.top() + 38.0), "x", 20.0);
-        if round(ui, pos2(r.right() - 88.0, r.top() + 38.0), "download", 18.0) {
+        save |= !self.mine && round(ui, pos2(r.right() - 88.0, r.top() + 38.0), "download", 18.0);
+        if save {
             cx.clients.dm.save_photo(url, key, &cx.media.downloads_dir());
         }
         self.open &= !shut;
@@ -103,6 +129,7 @@ pub struct ClipViewer {
     player: Option<Player>,
     error: String,
     open: bool,
+    menu: SaveMenu,
 }
 
 pub fn save_clip(conv_id: &str, m: &Message, local: Option<&Path>, cx: &mut AppCtx) {
@@ -139,7 +166,9 @@ impl ClipViewer {
     }
 
     pub fn ui(&mut self, ui: &mut Ui, r: Rect, cx: &mut AppCtx) {
-        let mut shut = backdrop(ui, r);
+        let mine = self.id.is_empty();
+        let (busy, mut save) = if mine { (false, false) } else { self.menu.show(ui, r, tr!("Guardar video")) };
+        let mut shut = backdrop(ui, r) && !busy;
         let mut toggle = ui.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Space));
         if let Some(p) = &self.player {
             let area = Rect::from_min_max(r.min + vec2(40.0, 40.0), r.max - vec2(40.0, 80.0));
@@ -173,7 +202,8 @@ impl ClipViewer {
             );
         }
         shut |= round(ui, pos2(r.right() - 38.0, r.top() + 38.0), "x", 20.0);
-        if round(ui, pos2(r.right() - 88.0, r.top() + 38.0), "download", 18.0) {
+        save |= !mine && round(ui, pos2(r.right() - 88.0, r.top() + 38.0), "download", 18.0);
+        if save {
             save_clip(&self.conv_id, &self.m, self.local.as_deref(), cx);
         }
         if shut {
@@ -217,6 +247,7 @@ struct Sent {
     avatar: String,
     mine: bool,
     time: i64,
+    m: Box<Message>,
 }
 
 const NAV: f32 = 76.0;
@@ -247,7 +278,14 @@ fn collect(list: &[&Message], have: &[Sent], conv: &Conversation, me: &str) -> (
             continue;
         }
         let avatar = if m.mine { me } else { or(&m.sender_avatar, &conv.avatar) };
-        out.0.push(Sent { id: m.video_id.clone(), name: sender_name(m, conv), avatar: avatar.into(), mine: m.mine, time: m.time });
+        out.0.push(Sent {
+            id: m.video_id.clone(),
+            name: sender_name(m, conv),
+            avatar: avatar.into(),
+            mine: m.mine,
+            time: m.time,
+            m: Box::new(m.clone()),
+        });
         let desc = if m.kind == Kind::Comment { String::new() } else { m.title.clone() };
         out.1.push(Item {
             id: m.video_id.clone(),
@@ -279,6 +317,11 @@ impl SharedVideos {
         self.feed.jump_to(start);
         self.feed.active(true, cx);
         self.arrive(start, cx);
+    }
+
+    pub fn current(&self) -> Option<(&Message, &str)> {
+        let s = self.items.get(self.feed.index()).filter(|_| self.open)?;
+        Some((&s.m, if s.mine { "" } else { &s.name }))
     }
 
     pub fn wants_older(&self) -> bool {

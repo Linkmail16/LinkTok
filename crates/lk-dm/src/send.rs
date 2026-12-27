@@ -101,6 +101,12 @@ fn quote_hint(to: &Message, own: &str) -> String {
     .to_string()
 }
 
+pub(crate) fn reference(to: Option<&Message>, own: &str) -> Pb {
+    let Some(to) = to.filter(|m| !m.id.is_empty()) else { return Pb::new() };
+    let id = to.id.parse().unwrap_or(0);
+    Pb::new().bytes(11, Pb::new().varint(1, id).str(2, &quote_hint(to, own)).varint(3, id).varint(4, to.index as u64))
+}
+
 impl Inner {
     fn message_body(t: &Target, content: &str, mentioned: bool, client_id: &str, msg_type: i32) -> Pb {
         let mut b = t.pb_kind().str(4, content);
@@ -244,11 +250,7 @@ impl Dm {
         if !infos.is_empty() {
             said["rich_text_infos"] = infos.into();
         }
-        let mut inner = Inner::message_body(&t, &said.to_string(), true, &client_id, 7);
-        if let Some(to) = reply {
-            let id = to.id.parse().unwrap_or(0);
-            inner = inner.bytes(11, Pb::new().varint(1, id).str(2, &quote_hint(to, &own)).varint(3, id).varint(4, to.index as u64));
-        }
+        let mut inner = Inner::message_body(&t, &said.to_string(), true, &client_id, 7).raw(reference(reply, &own));
         if !mentioned.is_empty() {
             inner = inner.kv(5, "a:mentioned_uids", &mentioned.join(","));
         }
@@ -354,9 +356,16 @@ impl Dm {
     }
 
     pub fn send_sticker(&self, conv_id: &str, sticker: &str) -> String {
+        self.send_sticker_to(conv_id, sticker, None)
+    }
+
+    pub(crate) fn send_sticker_to(&self, conv_id: &str, sticker: &str, reply_to: Option<&Message>) -> String {
         let (scene, card) = sticker.split_once(':').unwrap_or((sticker, ""));
         match B64.decode(card) {
-            Ok(card) if !card.is_empty() => self.body(conv_id, 1805, "", Pb::new().bytes(13, Pb::new().bytes(7, card)).str(14, scene)),
+            Ok(card) if !card.is_empty() => {
+                let own = self.0.own();
+                self.body(conv_id, 1805, "", Pb::new().bytes(13, Pb::new().bytes(7, card)).str(14, scene).raw(reference(reply_to, &own)))
+            }
             _ => self.failed(conv_id, tr!("Este sticker no se puede reenviar")),
         }
     }

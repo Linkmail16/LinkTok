@@ -1168,5 +1168,17 @@
  "Sirve cualquier formato: JSON, cookies.txt, la cabecera Cookie o un cURL.": "Elk formaat werkt: JSON, cookies.txt, de Cookie-header of een cURL.",
  "¿Quieres un acceso directo a LinkTok en el escritorio y en el menú de inicio?": "Wil je een snelkoppeling naar LinkTok op het bureaublad en in het menu Start?",
  "Crear accesos directos": "Snelkoppelingen maken",
- "Accesos directos creados": "Snelkoppelingen gemaakt"
+ "Accesos directos creados": "Snelkoppelingen gemaakt",
+ "Has bloqueado a este usuario": "Je hebt deze gebruiker geblokkeerd",
+ "Desbloquéalo para escribirle o ver sus videos": "Deblokkeer om een bericht te sturen of de video's te bekijken",
+ "Descargas": "Downloads",
+ "Calidad de los videos": "Videokwaliteit",
+ "La más alta": "Hoogste",
+ "Los de más calidad pueden venir en H.265, que no todos los programas abren.": "Video's met de beste kwaliteit kunnen in H.265 zijn, wat niet elk programma opent.",
+ "Cuentas": "Accounts",
+ "Añadir cuenta": "Account toevoegen",
+ "Cuentas guardadas": "Opgeslagen accounts",
+ "Solo llegan mensajes y avisos de la cuenta abierta.": "Je krijgt alleen berichten en meldingen van het geopende account.",
+ "No se pudo abrir esa cuenta. Inicia sesión en ella otra vez.": "Dat account kon niet worden geopend. Log er opnieuw in.",
+ "No se pudo guardar la cuenta abierta": "Het geopende account kon niet worden opgeslagen"
 }

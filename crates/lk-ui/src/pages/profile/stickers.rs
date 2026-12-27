@@ -149,7 +149,7 @@ impl Stickers {
                 }
                 Some((_, true)) => {
                     self.menu.close();
-                    cx.go(Go::Video { id: s.video_id.clone(), username: String::new() });
+                    cx.go(Go::Video { id: s.video_id.clone(), username: String::new(), comment: String::new() });
                 }
                 _ => {}
             }

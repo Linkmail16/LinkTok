@@ -43,7 +43,7 @@ pub(crate) fn tab(to: &Go, cx: &mut AppCtx) -> Box<dyn Page> {
         Go::Search(q) => search::new(q, cx),
         Go::Settings(section) => settings::new(section, cx),
         Go::Music(m) => music::new(m, cx),
-        Go::Video { id, .. } => video::new(id, cx),
+        Go::Video { id, comment, .. } => video::new(id, comment, cx),
         Go::LiveTab { room, .. } => live_room::new(vec![(**room).clone()], 0, true, cx),
         _ => Box::new(Hueco::new("Pestaña", "alert")),
     }

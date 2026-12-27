@@ -3,7 +3,7 @@ use crate::clients::Event;
 use crate::desktop::Alert;
 use crate::player::MediaEvent;
 use crate::shell::Shell;
-use crate::state::{format_clock, format_left};
+use crate::state::{BLOCKED, format_clock, format_left};
 use lk_api::CaptchaEvent;
 use lk_lang::tr;
 use lk_model::{Notice, NoticeKind};
@@ -59,11 +59,16 @@ impl Hub {
                 cx.clients.dm.language_changed();
                 cx.clients.live.language_changed();
             }
-            Event::Media(MediaEvent::DownloadFinished { paths, error, .. }) => match (error.as_str(), paths.len()) {
-                ("", 0 | 1) => cx.toast(tr!("Guardado en Descargas › LinkTok Downloads"), "download"),
-                ("", n) => cx.toast(tr!("%n archivo(s) guardado(s) en LinkTok Downloads", n = n), "download"),
-                (e, _) => cx.toast(tr!("No se pudo descargar: %1", e), "alert"),
-            },
+            Event::Media(MediaEvent::DownloadFinished { key, paths, error }) => {
+                if let (Some(id), Some(known), "") = (key.strip_prefix("vid:"), &mut cx.state.downloads, error.as_str()) {
+                    known.insert(id.into());
+                }
+                match (error.as_str(), paths.len()) {
+                    ("", 0 | 1) => cx.toast(tr!("Guardado en Descargas › LinkTok Downloads"), "download"),
+                    ("", n) => cx.toast(tr!("%n archivo(s) guardado(s) en LinkTok Downloads", n = n), "download"),
+                    (e, _) => cx.toast(tr!("No se pudo descargar: %1", e), "alert"),
+                }
+            }
             _ => {}
         }
         None
@@ -77,18 +82,23 @@ impl Hub {
                     cx.clients.watch_country();
                 }
                 cx.me = Some(me.clone());
+                own(cx);
                 cx.media.set_cookies(&cx.clients.api.cookie_header());
                 self.arrive();
             }
             MeError(why) => log::warn!("cuenta no reconocida: {why}"),
             LoginSuccess { user, .. } => {
+                own(cx);
+                cx.clients.watch_country();
                 if !user.username.is_empty() {
                     cx.me = Some(user.clone());
                     self.arrive();
                 }
                 cx.clients.api.fetch_me();
             }
-            AccountRemoved(_) => _ = cx.clients.forget_account(&cx.images),
+            AccountRemoved(uid, others) => _ = cx.clients.forget_account(uid, *others, &cx.images),
+            AccountForgotten(uid) => _ = cx.clients.storage.as_ref().map(|s| s.clear_of(uid)),
+            AccountError(why) => cx.toast(why, "alert"),
             HasSessionChanged => cx.media.set_cookies(&cx.clients.api.cookie_header()),
             LoggedOut => {
                 lk_net::guard::disarm();
@@ -97,6 +107,7 @@ impl Hub {
                 (cx.me, cx.unread, cx.messages_unread) = (None, 0, 0);
                 cx.unread_by_group.clear();
                 cx.state.forget_account();
+                own(cx);
                 return Some(Order::LoggedOut);
             }
             SessionExpired { title, message } => {
@@ -113,6 +124,12 @@ impl Hub {
             StoriesKnown(found) => cx.state.stories_known(found.clone()),
             SuggestionsReceived { keyword, suggestions } => cx.state.suggestions = (keyword.clone(), suggestions.clone()),
             SearchGuideReceived(words) => cx.state.guide = words.iter().map(|w| (w.word.clone(), w.hot)).collect(),
+            UserBlockResult { ok: false, error, .. } => cx.toast(tr!("No se pudo cambiar: %1", error), "alert"),
+            UserBlockResult { uid, blocked, .. } => {
+                block(uid, *blocked, 0, cx);
+                cx.toast(if *blocked { tr!("Cuenta bloqueada") } else { tr!("Cuenta desbloqueada") }, "check");
+            }
+            ProfileReceived { profile: p, .. } if !p.partial => block(&p.user.uid, p.user.relation == BLOCKED, p.user.relation, cx),
             FollowResult { user_id, ok, follow_status, error } => {
                 if *ok {
                     cx.state.set_relation(user_id, *follow_status);
@@ -177,6 +194,11 @@ impl Hub {
     fn dm(&mut self, e: &lk_dm::Event, cx: &mut AppCtx) {
         use lk_dm::Event::*;
         match e {
+            ChatActionResult { conv_id, action: "block", ok: true, .. } => {
+                if let Some(c) = cx.clients.dm.conversation(conv_id) {
+                    block(&c.peer_uid, c.blocked, 0, cx);
+                }
+            }
             ChatReady { conv_id, .. } => {
                 if let Some(i) = cx.replies.iter().position(|r| conv_id.split(':').any(|p| p == r.0)) {
                     let (_, text, story) = cx.replies.remove(i);
@@ -371,6 +393,20 @@ fn message_alert(m: &lk_dm::Message, c: &lk_dm::Conversation, preview: bool) -> 
         conv_id: m.conv_id.clone(),
         ..Default::default()
     }
+}
+
+fn own(cx: &mut AppCtx) {
+    if let Some(s) = &cx.clients.storage {
+        s.set_owner(&cx.clients.api.uid());
+    }
+    cx.settings.searches = cx.clients.api.prefs().search_history();
+}
+
+fn block(uid: &str, blocked: bool, free: i32, cx: &mut AppCtx) {
+    if (cx.state.relation_of(uid, 0) == BLOCKED) != blocked {
+        cx.state.set_relation(uid, if blocked { BLOCKED } else { free });
+    }
+    cx.clients.dm.mark_blocked(uid, blocked);
 }
 
 #[cfg(test)]

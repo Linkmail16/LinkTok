@@ -55,6 +55,14 @@ impl Messages {
         if self.conv_id.is_empty() {
             return nothing(ui, full);
         }
+        if !self.engaged {
+            let writing = self.input.id.is_some_and(|id| ui.memory(|m| m.has_focus(id)));
+            self.engaged = ui.input(|i| {
+                let over = i.pointer.latest_pos().is_some_and(|p| full.contains(p));
+                over && (i.pointer.any_pressed() || i.smooth_scroll_delta().y != 0.0)
+                    || writing && i.events.iter().any(|e| matches!(e, egui::Event::Text(_) | egui::Event::Key { pressed: true, .. }))
+            });
+        }
         let head = Rect::from_min_size(full.min, vec2(full.width(), 72.0));
         let composer_h = self.composer_height(ui, full.width());
         let composer = Rect::from_min_max(pos2(full.left(), full.bottom() - composer_h), full.max);
@@ -356,7 +364,7 @@ impl Messages {
     }
 
     fn drop_ui(&mut self, ui: &Ui, full: Rect, cx: &mut AppCtx) {
-        if self.conv.request {
+        if self.closed() {
             return;
         }
         let (over, files) =

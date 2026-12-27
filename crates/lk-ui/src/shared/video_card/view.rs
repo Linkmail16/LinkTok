@@ -78,7 +78,11 @@ impl VideoCard {
             let s = &item.stats;
             let count = [s.likes, s.comments, s.collects].map(format_count);
             let shares = if s.shares > 0 { format_count(s.shares) } else { tr!("Compartir").into() };
-            let down = self.downloading.map_or(tr!("Descargar").into(), |f| format!("{}%", (f * 100.0).round()));
+            let saved = self.downloading.is_none() && self.is_saved(cx);
+            let down = match self.downloading {
+                Some(f) => format!("{}%", (f * 100.0).round()),
+                None => if saved { tr!("Descargado") } else { tr!("Descargar") }.into(),
+            };
             let b = ActionButton::new;
             let mut put = |name: &str, button: ActionButton<'_>| {
                 let r = Rect::from_min_max(pos2(left, y - 70.0), pos2(left + 56.0, y));
@@ -88,9 +92,12 @@ impl VideoCard {
             if self.role.dislike && put("no me gusta", b("thumbs-down", tr!("No me gusta")).outline()).clicked() {
                 action = Some(CardAction::Dislike);
             }
-            let down = b("download", &down).active(self.downloading.is_some()).color(t.on_media).outline();
+            let down = b(if saved { "downloaded" } else { "download" }, &down)
+                .active(saved || self.downloading.is_some())
+                .color(if saved { t.accent } else { t.on_media })
+                .outline();
             if put("descargar", down).clicked() {
-                self.download(item, cx);
+                self.save_or_show(item, cx);
             }
             if put("compartir", b("share", &shares).active(self.role.sharing).color(t.on_media)).clicked() {
                 action = Some(CardAction::Share);

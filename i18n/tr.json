@@ -1168,5 +1168,17 @@
  "Sirve cualquier formato: JSON, cookies.txt, la cabecera Cookie o un cURL.": "Her biçim olur: JSON, cookies.txt, Cookie üstbilgisi veya cURL.",
  "¿Quieres un acceso directo a LinkTok en el escritorio y en el menú de inicio?": "Masaüstünde ve Başlat menüsünde LinkTok kısayolu ister misin?",
  "Crear accesos directos": "Kısayol oluştur",
- "Accesos directos creados": "Kısayollar oluşturuldu"
+ "Accesos directos creados": "Kısayollar oluşturuldu",
+ "Has bloqueado a este usuario": "Bu kullanıcıyı engelledin",
+ "Desbloquéalo para escribirle o ver sus videos": "Mesaj göndermek veya videolarını görmek için engeli kaldır",
+ "Descargas": "İndirilenler",
+ "Calidad de los videos": "Video kalitesi",
+ "La más alta": "En yüksek",
+ "Los de más calidad pueden venir en H.265, que no todos los programas abren.": "En yüksek kaliteli videolar H.265 olabilir; bunu her program açamaz.",
+ "Cuentas": "Hesaplar",
+ "Añadir cuenta": "Hesap ekle",
+ "Cuentas guardadas": "Kayıtlı hesaplar",
+ "Solo llegan mensajes y avisos de la cuenta abierta.": "Yalnızca açık olan hesabın mesajları ve bildirimleri gelir.",
+ "No se pudo abrir esa cuenta. Inicia sesión en ella otra vez.": "Bu hesap açılamadı. Yeniden giriş yap.",
+ "No se pudo guardar la cuenta abierta": "Açık olan hesap kaydedilemedi"
 }

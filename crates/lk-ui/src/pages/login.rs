@@ -46,6 +46,7 @@ struct Login {
     focus: bool,
     height: f32,
     languages: LanguagePicker,
+    saved: Vec<lk_api::Saved>,
 }
 
 pub(crate) fn new(cx: &mut AppCtx) -> Box<dyn Page> {
@@ -59,6 +60,7 @@ impl Login {
         self.error.clear();
         (self.step, self.busy, self.qr) = (Step::None, false, None);
         self.status = key!("Generando código…");
+        self.saved = cx.clients.api.accounts();
         cx.clients.api.start_qr_login();
     }
 
@@ -372,6 +374,18 @@ impl Login {
                 }
             }
         }
+        if self.step == Step::None && !self.cookies && !self.saved.is_empty() {
+            ui.add_space(GAP * 1.5);
+            line(ui, tr!("Cuentas guardadas"), 13.0, t.text_dim);
+            ui.add_space(8.0);
+            for a in &self.saved {
+                if crate::accounts::account_row(ui, a, cx) {
+                    self.status = ENTERING;
+                    self.error.clear();
+                    cx.clients.api.switch_account(&a.user.uid);
+                }
+            }
+        }
     }
 }
 
@@ -441,7 +455,7 @@ impl Page for Login {
             }
             QrLoginTwoFactorResult { message, .. } => (self.busy, self.error) = (false, message.clone()),
             LoginSuccess { .. } => self.status = key!("Sesión iniciada"),
-            LoginError(m) => {
+            LoginError(m) | AccountError(m) => {
                 self.error.clone_from(m);
                 self.status = "";
             }

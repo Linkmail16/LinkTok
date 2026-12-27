@@ -139,7 +139,7 @@ impl Sidebar {
             let m = touch_as(ui, r, "yo");
             p.rect_filled(r, 12.0, anim::color(&ctx, m.id.with("c"), if m.hovered() { t.tint } else { Color32::TRANSPARENT }, 120));
             Avatar::new(&me.avatar).size(30.0).border(1.0, t.border).paint(&p, pos2(icon_x(r), r.center().y), cx);
-            let (x, w) = (r.left() + 52.0, r.width() - 60.0);
+            let (x, w) = (r.left() + 52.0, r.width() - 60.0 - 32.0);
             let name = if me.nickname.is_empty() { &me.username } else { &me.nickname };
             text::elide(&wp, pos2(x, r.center().y - 7.8), Align2::LEFT_CENTER, name, text::font(14.0, SemiBold), t.text, w);
             text::elide(
@@ -151,7 +151,11 @@ impl Sidebar {
                 t.text_mute,
                 w,
             );
-            if m.clicked() {
+            let b = Rect::from_center_size(pos2(r.right() - 22.0, r.center().y), vec2(32.0, 32.0));
+            let swap = !compact && at(ui, b, |ui| ui.add(IconButton::new("chevron-down").size(32.0).color(t.text_mute))).clicked();
+            if swap || m.secondary_clicked() {
+                cx.go(Go::Accounts);
+            } else if m.clicked() {
                 cx.go(Go::user(&me));
             }
         }

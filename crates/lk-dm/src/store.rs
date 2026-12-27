@@ -292,6 +292,21 @@ impl MessageStore {
         }
     }
 
+    pub fn clear_of(&mut self, uid: &str) {
+        let Some(db) = &self.db else { return };
+        for t in ["messages", "reactions", "chats"] {
+            self.run(db, &format!("DELETE FROM {t} WHERE owner = ?"), [uid]);
+        }
+        let _ = db.execute_batch("VACUUM; PRAGMA wal_checkpoint(TRUNCATE);").inspect_err(|e| self.failed(e));
+    }
+
+    pub fn has_of(&self, uid: &str) -> bool {
+        let Some(db) = &self.db else { return false };
+        let sql = "SELECT (SELECT COUNT(*) FROM messages WHERE owner = ?1) + (SELECT COUNT(*) FROM reactions WHERE owner = ?1)
+            + (SELECT COUNT(*) FROM chats WHERE owner = ?1)";
+        db.query_row(sql, [uid], |r| r.get::<_, i64>(0)) != Ok(0)
+    }
+
     pub fn is_empty(&self) -> bool {
         let Some(db) = &self.db else { return !self.path.exists() };
         let sql = "SELECT (SELECT COUNT(*) FROM messages) + (SELECT COUNT(*) FROM reactions) + (SELECT COUNT(*) FROM chats)";
@@ -337,6 +352,17 @@ mod tests {
         assert!(s.open(Path::new(":memory:")));
         s.set_owner("1");
         s
+    }
+
+    #[test]
+    fn quitar_una_cuenta_no_toca_las_otras() {
+        let mut s = temp();
+        s.put("c", &[Row::new("4", 4, b"uno")]);
+        s.set_owner("2");
+        assert!(!s.has("c", "4"));
+        s.put("c", &[Row::new("5", 5, b"dos")]);
+        s.clear_of("1");
+        assert!(!s.has_of("1") && s.has_of("2") && s.has("c", "5"));
     }
 
     #[test]

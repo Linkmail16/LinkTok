@@ -96,6 +96,7 @@ fn guard(ui: &mut Ui, cx: &mut AppCtx) {
     }
 }
 
+const QUALITIES: [i32; 4] = [0, 1080, 720, 540];
 const LIMITS: [i32; 5] = [256, 512, 1024, 2048, 5120];
 
 fn cache_bytes(cx: &AppCtx) -> u64 {
@@ -134,6 +135,7 @@ pub(super) struct Device {
     asking: bool,
     cached: u64,
     limit: Pick,
+    quality: Pick,
     tray: bool,
     languages: LanguagePicker,
 }
@@ -159,6 +161,7 @@ impl Device {
         guard(ui, cx);
         head(ui, tr!("Actualizaciones"));
         crate::updates::settings(ui, cx);
+        self.downloads(ui, cx);
         self.cache(ui, cx);
         self.messages(ui, cx);
         support(ui);
@@ -229,6 +232,23 @@ impl Device {
             self.languages.open();
         }
         self.languages.show(ui.ctx(), cx);
+    }
+
+    fn downloads(&mut self, ui: &mut Ui, cx: &mut AppCtx) {
+        head(ui, tr!("Descargas"));
+        let names = QUALITIES.map(|p| if p == 0 { tr!("La más alta").to_owned() } else { format!("{p}p") });
+        let widest = names.iter().map(|n| need(ui.painter(), n)).fold(0.0, f32::max);
+        let bw = (widest + 52.0).max(110.0);
+        let note = tr!("Los de más calidad pueden venir en H.265, que no todos los programas abren.");
+        let label = Label::new(ui.painter(), tr!("Calidad de los videos"), note, ui.available_width() - bw - 56.0);
+        let row = card(ui, (label.height() + 24.0).max(64.0) + 8.0).shrink2(vec2(0.0, 4.0));
+        label.paint(ui.painter(), row.left() + 20.0, row.center().y);
+        let b = Rect::from_center_size(pos2(row.right() - 20.0 - bw / 2.0, row.center().y), vec2(bw, 36.0));
+        let now = QUALITIES.iter().position(|p| *p == cx.settings.app.download_quality).unwrap_or(0);
+        if let Some(i) = self.quality.show(ui, b, "calidad", &names, now, true) {
+            cx.settings.app.download_quality = QUALITIES[i];
+            cx.settings.save();
+        }
     }
 
     fn cache(&mut self, ui: &mut Ui, cx: &mut AppCtx) {

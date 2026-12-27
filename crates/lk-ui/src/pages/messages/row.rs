@@ -25,6 +25,7 @@ pub enum Act {
     React(usize, String),
     Picker(usize, Rect),
     Menu(usize, Rect),
+    MenuAt(usize, Pos2),
     Jump(String),
     Video(String),
     Photo(usize),
@@ -441,6 +442,15 @@ fn percent(cx: &AppCtx, key: &str) -> Option<u32> {
     u32::try_from(cx.clients.dm.transfers().value(key)).ok()
 }
 
+fn open_or_menu(hit: Option<egui::Response>, open: Act, i: usize, row: &Row, acts: &mut Vec<Act>) {
+    let Some(h) = hit else { return };
+    if h.clicked() {
+        acts.push(open);
+    } else if let Some(at) = h.interact_pointer_pos().filter(|_| h.secondary_clicked() && row.can_act()) {
+        acts.push(Act::MenuAt(i, at));
+    }
+}
+
 fn photo(c: &mut Canvas, min: Pos2, i: usize, row: &Row, cx: &AppCtx, acts: &mut Vec<Act>) -> Vec2 {
     let (t, media) = (theme(), &row.m.media);
     let local = row.local.as_ref().map(|p| crate::images::local(p));
@@ -460,15 +470,16 @@ fn photo(c: &mut Canvas, min: Pos2, i: usize, row: &Row, cx: &AppCtx, acts: &mut
         Some(Img::Ready(i)) => paint::image(&c.p, r, 16.0, i.texture.id(), i.texture.size_vec2(), Color32::WHITE),
         _ => _ = c.p.rect_filled(r, 16.0, t.surface_hi),
     }
-    if matches!(img, Some(Img::Failed)) && !sending {
+    let gave_up = img.is_none() && when::now_ms() - row.m.time > 90_000;
+    if (gave_up || matches!(img, Some(Img::Failed))) && !sending {
         Icon::new("camera").size(22.0).color(t.text_mute).paint(&c.p, r.center() - vec2(0.0, 9.0));
         c.centered(r.center().x, r.center().y + 6.0, tr!("No se pudo cargar la foto"), 11.0, Regular, t.text_mute, r.width() - 16.0, 3);
     } else if sending || img.is_none() || matches!(img, Some(Img::Loading)) {
         let key = if sending { &row.m.client_id } else { url_key(&media.thumb_url) };
         ProgressSpinner::new(percent(cx, key)).paint(&c.p, r.center());
     }
-    if (!media.url.is_empty() || !media.thumb_url.is_empty()) && c.touch(r, "foto").is_some_and(|h| h.clicked()) {
-        acts.push(Act::Photo(i));
+    if gave_up || !media.url.is_empty() || !media.thumb_url.is_empty() {
+        open_or_menu(c.touch(r, "foto"), Act::Photo(i), i, row, acts);
     }
     size
 }
@@ -507,8 +518,8 @@ fn clip(c: &mut Canvas, min: Pos2, i: usize, row: &Row, cx: &AppCtx, peeks: &mut
         c.text(at + vec2(0.0, 1.0), Align2::RIGHT_BOTTOM, &s, 12.0, SemiBold, argb(0x80000000));
         c.text(at, Align2::RIGHT_BOTTOM, &s, 12.0, SemiBold, Color32::WHITE);
     }
-    if (!media.url.is_empty() || row.local.is_some()) && c.touch(r, "video").is_some_and(|h| h.clicked()) {
-        acts.push(Act::Clip(i));
+    if !media.url.is_empty() || row.local.is_some() {
+        open_or_menu(c.touch(r, "video"), Act::Clip(i), i, row, acts);
     }
     size
 }

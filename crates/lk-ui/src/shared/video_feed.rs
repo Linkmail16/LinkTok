@@ -148,7 +148,7 @@ impl VideoFeed {
                 busy: self.comments_open || self.menu.is_open() || self.share.is_open(),
                 comments: self.comments_open && i == self.current,
                 sharing: self.share.is_open() && i == self.current,
-                dislike: !self.saved_mode,
+                dislike: self.main,
             };
             if let Some(c) = self.cards.iter_mut().find(|c| c.id() == item.id) {
                 c.place(role, item, cx);
@@ -368,11 +368,8 @@ impl VideoFeed {
                     s.dislike_video(&item.id);
                 }
                 cx.clients.api.dislike_video(&item.id, &item.author.uid);
-                if self.main {
-                    self.model.remove_video(&item.id);
-                }
-                let text = if self.main { tr!("Eliminamos este video de tu feed") } else { tr!("No verás más videos así en tu feed") };
-                cx.toast(text, "thumbs-down");
+                self.model.remove_video(&item.id);
+                cx.toast(tr!("Eliminamos este video de tu feed"), "thumbs-down");
                 out.push(FeedAction::Disliked(item.id.clone()));
             }
             CardAction::LiveGone => {
@@ -542,6 +539,22 @@ mod tests {
 
         fn id(&self) -> &str {
             &self.feed.current_id
+        }
+    }
+
+    #[test]
+    fn no_me_gusta_solo_en_el_feed() {
+        for main in [false, true] {
+            let mut b = Bench::new(&["a"]);
+            b.feed.main = main;
+            b.feed.active(true, &mut b.cx);
+            let screen_rect = Some(Rect::from_min_size(egui::Pos2::ZERO, vec2(1000.0, 700.0)));
+            let input = RawInput { time: Some(2.0), screen_rect, ..Default::default() };
+            let out = b.ctx.clone().run_ui(input, |ui| _ = b.feed.show(ui, &mut b.cx));
+            let seen = |s: &str| out.shapes.iter().any(|x| matches!(&x.shape, egui::Shape::Text(t) if t.galley.job.text == s));
+            assert!(seen("Descargar"));
+            assert_eq!(seen("No me gusta"), main);
+            out.drop_without_applying_deltas();
         }
     }
 

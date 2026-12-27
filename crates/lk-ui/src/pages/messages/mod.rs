@@ -128,6 +128,8 @@ const DAY_MS: i64 = 24 * 3_600_000;
 struct Messages {
     active: bool,
     watching: bool,
+    engaged: bool,
+    had_focus: bool,
     conv_id: String,
     conv: Conversation,
     wanted: String,
@@ -154,6 +156,7 @@ struct Messages {
     accepting: bool,
     accept_error: String,
     input: Composer,
+    quick: input::Quick,
     peeks: Peeks,
 
     chat_menu: ChatMenu,
@@ -188,6 +191,8 @@ impl Default for Messages {
         Self {
             active: false,
             watching: false,
+            engaged: false,
+            had_focus: false,
             conv_id: String::new(),
             conv: Conversation::default(),
             wanted: String::new(),
@@ -214,6 +219,7 @@ impl Default for Messages {
             accepting: false,
             accept_error: String::new(),
             input: Composer::default(),
+            quick: Default::default(),
             peeks: Peeks::default(),
             chat_menu: ChatMenu::default(),
             msg_menu: MsgMenu::default(),
@@ -247,6 +253,7 @@ impl Default for Messages {
 impl Messages {
     fn open(&mut self, id: &str, cx: &mut AppCtx) {
         if id == self.conv_id || id.is_empty() {
+            self.engaged |= !id.is_empty();
             return;
         }
         let dm = &cx.clients.dm;
@@ -273,6 +280,7 @@ impl Messages {
         self.loading = true;
         dm.fetch_messages(id, "", self.opening);
         self.watching = false;
+        self.engaged = true;
         self.watch(cx);
         cx.ctx.request_repaint();
     }
@@ -330,7 +338,10 @@ impl Messages {
     }
 
     fn watch(&mut self, cx: &AppCtx) {
-        let now = self.active && !self.conv_id.is_empty() && cx.focused;
+        if std::mem::replace(&mut self.had_focus, cx.focused) != cx.focused {
+            self.engaged = cx.focused && (self.engaged || self.conv.unread == 0);
+        }
+        let now = self.active && !self.conv_id.is_empty() && cx.focused && self.engaged;
         if now != self.watching {
             self.watching = now;
             if !crate::dev::hooks().testing {
@@ -442,11 +453,15 @@ impl Messages {
                 self.picker_for = id;
                 self.picker.open_at(&cx.ctx, pos2(r.center().x - 127.0, r.top() - 54.0));
             }
-            Act::Menu(i, r) => self.open_msg_menu(i, r, cx),
+            Act::Menu(i, r) => self.open_msg_menu(i, Ok(r), cx),
+            Act::MenuAt(i, at) => self.open_msg_menu(i, Err(at), cx),
             Act::Jump(id) => self.jump_to(&id, cx),
             Act::Video(id) => self.open_video(&id, None, cx),
             Act::Photo(i) => {
-                if let Some(r) = self.thread.rows.get(i) {
+                let Some(r) = self.thread.rows.get(i) else { return };
+                if r.m.no_address() && r.local.is_none() {
+                    cx.clients.dm.refresh_message(&self.conv_id, &r.m.id);
+                } else {
                     self.photo.open(&r.m.media, r.local.as_deref(), &cx.ctx);
                 }
             }
@@ -479,6 +494,8 @@ impl Messages {
             None => self.thread.rows.iter().map(|r| &r.m).collect(),
         };
         self.videos.open(id, &list, shared.is_some(), &self.conv, cx);
+        self.input.stickers.close();
+        self.quick = Default::default();
         self.listener.pause();
         if self.videos.wants_older() {
             self.seek_older(cx);
@@ -644,13 +661,13 @@ impl Messages {
         }
     }
 
-    fn open_msg_menu(&mut self, i: usize, button: Rect, cx: &AppCtx) {
+    fn open_msg_menu(&mut self, i: usize, at: Result<Rect, egui::Pos2>, cx: &AppCtx) {
         let Some(r) = self.thread.rows.get(i) else { return };
         let width = kit::menu_width(&cx.ctx, &self.msg_items(&r.m, cx), 236.0);
         let menu = &mut self.msg_menu;
         menu.popup.width(width);
         (menu.m, menu.local, menu.confirm) = (Some(r.m.clone()), r.local.clone(), None);
-        menu.popup.open_at(&cx.ctx, pos2(button.left() - width / 2.0, button.bottom() + 4.0));
+        menu.popup.open_at(&cx.ctx, at.map_or_else(|p| p, |button| pos2(button.left() - width / 2.0, button.bottom() + 4.0)));
     }
 
     fn msg_items(&self, m: &Message, cx: &AppCtx) -> Vec<Entry<MsgDo>> {
@@ -975,6 +992,14 @@ impl Page for Messages {
         }
         if !on {
             self.listener.pause();
+            self.engaged = false;
+        } else if !self.engaged && self.conv.unread > 0 {
+            self.uncover(cx);
+            self.leave_draft();
+            self.input.reset();
+            self.close(cx);
+        } else {
+            self.engaged = true;
         }
         self.videos.active(on, cx);
         self.watch(cx);
@@ -1002,11 +1027,18 @@ impl Page for Messages {
         self.listener.tick(cx);
         let page = ui.max_rect();
         if self.videos.is_open() {
-            let seek = self.videos.show(ui, &self.conv, cx);
+            self.quick_keys(ui);
+            let high = self.quick_height();
+            let above = page.with_max_y(page.bottom() - high);
+            let seek = at(ui, above, |ui| self.videos.show(ui, &self.conv, cx));
+            if high > 0.0 && self.videos.is_open() {
+                self.quick_ui(ui, page.with_min_y(above.bottom()), cx);
+            }
             if seek {
                 self.seek_older(cx);
             }
             if !self.videos.is_open() {
+                self.input.stickers.close();
                 self.input.focus = true;
             }
             return;

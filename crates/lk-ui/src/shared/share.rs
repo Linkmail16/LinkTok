@@ -41,6 +41,10 @@ pub struct SharePopup {
     sent: HashMap<String, String>,
 }
 
+fn chats(cx: &AppCtx) -> Vec<Chat> {
+    cx.clients.services.chats().into_iter().filter(|c| !c.blocked).collect()
+}
+
 impl SharePopup {
     pub fn open(&mut self, title: &str, link: &str, what: Share, cx: &AppCtx) {
         *self = Self {
@@ -49,7 +53,7 @@ impl SharePopup {
             link: link.into(),
             what: Some(what),
             turn: turn(),
-            chats: cx.clients.services.chats(),
+            chats: chats(cx),
             ..Default::default()
         };
         cx.ctx.request_repaint();
@@ -61,7 +65,7 @@ impl SharePopup {
 
     pub fn event(&mut self, e: &Event, cx: &mut AppCtx) {
         if self.open && matches!(e, Event::Dm(DmEvent::UsersReady | DmEvent::ConversationsChanged)) {
-            self.chats = cx.clients.services.chats();
+            self.chats = chats(cx);
         }
         let Event::Dm(DmEvent::SendResult { conv_id, client_id, ok, error }) = e else { return };
         if self.sent.remove(client_id).is_none() {
@@ -95,7 +99,7 @@ impl SharePopup {
             Share::Music(m) => dm.share_music(chat, m),
             Share::Live(r) => dm.share_live(chat, r),
             Share::Profile(u) => dm.share_profile(chat, u),
-            Share::Sticker(s) => dm.send_sticker_data(chat, s),
+            Share::Sticker(s) => dm.send_sticker_data(chat, s, None),
             Share::Message(m) => dm.forward(chat, m),
         });
         self.states.insert(chat.into(), Sent::Waiting);

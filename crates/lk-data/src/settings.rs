@@ -62,6 +62,10 @@ impl Settings {
         });
     }
 
+    pub fn edit(&self, f: impl FnOnce(&mut Map<String, Value>) -> bool) {
+        self.change(f);
+    }
+
     pub fn remove(&self, gone: impl Fn(&str) -> bool) {
         self.change(|all| {
             let before = all.len();

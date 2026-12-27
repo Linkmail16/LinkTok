@@ -1,3 +1,4 @@
+mod accounts;
 pub mod anim;
 pub mod app;
 mod captcha_view;

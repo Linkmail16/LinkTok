@@ -265,6 +265,12 @@ impl Messages {
             self.input.waiting.clear();
             self.pump(cx);
         }
+        let quick = self.quick.sent.remove(client_id);
+        if quick && ok {
+            cx.toast(tr!("Enviado"), "check");
+        } else if quick && !self.input.extras.contains_key(client_id) {
+            cx.toast(with_reason(send_failed(""), error), "alert");
+        }
         if let Some(what) = self.input.extras.remove(client_id)
             && !ok
         {

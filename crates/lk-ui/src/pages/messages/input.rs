@@ -1,10 +1,11 @@
-use super::kit::{self, MenuLook, menu_rows};
+use super::kit::{self, MenuLook, act, menu_rows};
+use super::model::or;
 use super::people::Person;
 use super::stickers::{Choice, StickerPicker};
-use super::{Link, Messages, WhisperTo, when};
+use super::{Link, Messages, Reply, WhisperTo, when};
 use crate::anim::{self, Ease};
 use crate::app::AppCtx;
-use crate::components::{Avatar, Popup, Side, Spinner, at, touch_as};
+use crate::components::{Avatar, LkButton, Popup, Side, Spinner, at, touch_as};
 use crate::icons::Icon;
 use crate::images::Img;
 use crate::paint;
@@ -25,7 +26,7 @@ pub struct Composer {
     pub text: String,
     known: String,
     pub focus: bool,
-    id: Option<Id>,
+    pub id: Option<Id>,
     files: Vec<Attachment>,
     show_last: bool,
     query: Option<(String, usize)>,
@@ -39,6 +40,13 @@ pub struct Composer {
     pub plus: Popup,
     pub stickers: StickerPicker,
     v_down: bool,
+}
+
+#[derive(Default)]
+pub struct Quick {
+    text: String,
+    pub id: Option<Id>,
+    pub sent: std::collections::HashSet<String>,
 }
 
 enum Body {
@@ -117,7 +125,14 @@ fn mention_query(text: &str, cursor: usize) -> Option<(String, usize)> {
 }
 
 impl Messages {
+    pub(super) fn closed(&self) -> bool {
+        self.conv.request || self.conv.blocked
+    }
+
     pub(super) fn composer_height(&self, ui: &Ui, width: f32) -> f32 {
+        if self.conv.blocked {
+            return self.blocked_text(ui, width).1 + 38.0 + 32.0;
+        }
         if self.conv.request {
             return self.request_text(ui, width).1 + 38.0 + 32.0;
         }
@@ -130,13 +145,14 @@ impl Messages {
         self.send_extra_to(&conv, what, cx, send);
     }
 
-    pub(super) fn send_extra_to(&mut self, conv: &str, what: &'static str, cx: &AppCtx, send: impl FnOnce(&Dm) -> String) {
+    pub(super) fn send_extra_to(&mut self, conv: &str, what: &'static str, cx: &AppCtx, send: impl FnOnce(&Dm) -> String) -> String {
         let id = SharePopup::deliver(cx, conv, send);
-        self.input.extras.insert(id, what);
+        self.input.extras.insert(id.clone(), what);
+        id
     }
 
     pub(super) fn add_files(&mut self, files: &[PathBuf], cx: &mut AppCtx) -> usize {
-        if self.conv_id.is_empty() || self.conv.request {
+        if self.conv_id.is_empty() || self.closed() {
             return 0;
         }
         let list = cx.clients.dm.attachable(files);
@@ -182,7 +198,7 @@ impl Messages {
     }
 
     pub(super) fn send(&mut self, cx: &mut AppCtx) {
-        if !self.input.ready() || self.conv_id.is_empty() || self.conv.request || !connected(cx) {
+        if !self.input.ready() || self.conv_id.is_empty() || self.closed() || !connected(cx) {
             return;
         }
         let whisper = self.whisper.take().filter(|_| self.conv.is_group);
@@ -272,6 +288,9 @@ impl Messages {
     pub(super) fn composer_ui(&mut self, ui: &mut Ui, full: Rect, cx: &mut AppCtx) {
         let t = theme();
         ui.painter().hline(full.x_range(), full.top() + 0.5, Stroke::new(1.0, t.border_soft));
+        if self.conv.blocked {
+            return self.blocked_ui(ui, full, cx);
+        }
         if self.conv.request {
             return self.request_ui(ui, full, cx);
         }
@@ -313,7 +332,7 @@ impl Messages {
         let back = ui.interact(bx, id.with("fondo"), Sense::click()).on_hover_cursor(CursorIcon::Text);
         paint::rect(ui.painter(), bx, 23.0, t.surface_hi, Stroke::new(1.0, if focused { t.border } else { Color32::TRANSPARENT }));
         let sticker = Rect::from_min_size(pos2(bx.right() - 44.0, bx.center().y - 20.0), vec2(40.0, 40.0));
-        self.sticker_button(ui, sticker, cx);
+        self.sticker_button(ui, sticker, None, cx);
 
         let matches = self.mention_matches();
         let mut go = hit.clicked();
@@ -413,7 +432,7 @@ impl Messages {
         });
     }
 
-    fn sticker_button(&mut self, ui: &mut Ui, r: Rect, cx: &mut AppCtx) {
+    fn sticker_button(&mut self, ui: &mut Ui, r: Rect, video: Option<&Message>, cx: &mut AppCtx) {
         let t = theme();
         let hit = touch_as(ui, r, "stickers");
         let on = self.input.stickers.is_open();
@@ -421,7 +440,7 @@ impl Messages {
         if hit.clicked() {
             if on {
                 self.input.stickers.close();
-            } else if self.whisper.is_some() {
+            } else if video.is_none() && self.whisper.is_some() {
                 cx.toast(tr!("Los stickers no se pueden mandar en susurro"), "alert");
             } else {
                 self.input.stickers.open(cx);
@@ -429,11 +448,88 @@ impl Messages {
         }
         if let Some(choice) = self.input.stickers.show(ui.ctx(), r, cx) {
             let conv = self.conv_id.clone();
-            self.send_extra("sticker", cx, |dm| match &choice {
-                Choice::Saved(id) => dm.send_sticker_id(&conv, id),
-                Choice::New(s) => dm.send_sticker_data(&conv, s),
+            let to = video.cloned().or_else(|| self.reply.take().map(|r| r.m));
+            let id = self.send_extra_to(&conv, "sticker", cx, |dm| match &choice {
+                Choice::Saved(id) => dm.send_sticker_id(&conv, id, to.as_ref()),
+                Choice::New(s) => dm.send_sticker_data(&conv, s, to.as_ref()),
             });
+            if video.is_some() {
+                self.quick.sent.insert(id);
+            }
         }
+    }
+
+    pub(super) fn quick_height(&self) -> f32 {
+        if self.closed() || self.conv_id.is_empty() { 0.0 } else { 72.0 }
+    }
+
+    pub(super) fn quick_keys(&mut self, ui: &Ui) {
+        if self.input.stickers.is_open() && ui.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Escape)) {
+            self.input.stickers.close();
+        }
+        if let Some(id) = self.quick.id {
+            kit::escaped(ui, id);
+        }
+    }
+
+    pub(super) fn quick_ui(&mut self, ui: &mut Ui, full: Rect, cx: &mut AppCtx) {
+        let Some((to, name)) = self.videos.current().map(|(m, name)| (m.clone(), name.to_owned())) else { return };
+        let t = theme();
+        ui.painter().rect_filled(full, 0.0, t.bg);
+        ui.painter().hline(full.x_range(), full.top() + 0.5, Stroke::new(1.0, t.border_soft));
+        let row = Rect::from_center_size(full.center(), vec2((full.width() - 32.0).min(620.0), 46.0));
+        let send = Rect::from_center_size(pos2(row.right() - 20.0, row.center().y), vec2(40.0, 40.0));
+        let ready = !self.quick.text.trim().is_empty() && connected(cx);
+        let hit = ui.interact(send, ui.unique_id().with("enviar respuesta"), Sense::click());
+        let hit = if ready { hit.on_hover_cursor(CursorIcon::PointingHand) } else { hit };
+        let mut p = ui.painter().clone();
+        p.multiply_opacity(if ready { 1.0 } else { 0.35 });
+        let color = if ready && hit.hovered() { t.accent_hover } else { t.accent };
+        Icon::new("send-solid").size(26.0).color(color).angle((-35f32).to_radians()).paint(&p, send.center());
+
+        let bx = Rect::from_min_max(row.min, pos2(send.left() - 10.0, row.bottom()));
+        let id = *self.quick.id.insert(ui.unique_id().with("responder al video"));
+        let focused = ui.memory(|m| m.has_focus(id));
+        let back = ui.interact(bx, id.with("fondo"), Sense::click()).on_hover_cursor(CursorIcon::Text);
+        paint::rect(ui.painter(), bx, 23.0, t.surface_hi, Stroke::new(1.0, if focused { t.border } else { Color32::TRANSPARENT }));
+        let sticker = Rect::from_center_size(pos2(bx.right() - 24.0, bx.center().y), vec2(40.0, 40.0));
+        self.sticker_button(ui, sticker, Some(&to), cx);
+        let hint = if !connected(cx) {
+            tr!("Conectando…").to_owned()
+        } else if name.is_empty() {
+            tr!("Enviar un mensaje…").to_owned()
+        } else {
+            tr!("Responder a %1", name)
+        };
+        let go = hit.clicked() || focused && ui.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Enter));
+        let inner = Rect::from_min_max(pos2(bx.left() + 18.0, bx.top()), pos2(bx.right() - 50.0, bx.bottom()));
+        let r = kit::field(ui, inner, id, &mut self.quick.text, &hint, 14.0, MAX_TEXT);
+        if back.clicked() || go {
+            r.request_focus();
+        }
+        if go && ready {
+            self.quick_send(&to, &name, cx);
+        }
+    }
+
+    fn quick_send(&mut self, to: &Message, name: &str, cx: &mut AppCtx) {
+        let (preview, image) = super::preview(to);
+        let name = or(name, &self.conv.name).to_owned();
+        let text = std::mem::take(&mut self.quick.text);
+        let old = (
+            std::mem::replace(&mut self.input.text, text),
+            std::mem::take(&mut self.input.known),
+            std::mem::take(&mut self.input.files),
+            std::mem::take(&mut self.input.picked),
+        );
+        let reply = self.reply.replace(Reply { m: to.clone(), preview, image, name });
+        let whisper = self.whisper.take();
+        self.send(cx);
+        if let Some((m, _)) = self.input.sending.last() {
+            self.quick.sent.insert(m.client_id.clone());
+        }
+        (self.input.text, self.input.known, self.input.files, self.input.picked) = old;
+        (self.reply, self.whisper) = (reply, whisper);
     }
 
     fn plus_ui(&mut self, ui: &Ui, anchor: Rect, cx: &mut AppCtx) {
@@ -543,7 +639,7 @@ impl Messages {
 
     fn tray_ui(&mut self, ui: &mut Ui, r: Rect, cx: &AppCtx) {
         let t = theme();
-        let mut remove = None;
+        let (mut remove, mut see) = (None, None);
         let (files, peeks) = (&self.input.files, &mut self.peeks);
         let last = std::mem::take(&mut self.input.show_last);
         at(ui, r, |ui| {
@@ -569,6 +665,9 @@ impl Messages {
                     } else {
                         cx.images.paint(&p, &crate::images::local(&f.path), b.shrink(1.0), 0.0);
                     }
+                    if touch_as(ui, b, ("ver", i)).clicked() {
+                        see = Some(i);
+                    }
                     let c = pos2(cell.right() - 10.0, cell.top() + 10.0);
                     let x = touch_as(ui, Rect::from_center_size(c, vec2(26.0, 26.0)), ("quitar", i));
                     p.circle_filled(c, 10.0, if x.hovered() { t.accent } else { rgb(0x3a3a44) });
@@ -581,6 +680,17 @@ impl Messages {
         });
         if let Some(i) = remove {
             self.input.files.remove(i);
+        } else if let Some(i) = see {
+            self.see_file(i, cx);
+        }
+    }
+
+    pub(super) fn see_file(&mut self, i: usize, cx: &AppCtx) {
+        let Some(f) = self.input.files.get(i) else { return };
+        if f.kind == Kind::Clip {
+            self.clip.open(&self.conv_id, &Message::default(), Some(f.path.clone()), cx);
+        } else {
+            self.photo.open(&Default::default(), Some(&f.path), &cx.ctx);
         }
     }
 
@@ -595,23 +705,36 @@ impl Messages {
         if !self.accept_error.is_empty() {
             lines.push((tr!("No se pudo aceptar: %1", self.accept_error), 12.0, t.accent));
         }
-        let height = |(s, size, c): &(String, f32, Color32)| {
-            text::galley(ui.painter(), s, text::font(*size, Regular), *c, width - 48.0, usize::MAX).size().y + 10.0
-        };
-        let total = lines.iter().map(height).sum();
+        let total = lines_height(ui, &lines, width);
         (lines, total)
+    }
+
+    fn blocked_text(&self, ui: &Ui, width: f32) -> (Vec<(String, f32, Color32)>, f32) {
+        let t = theme();
+        let lines = vec![
+            (tr!("Has bloqueado a este usuario").into(), 14.0, t.text),
+            (tr!("Desbloquéalo para escribirle o ver sus videos").into(), 13.0, t.text_dim),
+        ];
+        let total = lines_height(ui, &lines, width);
+        (lines, total)
+    }
+
+    fn blocked_ui(&mut self, ui: &mut Ui, r: Rect, cx: &AppCtx) {
+        let y = put_lines(ui, r, self.blocked_text(ui, r.width()).0);
+        let label = tr!("Desbloquear");
+        let w = (text::width(ui.painter(), label, text::font(14.0, SemiBold)) + 32.0).max(150.0);
+        let b = Rect::from_min_size(pos2(r.center().x - w / 2.0, y), vec2(w, 38.0));
+        if at(ui, b, |ui| ui.push_id("desbloquear", |ui| ui.add(LkButton::new(label).secondary().width(w).min_size(w, 38.0))).inner)
+            .clicked()
+        {
+            act(cx, "desbloquear", |dm| dm.set_blocked(&self.conv_id, false));
+        }
     }
 
     fn request_ui(&mut self, ui: &mut Ui, r: Rect, cx: &AppCtx) {
         let t = theme();
-        let (lines, _) = self.request_text(ui, r.width());
-        let mut y = r.top() + 16.0;
+        let y = put_lines(ui, r, self.request_text(ui, r.width()).0);
         let p = ui.painter().clone();
-        for (s, size, color) in lines {
-            y = kit::put_centered(&p, pos2(r.center().x, y), &s, text::font(size, Regular), color, r.width() - 48.0, usize::MAX, 1.0)
-                .bottom()
-                + 10.0;
-        }
         let label = if self.accepting {
             tr!("Aceptando…")
         } else if self.accept_confirm {
@@ -656,6 +779,20 @@ impl Messages {
     pub(super) fn dev_plus(&mut self, cx: &AppCtx) {
         self.input.plus.open(&cx.ctx);
     }
+}
+
+fn lines_height(ui: &Ui, lines: &[(String, f32, Color32)], width: f32) -> f32 {
+    let height = |(s, size, c): &(String, f32, Color32)| {
+        text::galley(ui.painter(), s, text::font(*size, Regular), *c, width - 48.0, usize::MAX).size().y
+    };
+    lines.iter().map(|l| height(l) + 10.0).sum()
+}
+
+fn put_lines(ui: &Ui, r: Rect, lines: Vec<(String, f32, Color32)>) -> f32 {
+    lines.into_iter().fold(r.top() + 16.0, |y, (s, size, color)| {
+        let at = pos2(r.center().x, y);
+        kit::put_centered(ui.painter(), at, &s, text::font(size, Regular), color, r.width() - 48.0, usize::MAX, 1.0).bottom() + 10.0
+    })
 }
 
 pub fn connected(cx: &AppCtx) -> bool {

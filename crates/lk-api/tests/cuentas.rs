@@ -119,7 +119,7 @@ fn cerrar_dos_veces() {
     w.wait("el cierre", |e| matches!(e, Event::LoggedOut).then_some(()));
     w.api.import_browser_session("sessionid=nueva").unwrap();
     w.wait("la entrada", |e| matches!(e, Event::LoginSuccess { .. }).then_some(()));
-    assert!(!w.during(2000).iter().any(|e| matches!(e, Event::LoggedOut | Event::AccountRemoved(_))));
+    assert!(!w.during(2000).iter().any(|e| matches!(e, Event::LoggedOut | Event::AccountRemoved(..))));
     assert!(w.api.has_session() && w.saved());
     assert_eq!(w.sessionid().as_deref(), Some("nueva"));
 }
@@ -290,4 +290,72 @@ fn videos_del_perfil_por_la_otra_ruta() {
     let asked = asked.lock();
     assert_eq!(asked.iter().filter(|a| *a == "normal").count(), tried);
     assert_eq!(asked.iter().filter(|a| *a == "otra 15 13").count(), 2);
+}
+
+#[test]
+fn dos_cuentas() {
+    let answer = |path: &str, r: &Request, _: usize| {
+        let second = r.cookie.contains("sessionid=segunda");
+        match path {
+            "/passport/web/account/info" => {
+                let (uid, name) = if second { ("2002", "beto") } else { ("1001", "ana") };
+                say(
+                    json!({ "message": "success", "data": { "user_id_str": uid, "username": name, "screen_name": name, "sec_user_id": "s" } }),
+                )
+            }
+            "/api/comment/list" => Reply { wait: 900, ..say(json!({ "status_code": 0, "comments": [], "cursor": 0, "has_more": 0 })) },
+            _ => say(json!({})),
+        }
+    };
+    let w = world("dos", answer);
+    let entered = |e| if let Event::LoginSuccess { user } = e { Some(user.uid) } else { None };
+    let left = |e: Event| matches!(e, Event::LoggedOut).then_some(());
+    let who = |api: &Api| api.accounts().into_iter().map(|a| (a.user.username, a.current)).collect::<Vec<_>>();
+    let history = |api: &Api| api.prefs().search_history();
+
+    w.api.import_browser_session("sessionid=primera").unwrap();
+    assert_eq!(w.wait("la primera", entered), "1001");
+    w.api.prefs().add_search("de ana");
+    w.api.add_account();
+    w.wait("apartarla", left);
+    assert!(!w.api.has_session() && !w.saved());
+    assert_eq!(who(&w.api), [("ana".to_owned(), false)]);
+
+    w.api.import_browser_session("sessionid=segunda").unwrap();
+    assert_eq!(w.wait("la segunda", entered), "2002");
+    assert_eq!(who(&w.api), [("ana".to_owned(), false), ("beto".to_owned(), true)]);
+    assert!(history(&w.api).is_empty());
+    w.api.prefs().add_search("de beto");
+
+    w.api.fetch_comments("5", 0, "");
+    std::thread::sleep(Duration::from_millis(150));
+    w.api.switch_account("1001");
+    w.wait("salir", left);
+    assert_eq!(w.wait("volver", entered), "1001");
+    assert_eq!((w.sessionid().as_deref(), history(&w.api)), (Some("primera"), vec!["de ana".to_owned()]));
+    assert!(!w.during(1500).iter().any(|e| matches!(e, Event::CommentsReceived { .. } | Event::CommentsError { .. })));
+    let parked = std::fs::read(w.dir.join("cuentas/2002.sesion")).unwrap();
+    assert!(cfg!(unix) || !parked.windows(7).any(|b| b == b"segunda"));
+
+    let (tx, _events) = crossbeam_channel::unbounded();
+    let transport = Arc::new(|_| Box::pin(async { Err("sin red".to_owned()) }) as lk_net::BoxFuture<'static, _>);
+    let again = Api::with(tx, Arc::new(|| ()), Config { session_dir: w.dir.clone(), prefs: w.api.prefs().clone(), transport });
+    assert!(again.load_saved_session());
+    assert_eq!(who(&again), [("ana".to_owned(), false), ("beto".to_owned(), false)].map(|(n, _)| (n.clone(), n == "ana")));
+
+    w.api.switch_account("../../otra");
+    w.api.switch_account("999");
+    w.wait("el aviso", |e| matches!(e, Event::AccountError(_)).then_some(()));
+    assert!(w.api.has_session());
+
+    w.api.logout();
+    assert_eq!(
+        w.wait("el cierre", |e| if let Event::AccountRemoved(uid, others) = e { Some((uid, others)) } else { None }),
+        ("1001".into(), true)
+    );
+    assert_eq!(who(&w.api), [("beto".to_owned(), false)]);
+    w.api.switch_account("2002");
+    assert_eq!(w.wait("la que queda", entered), "2002");
+    assert_eq!((w.sessionid().as_deref(), history(&w.api)), (Some("segunda"), vec!["de beto".to_owned()]));
+    assert!(!w.dir.join("cuentas/2002.sesion").exists());
 }

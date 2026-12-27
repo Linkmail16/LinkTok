@@ -59,13 +59,14 @@ pub enum Go {
     LiveTab { room: Box<LiveRoom>, focus: bool },
     Stories { uid: String, username: String, from: Vec<User> },
     Image { url: String, name: String },
-    Video { id: String, username: String },
+    Video { id: String, username: String, comment: String },
     Link(String),
     LiveUser(String),
     Floating(Box<Floating>),
     CloseOverlay,
     CloseTab,
     Language,
+    Accounts,
     Quick(String),
 }
 

@@ -54,6 +54,7 @@ And also:
 - **A floating player** that keeps a video or a LIVE on top while you do something else.
 - **Sounds:** their pages, the ones you saved and the Music tab of artists, to listen to and download.
 - **Protection for your account:** if your connection moves to another country, with a VPN for example, LinkTok pauses and asks before going on. TikTok may take that for a stolen account and sign you out everywhere.
+- **Several accounts:** switch between them without signing in again. Only the open one gets messages and notifications.
 - **Sign in** with a QR code, or with the cookies of your browser in whatever format you have them.
 - **Made for the desktop:** notifications, tray icon, keyboard shortcuts, `Ctrl+K` to jump anywhere, and a limit for the space it uses.
 

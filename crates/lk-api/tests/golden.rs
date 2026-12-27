@@ -120,7 +120,9 @@ fn signal(e: &Event) -> Value {
     macro_rules! s { ($name:literal $(, $x:expr)*) => { row($name, vec![$(json!($x)),*]) }; }
     match e {
         Event::HasSessionChanged => s!("hasSessionChanged"),
-        Event::AccountRemoved(uid) => s!("accountRemoved", uid),
+        Event::AccountRemoved(uid, _) => s!("accountRemoved", uid),
+        Event::AccountForgotten(uid) => s!("accountForgotten", uid),
+        Event::AccountError(why) => s!("accountError", why),
         Event::LoggedOut => s!("loggedOut"),
         Event::SessionExpired { title, message } => s!("sessionExpired", title, message),
         Event::QrLoginQr { png, url } => s!("qrLoginQr", pixels(png), url),

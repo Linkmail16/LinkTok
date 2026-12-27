@@ -5,7 +5,9 @@ use std::collections::HashMap;
 #[derive(Clone, Debug, PartialEq)]
 pub enum Event {
     HasSessionChanged,
-    AccountRemoved(String),
+    AccountRemoved(String, bool),
+    AccountForgotten(String),
+    AccountError(String),
     LoggedOut,
     SessionExpired { title: String, message: String },
 

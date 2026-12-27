@@ -226,14 +226,17 @@ impl Message {
             Some(Extra::Banner { covers, .. }) => covers.as_slice(),
             _ => &[],
         };
-        let missing = self.kind == Kind::Image && self.media.thumb_url.is_empty() || self.kind == Kind::Clip && self.media.url.is_empty();
-        missing
+        self.no_address()
             || self
                 .music_covers
                 .iter()
                 .chain(covers)
                 .chain([&self.cover, &self.image, &self.media.thumb_url, &self.media.url])
                 .any(|u| RX.captures(u).is_some_and(|c| c[1].parse().unwrap_or(0) < now_secs + 60))
+    }
+
+    pub fn no_address(&self) -> bool {
+        self.kind == Kind::Image && self.media.thumb_url.is_empty() || self.kind == Kind::Clip && self.media.url.is_empty()
     }
 
     pub fn preview_text(&self) -> String {

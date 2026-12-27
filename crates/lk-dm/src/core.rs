@@ -114,7 +114,7 @@ pub(crate) struct Inner {
     pub pending_on: AtomicBool,
     inbox_later: AtomicU64,
     pub groups_later: AtomicU64,
-    me: Weak<Inner>,
+    pub me: Weak<Inner>,
 }
 
 impl Drop for Inner {
@@ -325,7 +325,13 @@ impl Inner {
         if self.own().is_empty() {
             self.set_own(&self.account.me().uid);
         }
-        self.state.lock().started = true;
+        {
+            let mut st = self.state.lock();
+            st.started = true;
+            if self.dirs.settings {
+                st.bubble = self.settings.get("dm/bubble");
+            }
+        }
         self.refresh_inbox();
         self.connect_ws();
         self.recent_status();
@@ -644,6 +650,15 @@ impl Inner {
                 f(&me);
             }
         });
+    }
+
+    pub async fn refresh_peer(self: Me, conv: String) {
+        let uid = self.state.lock().convs.get(&conv).filter(|c| c.kind == 1).map(|c| c.peer_uid.clone()).unwrap_or_default();
+        if !uid.is_empty() {
+            let epoch = self.epoch();
+            self.clone().fetch_users(vec![uid], epoch).await;
+            self.list_changed();
+        }
     }
 
     async fn fetch_users(self: Me, batch: Vec<String>, epoch: u64) {
@@ -1015,10 +1030,14 @@ impl Dm {
                         me.start();
                     }
                 }
-                AccountEvent::Removed(_) => {
+                AccountEvent::Removed(uid, others) => {
                     me.stop();
                     let mut h = me.hist.lock();
-                    h.db.clear();
+                    if others {
+                        h.db.clear_of(&uid)
+                    } else {
+                        h.db.clear()
+                    }
                     h.synced.clear();
                     drop(h);
                     me.forget_stickers();
@@ -1028,6 +1047,10 @@ impl Dm {
                     let mut s = me.state.lock();
                     s.bg_asked.clear();
                     s.bubble.clear();
+                }
+                AccountEvent::Forgotten(uid) => {
+                    me.hist.lock().db.clear_of(&uid);
+                    let _ = std::fs::remove_dir_all(me.dirs.cache.join("dmmedia"));
                 }
                 AccountEvent::LoggedOut => me.stop(),
             }
@@ -1199,6 +1222,13 @@ impl Dm {
             }
             me.chat_action(conv, "block", done);
         });
+    }
+
+    pub fn mark_blocked(&self, uid: &str, blocked: bool) {
+        let changed = self.0.state.lock().users.get_mut(uid).is_some_and(|u| std::mem::replace(&mut u.blocked, blocked) != blocked);
+        if changed {
+            self.0.list_changed();
+        }
     }
 
     pub fn accept_request(&self, conv_id: &str) {

@@ -591,7 +591,7 @@ fn cerrar_sesion_lo_olvida_todo() {
     assert!(p.store.chat(datos::A).known);
 
     p.dm.fetch_messages(datos::G, "", 2);
-    say(&p, AccountEvent::Removed(String::new()));
+    say(&p, AccountEvent::Removed(String::new(), false));
     say(&p, AccountEvent::LoggedOut);
     sleep(400);
     assert!(!p.dm.connected() && p.dm.conversations().is_empty() && p.dm.own_uid().is_empty());
@@ -670,16 +670,16 @@ fn lo_que_se_manda_queda_en_recientes() {
         ..Default::default()
     };
     assert!(recent().is_empty());
-    p.dm.send_sticker_data(datos::A, &sticker("11"));
+    p.dm.send_sticker_data(datos::A, &sticker("11"), None);
     assert_eq!(recent(), ["11"], "tiene que salir en el momento");
-    p.dm.send_sticker_data(datos::A, &sticker("22"));
-    p.dm.send_sticker_id(datos::A, "11");
+    p.dm.send_sticker_data(datos::A, &sticker("22"), None);
+    p.dm.send_sticker_id(datos::A, "11", None);
     assert_eq!(recent(), ["11", "22"]);
     let all: Value = serde_json::from_slice(&std::fs::read(temp.0.join("datos/stickers/favorites.json")).unwrap()).unwrap();
     assert_eq!(all[datos::YO]["recent"].as_array().unwrap().len(), 2);
     assert_eq!(all[datos::YO]["recent"][0]["url"], "https://cdn/11.webp", "se perdió su dirección al repetirlo");
     for n in 100..130 {
-        p.dm.send_sticker_data(datos::A, &sticker(&n.to_string()));
+        p.dm.send_sticker_data(datos::A, &sticker(&n.to_string()), None);
     }
     assert_eq!((recent().len(), recent()[0].as_str()), (24, "129"));
 }

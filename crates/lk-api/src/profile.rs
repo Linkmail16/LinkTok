@@ -188,6 +188,7 @@ impl Api {
             me
         };
         self.prefs().put(&format!("account/{}", me.uid), serde_json::json!({ "avatar": me.avatar, "nickname": me.nickname }));
+        self.remember_account(&me);
         self.emit(Event::MeReceived(me));
     }
 

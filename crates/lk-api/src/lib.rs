@@ -1,4 +1,5 @@
 mod account;
+mod accounts;
 mod captcha;
 pub mod cleanup;
 mod comments;
@@ -24,6 +25,7 @@ mod stories;
 mod telemetry;
 mod translate;
 
+pub use accounts::Saved;
 #[cfg(unix)]
 pub use captcha::captcha_window;
 pub use captcha::{Captcha, CaptchaEvent, Component, MouseAction, Place, captcha_closed};
@@ -42,6 +44,7 @@ use lk_net::{AccountEvent, WebSession};
 use parking_lot::{Mutex, MutexGuard, RwLock};
 use std::collections::HashMap;
 use std::path::PathBuf;
+use std::sync::atomic::{AtomicU64, Ordering::Relaxed};
 use std::sync::{Arc, Weak};
 
 pub type Wake = Arc<dyn Fn() + Send + Sync>;
@@ -61,7 +64,7 @@ impl Default for Config {
 type Listener = Arc<dyn Fn(AccountEvent) + Send + Sync>;
 
 #[derive(Clone)]
-pub struct Api(Arc<Inner>);
+pub struct Api(Arc<Inner>, u64);
 
 pub(crate) struct Inner {
     events: Sender<Event>,
@@ -74,6 +77,8 @@ pub(crate) struct Inner {
     tea: Mutex<telemetry::Tea>,
     login: Mutex<Option<login::Flow>>,
     listeners: Mutex<Vec<Listener>>,
+    turn: AtomicU64,
+    swapping: tokio::sync::Mutex<()>,
 }
 
 #[derive(Default)]
@@ -100,6 +105,14 @@ pub(crate) struct State {
     translations: translate::Known,
 }
 
+impl State {
+    fn read_counts(&mut self, prefs: &Prefs) {
+        self.vv_count = prefs.long("feed/vv_count", 0);
+        self.vv_count_fyp = prefs.long("feed/vv_count_fyp", 0);
+        self.last_live_watch = prefs.long("feed/watch_live_last", 0);
+    }
+}
+
 impl Api {
     pub fn new(events: Sender<Event>, wake: Wake) -> Self {
         Self::with(events, wake, Config::default())
@@ -107,25 +120,25 @@ impl Api {
 
     pub fn with(events: Sender<Event>, wake: Wake, config: Config) -> Self {
         let Config { session_dir, prefs, transport } = config;
-        let state = State {
-            vv_count: prefs.long("feed/vv_count", 0),
-            vv_count_fyp: prefs.long("feed/vv_count_fyp", 0),
-            last_live_watch: prefs.long("feed/watch_live_last", 0),
-            window: (1583, 911),
-            ..Default::default()
-        };
-        let api = Self(Arc::new(Inner {
-            events,
-            wake,
-            session_dir,
-            prefs,
-            transport,
-            web: RwLock::new(Arc::new(WebSession::new(&Default::default(), "", "", ""))),
-            state: Mutex::new(state),
-            tea: Mutex::default(),
-            login: Mutex::default(),
-            listeners: Mutex::default(),
-        }));
+        let mut state = State { window: (1583, 911), ..Default::default() };
+        state.read_counts(&prefs);
+        let api = Self(
+            Arc::new(Inner {
+                events,
+                wake,
+                session_dir,
+                prefs,
+                transport,
+                web: RwLock::new(Arc::new(WebSession::new(&Default::default(), "", "", ""))),
+                state: Mutex::new(state),
+                tea: Mutex::default(),
+                login: Mutex::default(),
+                listeners: Mutex::default(),
+                turn: AtomicU64::new(1),
+                swapping: Default::default(),
+            }),
+            0,
+        );
         api.use_web(WebSession::new(&Default::default(), "", "", ""));
         api
     }
@@ -143,17 +156,25 @@ impl Api {
     }
 
     pub(crate) fn upgrade(weak: &Weak<Inner>) -> Option<Self> {
-        weak.upgrade().map(Self)
+        weak.upgrade().map(|inner| Self(inner, 0))
     }
 
     pub(crate) fn state(&self) -> MutexGuard<'_, State> {
         self.0.state.lock()
     }
 
+    pub(crate) fn untied(&self) -> Self {
+        Self(self.0.clone(), 0)
+    }
+
     pub(crate) fn emit(&self, event: Event) {
+        if self.1 != 0 && self.1 != self.0.turn.load(Relaxed) {
+            return;
+        }
         let account = match &event {
             Event::MeReceived(me) => Some(AccountEvent::Me(me.clone())),
-            Event::AccountRemoved(uid) => Some(AccountEvent::Removed(uid.clone())),
+            Event::AccountRemoved(uid, others) => Some(AccountEvent::Removed(uid.clone(), *others)),
+            Event::AccountForgotten(uid) => Some(AccountEvent::Forgotten(uid.clone())),
             Event::LoggedOut => Some(AccountEvent::LoggedOut),
             _ => None,
         };
@@ -177,7 +198,8 @@ impl Api {
     where
         F: Future<Output = ()> + Send + 'static,
     {
-        lk_net::rt().spawn(job(self.clone()));
+        let turn = if self.1 != 0 { self.1 } else { self.0.turn.load(Relaxed) };
+        lk_net::rt().spawn(job(Self(self.0.clone(), turn)));
     }
 }
 

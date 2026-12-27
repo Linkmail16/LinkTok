@@ -94,6 +94,7 @@ group!(AppPrefs app set_app "app" {
     tray_told "trayTold": bool = false,
     check_updates "checkUpdates": bool = true,
     cache_mb "cacheMb": i32 = 1024,
+    download_quality "downloadQuality": i32 = 0,
     guard_country "guardCountry": bool = true,
     shortcuts_told "shortcutsTold": bool = false,
 });
@@ -117,6 +118,12 @@ group!(Look look set_look "look" {
     accent "accent": String = "",
     ambient "ambient": bool = true,
 });
+
+const ACTIVE: &str = "accounts/active";
+const PARKED: &str = "accounts/parked/";
+fn of_account(key: &str) -> bool {
+    ["account/", "search/", "feed/", "dm/"].iter().any(|g| key.starts_with(g))
+}
 
 impl Prefs {
     pub fn new() -> Self {
@@ -165,7 +172,42 @@ impl Prefs {
     }
 
     pub(crate) fn forget_account(&self) {
-        self.0.store.remove(|k| ["account/", "search/", "feed/", "dm/"].iter().any(|g| k.starts_with(g)));
+        self.0.store.remove(|k| of_account(k) || k == ACTIVE);
+    }
+
+    pub(crate) fn active(&self) -> String {
+        self.text(ACTIVE, "")
+    }
+
+    pub(crate) fn adopt(&self, uid: &str) -> bool {
+        let mut changed = false;
+        self.0.store.edit(|all| {
+            let was = all.get(ACTIVE).and_then(Value::as_str).unwrap_or_default().to_owned();
+            if was == uid {
+                return false;
+            }
+            if !was.is_empty() {
+                let keys: Vec<String> = all.keys().filter(|k| of_account(k)).cloned().collect();
+                let theirs = keys.into_iter().filter_map(|k| Some((k.clone(), all.remove(&k)?))).collect();
+                all.insert(format!("{PARKED}{was}"), Value::Object(theirs));
+                changed = true;
+            }
+            if let Some(Value::Object(mine)) = all.remove(&format!("{PARKED}{uid}")) {
+                all.extend(mine);
+                changed = true;
+            }
+            all.insert(ACTIVE.into(), uid.into());
+            true
+        });
+        changed
+    }
+
+    pub(crate) fn forget_all_accounts(&self) {
+        self.0.store.remove(|k| k.starts_with("accounts/"));
+    }
+
+    pub(crate) fn drop_parked(&self, uid: &str) {
+        self.0.store.remove(|k| k.strip_prefix(PARKED) == Some(uid));
     }
 
     pub fn bool(&self, key: &str, or: bool) -> bool {

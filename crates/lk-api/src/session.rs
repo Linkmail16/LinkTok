@@ -25,12 +25,25 @@ async fn who(web: &WebSession) -> Value {
     web.get(ACCOUNT_INFO, HOME).await.map(|b| json::object(&b)).unwrap_or_default()
 }
 
-fn empty_web() -> WebSession {
+pub(crate) const LOGOUT: &str = "https://www.tiktok.com/logout?redirect_url=https%3A%2F%2Fwww.tiktok.com%2F";
+pub(crate) fn logout_headers() -> [(&'static str, &'static str); 7] {
+    [
+        ("User-Agent", lk_net::USER_AGENT),
+        ("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"),
+        ("Accept-Language", lk_lang::accept_language()),
+        ("Referer", HOME),
+        ("Sec-Fetch-Dest", "empty"),
+        ("Sec-Fetch-Mode", "cors"),
+        ("Sec-Fetch-Site", "same-origin"),
+    ]
+}
+
+pub(crate) fn empty_web() -> WebSession {
     WebSession::new(&CookieMap::new(), "", "", "")
 }
 
 impl State {
-    fn forget_session(&mut self) {
+    pub(crate) fn forget_session(&mut self) {
         self.session_name.clear();
         self.me = User::default();
         self.me_turn += 1;
@@ -77,7 +90,7 @@ impl Api {
         *self.inner().web.write() = Arc::new(web);
     }
 
-    fn remember_servers(&self, web: &WebSession) {
+    pub(crate) fn remember_servers(&self, web: &WebSession) {
         let saved = json::object(self.prefs().text(SERVERS, "").as_bytes());
         if saved.text("uid") == web.uid()
             && let Some(servers) = Servers::from_json(&saved, &web.guessed_servers())
@@ -123,12 +136,13 @@ impl Api {
         Arc::ptr_eq(&self.web(), web)
     }
 
-    fn session_file(&self) -> PathBuf {
+    pub(crate) fn session_file(&self) -> PathBuf {
         self.inner().session_dir.join(lk_data::SESSION_FILE)
     }
 
     pub fn load_saved_session(&self) -> bool {
         if self.load_session(&self.session_file()) && self.has_session() {
+            self.settle(&self.uid());
             return true;
         }
         self.state().has_session = false;
@@ -207,11 +221,13 @@ impl Api {
         }
         let data = info.at("data");
         let mut user = User::default();
+        self.settle(&Some(data.text("user_id_str")).filter(|u| !u.is_empty()).unwrap_or_else(|| web.uid()));
         let name = if data.str_or("username", "").is_empty() {
             String::new()
         } else {
             user = self.account_from_passport(data);
             self.set_me(&user);
+            self.remember_account(&user);
             user.username.clone()
         };
         cleanup::relogged(self.prefs());
@@ -309,17 +325,7 @@ impl Api {
         }
         self.run(|api| async move {
             let web = api.web();
-            let headers = [
-                ("User-Agent", lk_net::USER_AGENT),
-                ("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"),
-                ("Accept-Language", lk_lang::accept_language()),
-                ("Referer", HOME),
-                ("Sec-Fetch-Dest", "empty"),
-                ("Sec-Fetch-Mode", "cors"),
-                ("Sec-Fetch-Site", "same-origin"),
-            ];
-            let url = "https://www.tiktok.com/logout?redirect_url=https%3A%2F%2Fwww.tiktok.com%2F";
-            if let Err(e) = api.send_page(url, &headers).await {
+            if let Err(e) = api.send_page(LOGOUT, &logout_headers()).await {
                 log::warn!("logout: {e}");
             }
             if api.is_current(&web) {
@@ -329,8 +335,13 @@ impl Api {
     }
 
     fn finish_logout(&self) {
-        let uid = self.state().me.uid.clone();
-        cleanup::mark(self.prefs(), Pending::All);
+        let uid = self.uid();
+        let others = self.has_others(&uid);
+        if others {
+            cleanup::mark_one(self.prefs(), &uid)
+        } else {
+            cleanup::mark(self.prefs(), Pending::All)
+        }
         if let Err(e) = lk_data::vault::remove(&self.session_file()) {
             log::warn!("no se pudo borrar la sesión: {e}");
         }
@@ -341,7 +352,12 @@ impl Api {
         }
         self.use_web(empty_web());
         self.prefs().forget_account();
-        self.emit(Event::AccountRemoved(uid));
+        if others {
+            self.drop_known(&uid)
+        } else {
+            self.prefs().forget_all_accounts()
+        }
+        self.emit(Event::AccountRemoved(uid, others));
         self.session_changed();
         self.emit(Event::LoggedOut);
     }
@@ -412,7 +428,9 @@ impl Api {
             return self.emit(Event::MeError(tr!("No hay una sesión iniciada").into()));
         }
         let me = self.account_from_passport(data);
+        self.settle(&me.uid);
         self.set_me(&me);
+        self.remember_account(&me);
         let first = !TTWID_CHECKED.swap(true, Ordering::Relaxed);
         self.emit(Event::MeReceived(me.clone()));
         let old_avatar = data.text("avatar_url");

@@ -1168,5 +1168,17 @@
  "Sirve cualquier formato: JSON, cookies.txt, la cabecera Cookie o un cURL.": "Va bene qualsiasi formato: JSON, cookies.txt, l'intestazione Cookie o un cURL.",
  "¿Quieres un acceso directo a LinkTok en el escritorio y en el menú de inicio?": "Vuoi un collegamento a LinkTok sul desktop e nel menu Start?",
  "Crear accesos directos": "Crea collegamenti",
- "Accesos directos creados": "Collegamenti creati"
+ "Accesos directos creados": "Collegamenti creati",
+ "Has bloqueado a este usuario": "Hai bloccato questo utente",
+ "Desbloquéalo para escribirle o ver sus videos": "Sbloccalo per scrivergli o vedere i suoi video",
+ "Descargas": "Download",
+ "Calidad de los videos": "Qualità dei video",
+ "La más alta": "La più alta",
+ "Los de más calidad pueden venir en H.265, que no todos los programas abren.": "Quelli di qualità migliore possono essere in H.265, che non tutti i programmi aprono.",
+ "Cuentas": "Account",
+ "Añadir cuenta": "Aggiungi account",
+ "Cuentas guardadas": "Account salvati",
+ "Solo llegan mensajes y avisos de la cuenta abierta.": "Arrivano messaggi e notifiche solo dell'account aperto.",
+ "No se pudo abrir esa cuenta. Inicia sesión en ella otra vez.": "Impossibile aprire quell'account. Accedi di nuovo.",
+ "No se pudo guardar la cuenta abierta": "Impossibile salvare l'account aperto"
 }

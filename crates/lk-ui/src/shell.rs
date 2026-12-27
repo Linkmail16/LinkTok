@@ -55,6 +55,7 @@ pub struct Shell {
     expired: Option<(String, String)>,
     sidebar: Sidebar,
     quick: QuickOpen,
+    accounts: crate::accounts::Accounts,
     language: crate::components::LanguagePicker,
     group: crate::shared::GroupJoin,
     glow: CoverGlow,
@@ -151,6 +152,7 @@ impl Shell {
             expired: None,
             sidebar: Sidebar::default(),
             quick: QuickOpen::default(),
+            accounts: Default::default(),
             language: Default::default(),
             group: Default::default(),
             glow: CoverGlow::new("app"),
@@ -228,6 +230,7 @@ impl Shell {
             Go::CloseOverlay => self.close_overlay(),
             Go::CloseTab => self.close_tab(self.current),
             Go::Language => self.language.open(),
+            Go::Accounts => self.accounts.open(&self.cx),
             Go::Quick(text) => self.quick.open_with(&self.cx, &text),
         }
     }
@@ -637,6 +640,7 @@ impl Shell {
         let mut quick = std::mem::take(&mut self.quick);
         quick.show(&ctx, &mut self.cx);
         self.quick = quick;
+        self.accounts.show(&ctx, &mut self.cx);
         let mut language = std::mem::take(&mut self.language);
         language.show(&ctx, &mut self.cx);
         self.language = language;

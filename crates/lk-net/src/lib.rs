@@ -78,7 +78,8 @@ pub struct WsReceiver(pub tokio::sync::mpsc::Receiver<Result<WsMessage>>);
 #[derive(Clone, Debug)]
 pub enum AccountEvent {
     Me(User),
-    Removed(String),
+    Removed(String, bool),
+    Forgotten(String),
     LoggedOut,
 }
 

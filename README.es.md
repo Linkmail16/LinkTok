@@ -54,6 +54,7 @@ Y además:
 - **Reproductor flotante:** un video o un LIVE encima de todo mientras haces otra cosa.
 - **Sonidos:** sus páginas, los que guardaste y la pestaña Música de los artistas, para escucharlos y descargarlos.
 - **Protección para tu cuenta:** si tu conexión pasa a otro país, por una VPN por ejemplo, LinkTok se pone en pausa y pregunta antes de seguir. TikTok puede creer que robaron la cuenta y cerrar tu sesión en todas partes.
+- **Varias cuentas:** cambia de una a otra sin volver a iniciar sesión. Solo la abierta recibe mensajes y avisos.
 - **Inicia sesión** con un código QR o con las cookies de tu navegador, en el formato que las tengas.
 - **Hecho para el escritorio:** avisos, icono junto al reloj, atajos de teclado, `Ctrl+K` para ir a cualquier parte y un límite para el espacio que ocupa.
 

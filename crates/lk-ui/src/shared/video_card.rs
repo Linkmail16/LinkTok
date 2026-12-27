@@ -171,7 +171,7 @@ impl VideoCard {
     pub fn new(item: &Item) -> Self {
         Self {
             id: item.id.clone(),
-            role: Role { dislike: true, ..Default::default() },
+            role: Role::default(),
             player: None,
             source: None,
             seen: false,
@@ -367,8 +367,6 @@ impl VideoCard {
         self.report.api = Some(cx.clients.api.clone());
         if self.role.track {
             cx.clients.api.video_started(item, self.role.index);
-        } else {
-            cx.clients.api.note_video_view(false);
         }
     }
 
@@ -807,7 +805,12 @@ impl VideoCard {
         if self.downloading.is_some() {
             return;
         }
-        let urls = if is_images(item) { item.video.images.clone() } else { vec![self.video(item).play_url.clone()] };
+        let urls = if is_images(item) {
+            item.video.images.clone()
+        } else {
+            let video = self.video(item);
+            vec![to_save(&video.qualities, cx.settings.app.download_quality).map_or(&video.play_url, |q| &q.url).clone()]
+        };
         let urls: Vec<String> = urls.into_iter().filter(|u| !u.is_empty()).collect();
         if urls.is_empty() {
             return cx.toast(tr!("Este video no tiene un archivo para descargar"), "alert");
@@ -819,6 +822,20 @@ impl VideoCard {
         self.relinking = false;
         let who = if item.author.username.is_empty() { "tiktok" } else { &item.author.username };
         cx.media.download(&format!("vid:{}", self.id), urls, &format!("{who}_{}", self.id));
+    }
+
+    pub(super) fn save_or_show(&mut self, item: &Item, cx: &mut AppCtx) {
+        if self.is_saved(cx) {
+            cx.state.downloads = None;
+            if self.is_saved(cx) {
+                return cx.media.open_downloads_dir();
+            }
+        }
+        self.download(item, cx);
+    }
+
+    pub(super) fn is_saved(&self, cx: &mut AppCtx) -> bool {
+        cx.state.downloads.get_or_insert_with(|| saved_videos(&cx.media.downloads_dir())).contains(&self.id)
     }
 
     pub(super) fn toggle_captions(&mut self, item: &Item, cx: &mut AppCtx) {
@@ -889,6 +906,22 @@ impl Drop for VideoCard {
     }
 }
 
+fn to_save(list: &[Quality], most: i32) -> Option<&Quality> {
+    let top = list.iter().map(|q| q.p).filter(|p| most <= 0 || *p <= most as u32).max().or(list.iter().map(|q| q.p).min())?;
+    list.iter().filter(|q| q.p == top).max_by_key(|q| (!q.hevc, q.kbps))
+}
+
+fn saved_videos(dir: &std::path::Path) -> std::collections::HashSet<String> {
+    let names = std::fs::read_dir(dir).into_iter().flatten().flatten().filter_map(|f| f.file_name().into_string().ok());
+    names.filter_map(|n| video_in(&n).map(Into::into)).collect()
+}
+
+fn video_in(name: &str) -> Option<&str> {
+    let (stem, extension) = name.rsplit_once('.')?;
+    let id = stem.split(' ').next()?.rsplit('_').take(2).find(|s| s.len() > 14 && s.bytes().all(|b| b.is_ascii_digit()))?;
+    ["mp4", "jpg", "png", "webp", "heic", "gif"].contains(&extension).then_some(id)
+}
+
 fn aspect(item: &Item) -> f32 {
     let v = &item.video;
     if v.width > 0 && v.height > 0 { v.width as f32 / v.height as f32 } else { 9.0 / 16.0 }
@@ -896,7 +929,28 @@ fn aspect(item: &Item) -> f32 {
 
 #[cfg(test)]
 mod tests {
-    use super::expired;
+    use super::{expired, to_save, video_in};
+    use lk_model::Quality;
+
+    #[test]
+    fn que_se_descarga() {
+        let q = |p, kbps, hevc| Quality { p, kbps, hevc, url: String::new() };
+        let list = [q(1080, 3000, true), q(720, 1500, true), q(720, 1200, false), q(540, 700, false)];
+        let got = |most| to_save(&list, most).map(|q| (q.p, q.hevc)).unwrap();
+        assert_eq!(
+            [got(0), got(1080), got(720), got(600), got(100)],
+            [(1080, true), (1080, true), (720, false), (540, false), (540, false)]
+        );
+        assert!(to_save(&[], 0).is_none());
+    }
+
+    #[test]
+    fn lo_que_ya_esta_en_descargas() {
+        let id = Some("7123456789012345678");
+        assert_eq!(video_in("ana_7123456789012345678.mp4"), id);
+        assert_eq!(video_in("ana_b_7123456789012345678_2 (1).jpg"), id);
+        assert!(["Canción_7123456789012345678.mp3", "ana_12.mp4", "7123.mp4", "nada"].iter().all(|n| video_in(n).is_none()));
+    }
 
     #[test]
     fn enlaces_vencidos() {

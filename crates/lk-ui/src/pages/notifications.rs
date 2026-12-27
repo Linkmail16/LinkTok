@@ -235,7 +235,7 @@ fn row(ui: &mut Ui, n: &Notice, now: i64, cx: &mut AppCtx) {
         p.rect_filled(at, 6.0, t.surface_hi);
         cx.images.paint(&p, &v.cover, at, 6.0);
         if touch(ui, at, r.id.with("video")).clicked() {
-            ui.ctx().open_url(egui::OpenUrl::new_tab(format!("https://www.tiktok.com/@{}/video/{}", v.author, v.id)));
+            cx.go(Go::Video { id: v.id.clone(), username: v.author.clone(), comment: n.comment_id.clone() });
             return;
         }
     } else if !n.read {

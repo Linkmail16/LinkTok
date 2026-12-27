@@ -191,19 +191,34 @@ fn perfiles_vacios_se_vuelven_a_pedir() {
 
 #[test]
 fn lo_de_una_cuenta_no_sale_por_otra() {
+    al_pasar_a_otra(true);
+}
+
+#[test]
+fn cambiar_de_cuenta_con_un_envio_a_medias() {
+    al_pasar_a_otra(false);
+}
+
+fn al_pasar_a_otra(removed: bool) {
     let app = App::ready();
+    app.open_first_page();
     app.rules(answers("foto"));
     *app.net.slow.lock() = Some(("subida2.example.com", Duration::from_millis(1500)));
     let photo = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/datos/animado.gif");
     app.dm.send_photo(G, &photo, &SendOptions::default());
     app.until("la subida", || app.net.asked.lock().iter().any(|r| r.url.contains("subida2")));
-    app.say(AccountEvent::Removed(datos::YO.into()));
+    if removed {
+        app.say(AccountEvent::Removed(datos::YO.into(), false));
+    }
     app.say(AccountEvent::LoggedOut);
     app.say(AccountEvent::Me(user("2003")));
     app.until("la otra cuenta", || app.dm.connected() && app.dm.conversation(G).is_some());
     sleep(2500);
     assert_eq!(app.dm.own_uid(), "2003");
     assert!(!app.sent().contains(&100), "salió por la otra cuenta");
+    assert_eq!(app.dm.nothing_of(datos::YO), removed);
+    app.say(AccountEvent::Forgotten(datos::YO.into()));
+    assert!(app.dm.nothing_of(datos::YO) && app.dm.connected());
 }
 
 #[test]
@@ -218,7 +233,7 @@ fn lo_que_baja_al_salir_no_se_guarda() {
     let dm = app.dm.clone();
     let photo = lk_net::rt().spawn(async move { dm.photo("https://v.tiktok.com/foto", "").await.is_ok() });
     sleep(200);
-    app.say(AccountEvent::Removed(datos::YO.into()));
+    app.say(AccountEvent::Removed(datos::YO.into(), false));
     app.say(AccountEvent::LoggedOut);
     app.wait(5, |e| matches!(e, Event::ClipReady { .. }).then_some(())).unwrap();
     lk_net::rt().block_on(photo).unwrap();
@@ -243,6 +258,46 @@ fn un_texto_cualquiera_se_entrega() {
     app.push(frame(&nuevo(&texto(A, 91, ANA, "¿qué es sending_ban?"), 6)));
     let got = app.wait(3, |e| if let Event::MessageReceived { message } = e { Some(message.text) } else { None });
     assert_eq!(got.as_deref(), Some("¿qué es sending_ban?"));
+}
+
+#[test]
+fn un_sticker_que_responde() {
+    let app = App::ready();
+    let s = lk_dm::Sticker { id: "11".into(), uri: "tos/11".into(), ..Default::default() };
+    let to = lk_dm::Message {
+        id: "900090".into(),
+        index: 90,
+        sender: "2001".into(),
+        kind: lk_dm::Kind::Video,
+        video_id: "777".into(),
+        ..Default::default()
+    };
+    app.sent();
+    let quotes = |to: Option<&lk_dm::Message>| {
+        app.dm.send_sticker_data(A, &s, to);
+        let has = |f: &[u8], s: &str| f.windows(s.len()).any(|w| w == s.as_bytes());
+        sleep(300);
+        let frames = app.net.frames();
+        let f = frames.iter().find(|f| has(f, "tos/11")).expect("no salió");
+        has(f, "refmsg_uid") && has(f, "777")
+    };
+    assert!(quotes(Some(&to)) && !quotes(None));
+}
+
+#[test]
+fn la_foto_que_tarda_acaba_llegando() {
+    let app = App::ready();
+    let photo = |url: &str| {
+        let file = Pb::new().bytes(20, Pb::new().str(1, "preview").str(2, url));
+        let bare = datos::msg(A, 91, 1802, ANA, Value::Null).card(Pb::new().bytes(4, Pb::new().bytes(1, Pb::new().str(1, "tos/x"))));
+        if url.is_empty() { bare.pb() } else { bare.with(Pb::new().bytes(24, file)).pb() }
+    };
+    app.rules(vec![historial(0, &[photo("")], 80, true)]);
+    app.push(frame(&nuevo(&photo(""), 6)));
+    let updated = |e| if let Event::MessageUpdated { message, .. } = e { Some(message.media.thumb_url) } else { None };
+    assert_eq!(app.wait(2, updated), None);
+    app.rules(vec![historial(0, &[photo("https://f.tiktokcdn.com/4")], 80, true)]);
+    assert_eq!(app.wait(6, updated).as_deref(), Some("https://f.tiktokcdn.com/4"));
 }
 
 #[test]
@@ -333,7 +388,7 @@ fn la_lista_de_stickers_danada_se_aparta() {
         std::fs::write(dir.join("datos/stickers/favorites.json"), r#"{"1001":{"list":[{"id":"7""#).unwrap();
     });
     app.say(AccountEvent::Me(user(datos::YO)));
-    app.dm.send_sticker_data(A, &lk_dm::Sticker { id: "11".into(), uri: "tos/11".into(), ..Default::default() });
+    app.dm.send_sticker_data(A, &lk_dm::Sticker { id: "11".into(), uri: "tos/11".into(), ..Default::default() }, None);
     let read = |f: &str| std::fs::read_to_string(app.dir.join("datos/stickers").join(f)).unwrap();
     assert!(read("favorites.json.mal").contains(r#""id":"7""#) && read("favorites.json").contains(r#""11""#));
 }

@@ -120,6 +120,15 @@ impl Settings {
         }
         p.hline(nav.left() + 24.0..=nav.left() + 206.0, y + 5.0, Stroke::new(1.0, t.border_soft));
         let r = Rect::from_min_size(pos2(nav.left() + 14.0, y + 15.0), vec2(202.0, 42.0));
+        let m = touch_as(ui, r, "cuentas");
+        p.rect_filled(r, 10.0, if m.hovered() { t.tint } else { Color32::TRANSPARENT });
+        Icon::new("users").size(18.0).color(t.text_dim).paint(&p, pos2(r.left() + 21.0, r.center().y));
+        let name = text::galley(&p, tr!("Cuentas"), text::font(14.0, Regular), t.text_dim, 152.0, 2);
+        text::put(&p, pos2(r.left() + 42.0, r.center().y), Align2::LEFT_CENTER, name);
+        if m.clicked() {
+            cx.go(Go::Accounts);
+        }
+        let r = r.translate(vec2(0.0, 46.0));
         let m = touch_as(ui, r, "cerrar sesión");
         let color = if m.hovered() { t.accent } else { t.text_dim };
         p.rect_filled(r, 10.0, if m.hovered() { t.tint } else { Color32::TRANSPARENT });
@@ -381,7 +390,7 @@ pub(crate) mod tests {
                 "Pesado",
             ),
             ("look", MeError(String::new()), "Color de acento"),
-            ("app", MeError(String::new()), "Caché"),
+            ("app", MeError(String::new()), "Descargas"),
         ];
         for (part, event, seen) in cases {
             page.goto(&Go::Settings(part.into()), &mut cx);

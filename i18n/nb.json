@@ -1168,5 +1168,17 @@
  "Sirve cualquier formato: JSON, cookies.txt, la cabecera Cookie o un cURL.": "Alle formater fungerer: JSON, cookies.txt, Cookie-headeren eller en cURL.",
  "¿Quieres un acceso directo a LinkTok en el escritorio y en el menú de inicio?": "Vil du ha en snarvei til LinkTok på skrivebordet og i Start-menyen?",
  "Crear accesos directos": "Lag snarveier",
- "Accesos directos creados": "Snarveier laget"
+ "Accesos directos creados": "Snarveier laget",
+ "Has bloqueado a este usuario": "Du har blokkert denne brukeren",
+ "Desbloquéalo para escribirle o ver sus videos": "Opphev blokkeringen for å sende meldinger eller se videoene",
+ "Descargas": "Nedlastinger",
+ "Calidad de los videos": "Videokvalitet",
+ "La más alta": "Høyeste",
+ "Los de más calidad pueden venir en H.265, que no todos los programas abren.": "Videoene med best kvalitet kan være i H.265, som ikke alle programmer åpner.",
+ "Cuentas": "Kontoer",
+ "Añadir cuenta": "Legg til konto",
+ "Cuentas guardadas": "Lagrede kontoer",
+ "Solo llegan mensajes y avisos de la cuenta abierta.": "Du får bare meldinger og varsler for kontoen som er åpen.",
+ "No se pudo abrir esa cuenta. Inicia sesión en ella otra vez.": "Kunne ikke åpne kontoen. Logg på den igjen.",
+ "No se pudo guardar la cuenta abierta": "Kunne ikke lagre kontoen som er åpen"
 }

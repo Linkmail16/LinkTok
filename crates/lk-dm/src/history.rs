@@ -465,11 +465,24 @@ impl Inner {
         });
     }
 
-    pub async fn refresh_message(self: &Me, conv: &str, msg_id: &str) {
-        let Ok(raw) = self.network_page(conv, 0, PAGE).await else { return };
+    pub async fn await_media(self: Me, conv: String, msg_id: String) {
+        let epoch = self.epoch();
+        for wait in [700, 1000, 2000, 4000, 8000, 15_000, 30_000] {
+            tokio::time::sleep(Duration::from_millis(wait)).await;
+            if self.epoch() != epoch || self.refresh_message(&conv, &msg_id).await {
+                return;
+            }
+        }
+    }
+
+    pub async fn refresh_message(self: &Me, conv: &str, msg_id: &str) -> bool {
+        let Ok(raw) = self.network_page(conv, 0, PAGE).await else { return false };
         let own = self.own();
         let f = Fields::parse(&raw.body);
-        let Some((blob, mut m)) = f.all(1).map(|b| (b, parse(b, &own))).find(|(_, m)| m.id == msg_id) else { return };
+        let Some((blob, mut m)) = f.all(1).map(|b| (b, parse(b, &own))).find(|(_, m)| m.id == msg_id) else { return false };
+        if m.no_address() {
+            return false;
+        }
         {
             let h = self.hist.lock();
             if h.db.has(conv, msg_id) {
@@ -480,6 +493,7 @@ impl Inner {
             self.state.lock().enrich(&mut m);
             self.emit(Event::MessageUpdated { conv_id: conv.to_owned(), message: Box::new(m) });
         }
+        true
     }
 }
 
@@ -544,12 +558,16 @@ impl Dm {
     pub fn refresh_message(&self, conv_id: &str, msg_id: &str) {
         let (me, conv, id) = (self.0.clone(), conv_id.to_owned(), msg_id.to_owned());
         if !id.is_empty() {
-            self.0.spawn(async move { me.refresh_message(&conv, &id).await });
+            self.0.spawn(async move { _ = me.refresh_message(&conv, &id).await });
         }
     }
 
     pub fn stored_bytes(&self) -> u64 {
         self.0.hist.lock().db.bytes()
+    }
+
+    pub fn nothing_of(&self, uid: &str) -> bool {
+        !self.0.hist.lock().db.has_of(uid) && !self.0.account_dirs().iter().any(|d| d.exists())
     }
 
     pub fn nothing_stored(&self) -> bool {

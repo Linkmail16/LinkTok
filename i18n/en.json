@@ -1168,5 +1168,17 @@
  "Sirve cualquier formato: JSON, cookies.txt, la cabecera Cookie o un cURL.": "Any format works: JSON, cookies.txt, the Cookie header or a cURL.",
  "¿Quieres un acceso directo a LinkTok en el escritorio y en el menú de inicio?": "Do you want a LinkTok shortcut on the desktop and in the Start menu?",
  "Crear accesos directos": "Create shortcuts",
- "Accesos directos creados": "Shortcuts created"
+ "Accesos directos creados": "Shortcuts created",
+ "Has bloqueado a este usuario": "You blocked this user",
+ "Desbloquéalo para escribirle o ver sus videos": "Unblock them to message them or see their videos",
+ "Descargas": "Downloads",
+ "Calidad de los videos": "Video quality",
+ "La más alta": "Highest",
+ "Los de más calidad pueden venir en H.265, que no todos los programas abren.": "The best quality ones may come in H.265, which not every program can open.",
+ "Cuentas": "Accounts",
+ "Añadir cuenta": "Add account",
+ "Cuentas guardadas": "Saved accounts",
+ "Solo llegan mensajes y avisos de la cuenta abierta.": "You only get messages and notifications for the account that is open.",
+ "No se pudo abrir esa cuenta. Inicia sesión en ella otra vez.": "Couldn't open that account. Sign in to it again.",
+ "No se pudo guardar la cuenta abierta": "Couldn't save the account that is open"
 }

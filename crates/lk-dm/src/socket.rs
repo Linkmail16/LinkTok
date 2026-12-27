@@ -184,6 +184,11 @@ impl Inner {
             return self.emit(Event::SendResult { conv_id: p.conv, client_id, ok: true, error: String::new() });
         }
         let code = if check != 0 { check } else { status };
+        if code == 2
+            && let Some(me) = self.me.upgrade()
+        {
+            self.spawn(me.refresh_peer(p.conv.clone()));
+        }
         let mut msg = s.str(6);
         if msg.starts_with('{') {
             msg = json(msg.as_bytes())["status_msg"].text();
@@ -401,12 +406,8 @@ impl Inner {
         st.enrich(&mut m);
         let conversation = st.convs.get(&m.conv_id).map(|c| self.conversation_of(st, c));
         self.emit(Event::MessageReceived { message: Box::new(m.clone()) });
-        if (m.kind == Kind::Image && m.media.thumb_url.is_empty()) || (m.kind == Kind::Clip && m.media.url.is_empty()) {
-            let (me, conv, id) = (self.clone(), m.conv_id.clone(), m.id.clone());
-            self.spawn(async move {
-                tokio::time::sleep(Duration::from_millis(1500)).await;
-                me.refresh_message(&conv, &id).await;
-            });
+        if m.no_address() {
+            self.spawn(self.clone().await_media(m.conv_id.clone(), m.id.clone()));
         }
         if !m.mine {
             match conversation {

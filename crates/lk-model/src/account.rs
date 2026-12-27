@@ -145,6 +145,7 @@ pub struct Notice {
     pub users_count: i32,
     pub video: Option<NoticeVideo>,
     pub comment: String,
+    pub comment_id: String,
     pub title: String,
     pub what: String,
     pub text: String,

@@ -11,7 +11,7 @@ use crate::components::{Avatar, FollowButton, IconButton, LkButton, Spinner, Vid
 use crate::icons::Icon;
 use crate::paint;
 use crate::shared::{FeedAction, Share, SharePopup};
-use crate::state::{Story, format_count};
+use crate::state::{BLOCKED, Story, format_count};
 use crate::text::{self, Bold, Medium, Regular, SemiBold, Text};
 use crate::theme::{argb, rgb, theme};
 use egui::{Align, Align2, Color32, OpenUrl, Pos2, Rect, Stroke, Ui, Vec2, pos2, vec2};
@@ -64,6 +64,7 @@ struct Person {
     plans: SubscriptionPopup,
     people: Option<People>,
     share: SharePopup,
+    was_blocked: bool,
     follow_width: f32,
 }
 
@@ -86,6 +87,7 @@ pub(crate) fn new(username: &str, nickname: &str, avatar: &str, cx: &mut AppCtx)
         plans: SubscriptionPopup::default(),
         people: None,
         share: SharePopup::default(),
+        was_blocked: false,
         follow_width: 0.0,
     };
     p.sources.iter_mut().for_each(|s| s.list.reset());
@@ -132,7 +134,28 @@ impl Person {
         cx.clients.api.fetch_profile(&self.username);
     }
 
+    fn is_blocked(&self, cx: &AppCtx) -> bool {
+        self.profile.as_ref().is_some_and(|p| cx.state.relation_of(&p.user.uid, p.user.relation) == BLOCKED)
+    }
+
+    fn follow_block(&mut self, cx: &AppCtx) {
+        let now = self.is_blocked(cx);
+        if std::mem::replace(&mut self.was_blocked, now) == now {
+            return;
+        }
+        for s in self.sources.iter_mut().filter(|s| !s.list.is_open()) {
+            *s = Source::default();
+            s.list.reset();
+        }
+        if !now {
+            self.load_videos(self.tab, true, cx);
+        }
+    }
+
     fn load_videos(&mut self, tab: usize, reset: bool, cx: &AppCtx) {
+        if self.is_blocked(cx) {
+            return;
+        }
         let Some(p) = self.profile.as_ref().filter(|p| !p.user.sec_uid.is_empty()) else { return };
         if tab == MUSIC {
             return self.songs.load(&p.user, cx);
@@ -556,9 +579,39 @@ impl Person {
         tall
     }
 
+    fn blocked_card(&self, ui: &mut Ui, corner: Pos2, w: f32, cx: &AppCtx) -> f32 {
+        let t = theme();
+        let p = ui.painter().clone();
+        let area = Rect::from_min_size(corner, vec2(w, 196.0));
+        paint::rect(&p, area, 14.0, t.surface, Stroke::new(1.0, t.border_soft));
+        let x = area.center().x;
+        Icon::new("ban").size(28.0).color(t.text_mute).paint(&p, pos2(x, area.top() + 38.0));
+        let line = |y: f32, s: &str, size: f32, weight, color| {
+            let g = Text::new(s).size(size).weight(weight).color(color).align(Align::Center).lines(2).layout(&p, w - 48.0);
+            p.galley(pos2(x, area.top() + y), g, color);
+        };
+        line(64.0, tr!("Has bloqueado a este usuario"), 15.0, SemiBold, t.text);
+        line(90.0, tr!("Desbloquéalo para escribirle o ver sus videos"), 13.0, Regular, t.text_dim);
+        let label = tr!("Desbloquear");
+        let bw = (text::width(&p, label, text::font(14.0, SemiBold)) + 32.0).max(150.0);
+        let b = Rect::from_min_size(pos2(x - bw / 2.0, area.bottom() - 58.0), vec2(bw, 40.0));
+        let clicked = place(ui, "desbloquear", b, |ui| ui.add(LkButton::new(label).secondary().width(bw).min_size(bw, 40.0))).clicked();
+        if let Some(uid) = self.profile.as_ref().map(|p| &p.user.uid).filter(|_| clicked) {
+            if crate::dev::hooks().testing {
+                println!("dev: no se manda: desbloquear");
+            } else {
+                cx.clients.api.set_user_blocked(uid, false);
+            }
+        }
+        area.height()
+    }
+
     fn footer(&mut self, ui: &mut Ui, w: f32, cx: &mut AppCtx) -> f32 {
         let t = theme();
         let corner = ui.max_rect().min + vec2(8.0, 14.0);
+        if self.was_blocked {
+            return 14.0 + self.blocked_card(ui, corner, w, cx) + 64.0;
+        }
         let (mut loading, started, count, error) = if self.tab == MUSIC {
             let height = self.songs.show(ui, corner, w, usize::MAX, cx);
             if let Some(m) = self.songs.send.take() {
@@ -656,8 +709,11 @@ impl Page for Person {
                 self.loading = false;
                 self.error.clear();
                 self.profile = Some(profile.clone());
+                self.was_blocked = self.is_blocked(cx);
                 self.load_videos(self.tab, true, cx);
-                self.stickers.load(&profile.user.sec_uid, cx);
+                if !self.was_blocked {
+                    self.stickers.load(&profile.user.sec_uid, cx);
+                }
                 if !profile.partial {
                     cx.clients.live.fetch_user_room(&self.username);
                     cx.clients.live.fetch_creator(&profile.user.uid, &profile.user.sec_uid);
@@ -697,6 +753,7 @@ impl Page for Person {
     }
 
     fn ui(&mut self, ui: &mut Ui, cx: &mut AppCtx) {
+        self.follow_block(cx);
         let tab = self.tab;
         self.sources[tab].list.begin(ui);
         if self.sources[tab].list.is_open() {
@@ -817,6 +874,20 @@ mod tests {
 
     fn has(list: &[String], s: &str) -> bool {
         list.iter().any(|w| w == s)
+    }
+
+    #[test]
+    fn se_dice_si_esta_bloqueado() {
+        let (mut cx, mut p) = setup();
+        let blocked = User { relation: BLOCKED, ..ana() };
+        p.event(&received(Profile { user: blocked, ..Default::default() }), &mut cx);
+        let seen = words(&mut p, &mut cx, 1.0);
+        assert!(has(&seen, "Has bloqueado a este usuario") && has(&seen, "Desbloquear"), "{seen:?}");
+        cx.state.set_relation("7", 0);
+        let seen = words(&mut p, &mut cx, 2.0);
+        assert!(!has(&seen, "Has bloqueado a este usuario"), "{seen:?}");
+        p.event(&Event::Api(Api::UserVideosError { sec_uid: "s7".into(), kind: "posts".into(), message: "se pidieron".into() }), &mut cx);
+        assert!(words(&mut p, &mut cx, 3.0).iter().any(|w| w.contains("se pidieron")));
     }
 
     #[test]

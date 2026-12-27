@@ -15,10 +15,12 @@ struct Video {
     loading: bool,
     error: String,
     author: Option<(String, String)>,
+    comment: String,
 }
 
-pub(crate) fn new(id: &str, cx: &mut AppCtx) -> Box<dyn Page> {
-    let mut v = Video { id: id.into(), view: VideoFeed::default(), loading: false, error: String::new(), author: None };
+pub(crate) fn new(id: &str, comment: &str, cx: &mut AppCtx) -> Box<dyn Page> {
+    let mut v =
+        Video { id: id.into(), view: VideoFeed::default(), loading: false, error: String::new(), author: None, comment: comment.into() };
     v.load(cx);
     Box::new(v)
 }
@@ -29,6 +31,13 @@ impl Video {
         self.error.clear();
         self.view.clear(cx);
         cx.clients.api.fetch_item_detail(&self.id);
+    }
+
+    fn show_comment(&mut self, cx: &AppCtx) {
+        let id = std::mem::take(&mut self.comment);
+        if !id.is_empty() {
+            self.view.open_comments(&id, cx);
+        }
     }
 
     fn failed(&mut self, ui: &mut Ui, cx: &AppCtx) {
@@ -73,6 +82,7 @@ impl Page for Video {
                 self.author = Some((if a.nickname.is_empty() { a.username.clone() } else { a.nickname.clone() }, a.avatar.clone()));
                 self.view.model.append_videos(vec![(**item).clone()], "0", false);
                 self.view.jump_to(0);
+                self.show_comment(cx);
             }
             Event::Api(Api::ItemDetailError { item_id, message }) if waiting && *item_id == self.id => {
                 self.loading = false;
@@ -87,9 +97,14 @@ impl Page for Video {
         self.view.active(on, cx);
     }
 
-    fn goto(&mut self, _: &Go, cx: &mut AppCtx) {
+    fn goto(&mut self, to: &Go, cx: &mut AppCtx) {
+        if let Go::Video { comment, .. } = to {
+            self.comment.clone_from(comment);
+        }
         if !self.error.is_empty() {
             self.load(cx);
+        } else if !self.view.model.videos.is_empty() {
+            self.show_comment(cx);
         }
     }
 

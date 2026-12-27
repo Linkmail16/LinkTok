@@ -167,6 +167,7 @@ impl Runner {
                 return Some(6000);
             }
             "quick" => cx.go(Go::Quick(arg.into())),
+            "accounts" => cx.go(Go::Accounts),
             "update" => {
                 let news = lk_update::News { version: "9.9.9".into(), notes: arg.replace("\\n", "\n"), ..Default::default() };
                 cx.updates.sample = Some(lk_update::State::Ready(news));
