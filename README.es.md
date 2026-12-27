@@ -63,7 +63,7 @@ Y además:
 
 | Tu equipo | Archivo |
 |---|---|
-| **Windows** | [`LinkTok-Instalador.exe`](https://github.com/Linkmail16/LinkTok/releases/latest). Pesa 1 MB: mira tu equipo y baja la versión que le toca |
+| **Windows** | [`LinkTok-Installer.exe`](https://github.com/Linkmail16/LinkTok/releases/latest). Pesa 1 MB: mira tu equipo y baja la versión que le toca |
 | Windows, sin instalar | `LinkTok-…-windows-x64.zip`, `-x86.zip` si es de 32 bits o `-arm64.zip` |
 | **Linux** de 64 bits | `LinkTok-…-linux-x64.tar.gz` |
 
