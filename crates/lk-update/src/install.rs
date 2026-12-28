@@ -275,11 +275,12 @@ pub(crate) fn home() -> Option<(PathBuf, Installed)> {
 
 pub fn boot() -> Boot {
     let var = |k: &str| {
-        let on = std::env::var_os(k).is_some();
+        let on = std::env::var_os(k);
         unsafe { std::env::remove_var(k) };
         on
     };
-    let (trial, wait) = (var(TRIAL), var(WAIT));
+    let (trial, asked) = (var(TRIAL).is_some(), var(WAIT));
+    let wait = asked.is_some();
     let Some((dir, here)) = home() else { return Boot::Continue };
     let Ok(in_use) = mark(&dir, "en-uso.lock") else { return Boot::Continue };
     let go_on = |in_use: File| {
@@ -288,13 +289,36 @@ pub fn boot() -> Boot {
         Boot::Continue
     };
     if trial {
+        dismiss_leftovers(&dir);
         return go_on(in_use);
     }
-    let alone = exclusive(&in_use, if wait { Duration::from_secs(30) } else { Duration::ZERO });
+    let mine = asked.and_then(|v| v.into_string().ok()).filter(|v| crate::Version::parse(v).is_some()).unwrap_or(here.version.clone());
+    let replaced = || Installed::read(&dir).is_some_and(|i| i.version != mine);
+    let limit = Instant::now() + if wait { Duration::from_secs(30) } else { Duration::ZERO };
+    let alone = loop {
+        if exclusive(&in_use, Duration::ZERO) {
+            break true;
+        }
+        if replaced() {
+            return Boot::Exit;
+        }
+        if Instant::now() >= limit {
+            break false;
+        }
+        std::thread::sleep(Duration::from_millis(100));
+    };
     let Some(_changing) = mark(&dir, "cambio.lock").ok().filter(|f| alone && exclusive(f, Duration::ZERO)) else {
         let _ = in_use.unlock();
+        if alone && (wait || change_file(&dir).exists()) {
+            return Boot::Exit;
+        }
         return go_on(in_use);
     };
+    if replaced() {
+        let _ = in_use.unlock();
+        drop(in_use);
+        return if open(&dir.join(&here.exe), false).is_ok() { Boot::Exit } else { Boot::Continue };
+    }
     if let Some(mut change) = read_json::<Change>(&change_file(&dir)) {
         let finished = !staged(&dir).join(&change.exe).exists() && dir.join(&change.exe).exists();
         change.tries += 1;
@@ -339,6 +363,59 @@ pub fn boot() -> Boot {
     }
     let _ = in_use.unlock();
     go_on(in_use)
+}
+
+fn dismiss_leftovers(dir: &Path) {
+    let old = previous(dir);
+    #[cfg(windows)]
+    unsafe {
+        use windows_sys::Win32::Foundation::{CloseHandle, INVALID_HANDLE_VALUE};
+        use windows_sys::Win32::System::Diagnostics::ToolHelp::*;
+        use windows_sys::Win32::System::Threading::*;
+        let list = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
+        if list == INVALID_HANDLE_VALUE {
+            return;
+        }
+        let mut e: PROCESSENTRY32W = std::mem::zeroed();
+        e.dwSize = size_of::<PROCESSENTRY32W>() as u32;
+        let mut all = Vec::new();
+        let mut more = Process32FirstW(list, &mut e);
+        while more != 0 {
+            all.push((e.th32ProcessID, e.th32ParentProcessID));
+            more = Process32NextW(list, &mut e);
+        }
+        CloseHandle(list);
+        let me = std::process::id();
+        let Some(watcher) = all.iter().find(|p| p.0 == me).map(|p| p.1) else { return };
+        for (id, _) in all.into_iter().filter(|p| p.0 != me && p.0 != watcher && p.0 != 0) {
+            let p = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION | PROCESS_TERMINATE | PROCESS_SYNCHRONIZE, 0, id);
+            if p.is_null() {
+                continue;
+            }
+            let mut name = [0u16; 1024];
+            let mut n = name.len() as u32;
+            if QueryFullProcessImageNameW(p, PROCESS_NAME_WIN32, name.as_mut_ptr(), &mut n) != 0
+                && Path::new(&String::from_utf16_lossy(&name[..n as usize])).starts_with(&old)
+            {
+                log::warn!("se cierra una copia vieja que sobraba");
+                TerminateProcess(p, 0);
+                WaitForSingleObject(p, 2000);
+            }
+            CloseHandle(p);
+        }
+    }
+
+    #[cfg(target_os = "linux")]
+    {
+        let watcher = unsafe { libc::getppid() };
+        for e in fs::read_dir("/proc").into_iter().flatten().flatten() {
+            let Some(id) = e.file_name().to_str().and_then(|s| s.parse::<i32>().ok()).filter(|id| *id != watcher) else { continue };
+            if fs::read_link(e.path().join("exe")).is_ok_and(|p| p.starts_with(&old)) {
+                log::warn!("se cierra una copia vieja que sobraba");
+                unsafe { libc::kill(id, libc::SIGKILL) };
+            }
+        }
+    }
 }
 
 fn blame(dir: &Path, version: &str) {
@@ -431,7 +508,8 @@ fn windows_entry(dir: &Path, version: &str) {
 }
 
 pub(crate) fn relaunch() -> std::io::Result<()> {
-    Command::new(std::env::current_exe()?).env(WAIT, "1").spawn().map(drop)
+    let version = home().map_or("1".into(), |h| h.1.version);
+    Command::new(std::env::current_exe()?).env(WAIT, version).spawn().map(drop)
 }
 
 #[cfg(test)]

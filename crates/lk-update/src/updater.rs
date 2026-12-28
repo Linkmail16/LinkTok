@@ -4,6 +4,7 @@ use crate::release::{self, Release};
 use crate::system::System;
 use crate::{Error, VERSION, Version, download, test_var};
 use std::path::PathBuf;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender, channel};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
@@ -131,7 +132,13 @@ impl Updater {
     }
 
     pub fn update_now(&self) -> bool {
-        matches!(self.state(), State::Ready(_)) && install::relaunch().inspect_err(|e| log::warn!("reiniciar: {e}")).is_ok()
+        static LEAVING: AtomicBool = AtomicBool::new(false);
+        if LEAVING.load(Ordering::Relaxed) {
+            return true;
+        }
+        let ok = matches!(self.state(), State::Ready(_)) && install::relaunch().inspect_err(|e| log::warn!("reiniciar: {e}")).is_ok();
+        LEAVING.store(ok, Ordering::Relaxed);
+        ok
     }
 }
 
