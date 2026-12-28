@@ -1180,5 +1180,6 @@
  "Cuentas guardadas": "حساب‌های ذخیره‌شده",
  "Solo llegan mensajes y avisos de la cuenta abierta.": "پیام‌ها و اعلان‌ها فقط برای حساب باز می‌آیند.",
  "No se pudo abrir esa cuenta. Inicia sesión en ella otra vez.": "آن حساب باز نشد. دوباره وارد آن شوید.",
- "No se pudo guardar la cuenta abierta": "حساب باز ذخیره نشد"
+ "No se pudo guardar la cuenta abierta": "حساب باز ذخیره نشد",
+ "No se pudo traducir": "ترجمه نشد"
 }

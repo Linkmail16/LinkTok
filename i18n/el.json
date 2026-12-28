@@ -1180,5 +1180,6 @@
  "Cuentas guardadas": "Αποθηκευμένοι λογαριασμοί",
  "Solo llegan mensajes y avisos de la cuenta abierta.": "Λαμβάνεις μηνύματα και ειδοποιήσεις μόνο για τον ανοιχτό λογαριασμό.",
  "No se pudo abrir esa cuenta. Inicia sesión en ella otra vez.": "Δεν ήταν δυνατό το άνοιγμα του λογαριασμού. Συνδέσου ξανά.",
- "No se pudo guardar la cuenta abierta": "Δεν ήταν δυνατή η αποθήκευση του ανοιχτού λογαριασμού"
+ "No se pudo guardar la cuenta abierta": "Δεν ήταν δυνατή η αποθήκευση του ανοιχτού λογαριασμού",
+ "No se pudo traducir": "Η μετάφραση απέτυχε"
 }

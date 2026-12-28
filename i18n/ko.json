@@ -1151,5 +1151,6 @@
  "Cuentas guardadas": "저장된 계정",
  "Solo llegan mensajes y avisos de la cuenta abierta.": "열려 있는 계정의 메시지와 알림만 받을 수 있습니다.",
  "No se pudo abrir esa cuenta. Inicia sesión en ella otra vez.": "해당 계정을 열 수 없습니다. 다시 로그인하세요.",
- "No se pudo guardar la cuenta abierta": "열려 있는 계정을 저장할 수 없습니다"
+ "No se pudo guardar la cuenta abierta": "열려 있는 계정을 저장할 수 없습니다",
+ "No se pudo traducir": "번역하지 못했습니다"
 }

@@ -1209,5 +1209,6 @@
  "Cuentas guardadas": "Uložené účty",
  "Solo llegan mensajes y avisos de la cuenta abierta.": "Zprávy a oznámení chodí jen pro otevřený účet.",
  "No se pudo abrir esa cuenta. Inicia sesión en ella otra vez.": "Tento účet se nepodařilo otevřít. Přihlaste se k němu znovu.",
- "No se pudo guardar la cuenta abierta": "Otevřený účet se nepodařilo uložit"
+ "No se pudo guardar la cuenta abierta": "Otevřený účet se nepodařilo uložit",
+ "No se pudo traducir": "Nepodařilo se přeložit"
 }

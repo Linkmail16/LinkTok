@@ -177,7 +177,15 @@ impl Person {
         s.started = true;
         s.error.clear();
         s.list.model().loading = true;
-        cx.clients.api.fetch_user_videos(&p.user.sec_uid, &s.cursor, KINDS[tab]);
+        if KINDS[tab] == "reposts" {
+            cx.clients.api.fetch_reposts(&p.user.uid, &p.user.sec_uid, &s.cursor);
+        } else {
+            cx.clients.api.fetch_user_videos(&p.user.sec_uid, &s.cursor, KINDS[tab]);
+        }
+    }
+
+    fn is_closed(&self, profile: &Profile, cx: &AppCtx) -> bool {
+        profile.private && !self.is_me(cx) && !matches!(cx.state.relation_of(&profile.user.uid, profile.user.relation), 1 | 2)
     }
 
     fn select(&mut self, tab: usize, cx: &AppCtx) {
@@ -643,7 +651,7 @@ impl Person {
         paint::rect(&p, area, 14.0, t.surface, Stroke::new(1.0, t.border_soft));
         let words = match self.tab {
             _ if failed => tr!("No se pudo cargar: %1", error),
-            _ if profile.private && !self.is_me(cx) => tr!("Esta cuenta es privada").into(),
+            _ if self.is_closed(profile, cx) => tr!("Esta cuenta es privada").into(),
             0 => tr!("Este usuario aún no ha publicado videos").into(),
             1 => tr!("Este usuario no ha reposteado videos").into(),
             2 => tr!("No tienes videos guardados en tu cuenta").into(),
@@ -656,7 +664,7 @@ impl Person {
         let mut y = area.center().y - (26.0 + 10.0 + high + if failed { 54.0 } else { 0.0 }) / 2.0;
         let icon = if failed {
             "alert"
-        } else if profile.private && !matches!(self.tab, 2 | 3) {
+        } else if self.is_closed(profile, cx) {
             "lock"
         } else {
             tab_look(self.tab).1

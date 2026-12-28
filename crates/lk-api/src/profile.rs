@@ -1,11 +1,13 @@
 use crate::http::{CLIENT_AB, FORM, HOME, NO_SESSION, Query, error_of, message_or, query, split, split_list, status_of};
 use crate::json::{self, Json, enc};
-use crate::parse::{parse_found_sticker, parse_items, parse_list_user, parse_profile_sticker, parse_user_info, parse_vtt};
+use crate::parse::{
+    parse_app_item, parse_found_sticker, parse_item, parse_items, parse_list_user, parse_profile_sticker, parse_user_info, parse_vtt,
+};
 use crate::{Api, Event, now_ms};
 use base64::Engine;
 use base64::engine::general_purpose::STANDARD as B64;
 use lk_lang::{key, tr};
-use lk_model::{Music, Profile, ProfileChanges, Song, User};
+use lk_model::{Item, Music, Profile, ProfileChanges, Song, User, VideoKind};
 use lk_net::web::REJECTED;
 use regex::{Regex, bytes};
 use serde_json::Value;
@@ -17,6 +19,11 @@ const POSTS_PAUSE: i64 = 10 * 60 * 1000;
 
 const NOT_FOUND: &str = key!("Esta cuenta no existe");
 const PHONE: &str = "https://api16-normal-c-useast1a.tiktokv.com/aweme/v1";
+
+const PHONE_REPOSTS: &str = "https://api16-normal-c-useast1a.tiktokv.com/tiktok/v1/upvote/item/list/";
+const PHONE_CURSOR: &str = "app:";
+const PHONE_PAGE: i64 = 20;
+const PRIVATE: i32 = 10222;
 
 pub(crate) struct ProfileFail {
     message: String,
@@ -294,6 +301,58 @@ impl Api {
                 has_more: obj.flag("hasMore"),
             });
         });
+    }
+
+    pub fn fetch_reposts(&self, uid: &str, sec_uid: &str, cursor: &str) {
+        let (uid, sec_uid, cursor) = (uid.to_owned(), sec_uid.to_owned(), cursor.to_owned());
+        if !self.has_session() || uid.is_empty() {
+            return self.fetch_user_videos(&sec_uid, &cursor, "reposts");
+        }
+        self.run(move |api| async move {
+            let kind = "reposts".to_owned();
+            let page = match cursor.strip_prefix(PHONE_CURSOR) {
+                Some(at) => api.phone_reposts(&uid, &sec_uid, at.parse().unwrap_or(0)).await,
+                None => {
+                    let q = query![
+                        "count" => 30, "coverFormat" => 2, "cursor" => if cursor.is_empty() { "0" } else { &cursor },
+                        "language" => lk_lang::server(), "needPinnedItemIds" => true, "post_item_list_request_type" => 0,
+                        "secUid" => enc(&sec_uid), "video_encoding" => "mp4",
+                    ];
+                    match api.get_json("/api/repost/item_list/", &q, HOME).await {
+                        Ok(o) => match status_of(&o, 0) {
+                            0 => Ok((parse_items(o.list("itemList"), false), cursor_text(&o, "cursor"), o.flag("hasMore"))),
+                            PRIVATE => api.phone_reposts(&uid, &sec_uid, 0).await,
+                            status => Err(format!("statusCode={status}")),
+                        },
+                        Err(e) => Err(e),
+                    }
+                }
+            };
+            api.emit(match page {
+                Ok((items, next_cursor, has_more)) => Event::UserVideosReceived { sec_uid, kind, items, next_cursor, has_more },
+                Err(message) => Event::UserVideosError { sec_uid, kind, message },
+            });
+        });
+    }
+
+    async fn phone_reposts(&self, uid: &str, sec_uid: &str, offset: i64) -> Result<(Vec<Item>, String, bool), String> {
+        let q = query!["user_id" => uid, "sec_user_id" => enc(sec_uid), "offset" => offset, "count" => PHONE_PAGE, "scene" => 0];
+        let o = self.signed("GET", PHONE_REPOSTS, &q, HOME).await?;
+        let status = o.int_or("status_code", -1);
+        if status != 0 {
+            return Err(message_or(&o, || format!("status_code={status}")));
+        }
+        let mut items: Vec<Item> = o.list("aweme_list").iter().filter_map(parse_app_item).collect();
+        let silent = items.iter_mut().filter(|i| i.video.kind == VideoKind::Images && i.video.play_url.is_empty());
+        futures_util::future::join_all(silent.map(|item| async move {
+            let q = query!["itemId" => item.id];
+            let Ok(o) = self.get_json("/api/item/detail/", &q, HOME).await else { return };
+            if let Some(whole) = parse_item(o.at("itemInfo").at("itemStruct"), false) {
+                *item = whole;
+            }
+        }))
+        .await;
+        Ok((items, format!("{PHONE_CURSOR}{}", offset + PHONE_PAGE), o.flag("has_more") || o.int("has_more") == 1))
     }
 
     pub fn fetch_user_list(&self, sec_uid: &str, kind: &str, min_cursor: &str) {
@@ -614,6 +673,62 @@ mod tests {
         api.fetch_profile("ana");
         let e = rx.recv_timeout(Duration::from_secs(10)).unwrap();
         assert!(matches!(e, Event::ProfileReceived { profile, .. } if profile.followers == 12 && !profile.partial));
+    }
+
+    #[test]
+    fn los_reposts_de_un_amigo_privado() {
+        let addr = |key: &str| json!({ "url_list": ["https://cdn/x", format!("https://www.tiktok.com/aweme/v1/play/?{key}")], "width": 576, "height": 1024, "url_key": key });
+        let video = json!({ "aweme_id": "1", "desc": "hola", "create_time": 5, "author": { "uid": "9", "unique_id": "eva" }, "statistics": { "digg_count": 3 },
+            "video": { "duration": 9776, "width": 720, "height": 1280, "play_addr": addr("a"), "play_addr_h264": addr("b"), "bit_rate": [
+                { "bit_rate": 190_000, "is_bytevc1": 1, "is_h265": 1, "play_addr": addr("v_bytevc1_720p_1") },
+                { "bit_rate": 460_000, "is_bytevc1": 0, "is_h265": 0, "play_addr": addr("v_h264_540p_2") },
+                { "bit_rate": 90_000, "is_bytevc1": 2, "is_h265": 0, "play_addr": addr("v_bytevc2_720p_3") } ] },
+            "music": { "id_str": "4", "title": "son" } });
+        let photo = json!({ "aweme_id": "2", "image_post_info": { "images": [{ "display_image": { "url_list": ["https://p/1.heic", "https://p/1.jpeg"], "width": 12, "height": 14 } }] } });
+        let whole = json!({ "itemInfo": { "itemStruct": { "id": "2", "music": { "playUrl": "https://m/2.mp3" },
+            "imagePost": { "images": [{ "imageURL": { "urlList": ["https://p/1.jpeg"] }, "imageWidth": 12, "imageHeight": 14 }] } } } });
+        let asked = std::sync::Arc::new(parking_lot::Mutex::new(Vec::new()));
+        let log = asked.clone();
+        let transport: lk_net::web::Transport = std::sync::Arc::new(move |r: lk_net::Request| {
+            let body = if r.url.contains("/api/repost/item_list/") {
+                json!({ "statusCode": 10222 })
+            } else if r.url.contains("/upvote/item/list/") {
+                let first = r.url.contains("offset=0&");
+                log.lock().push(first);
+                json!({ "status_code": 0, "has_more": first, "aweme_list": if first { json!([video, photo]) } else { json!([]) } })
+            } else if r.url.contains("/api/item/detail/") {
+                whole.clone()
+            } else {
+                json!({})
+            };
+            Box::pin(async move { Ok(lk_net::Response { status: 200, body: body.to_string().into(), ..Default::default() }) })
+        });
+        let (tx, rx) = crossbeam_channel::unbounded();
+        let config = crate::Config { session_dir: std::env::temp_dir().join("lk-api-nada"), prefs: crate::Prefs::memory(), transport };
+        let api = Api::with(tx, std::sync::Arc::new(|| ()), config);
+        api.state().has_session = true;
+        let page = |cursor: &str| {
+            api.fetch_reposts("8", "s8", cursor);
+            loop {
+                match rx.recv_timeout(Duration::from_secs(10)).unwrap() {
+                    Event::UserVideosReceived { kind, items, next_cursor, has_more, .. } if kind == "reposts" => {
+                        return (items, next_cursor, has_more);
+                    }
+                    Event::UserVideosError { message, .. } => panic!("{message}"),
+                    _ => {}
+                }
+            }
+        };
+        let (items, next, more) = page("0");
+        assert_eq!((items.len(), next.as_str(), more), (2, "app:20", true));
+        let v = &items[0];
+        assert_eq!((v.author.username.as_str(), v.time, v.stats.likes, v.video.duration, v.music.id.as_str()), ("eva", 5, 3, 9, "4"));
+        assert!(v.video.play_url.ends_with("/play/?b"));
+        assert_eq!(v.video.qualities.iter().map(|q| (q.p, q.hevc)).collect::<Vec<_>>(), [(720, true), (540, false)]);
+        assert_eq!((items[1].video.images.len(), items[1].video.play_url.as_str()), (1, "https://m/2.mp3"));
+        let (items, _, more) = page(&next);
+        assert!(items.is_empty() && !more);
+        assert_eq!(*asked.lock(), [true, false]);
     }
 
     #[test]

@@ -6785,5 +6785,11 @@
   "en": [
    "lk-api/src/accounts.rs"
   ]
+ },
+ "No se pudo traducir": {
+  "plural": false,
+  "en": [
+   "lk-ui/src/shared/comments.rs"
+  ]
  }
 }

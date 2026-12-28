@@ -176,6 +176,7 @@ pub struct Comment {
     pub image_full: String,
     pub media_w: u32,
     pub media_h: u32,
+    pub lang: String,
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]

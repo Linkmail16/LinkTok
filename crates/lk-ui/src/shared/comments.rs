@@ -8,7 +8,7 @@ use crate::components::{Candidate, CommentInput, MentionRange, turn};
 use lk_api::CaptchaEvent;
 use lk_lang::tr;
 use lk_model::{Comment, Item, Mention};
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 use std::time::Instant;
 
 struct Thread {
@@ -51,6 +51,24 @@ impl Reply {
     }
 }
 
+struct Translation {
+    done: Option<Comment>,
+    shown: bool,
+}
+
+fn reworded(c: &Comment, text: &str) -> Comment {
+    let wide: Vec<u16> = c.text.encode_utf16().collect();
+    let (mut mentions, mut from) = (Vec::new(), 0);
+    for m in &c.mentions {
+        let Some(name) = wide.get(m.start..m.end).map(String::from_utf16_lossy).filter(|n| !n.is_empty()) else { continue };
+        let Some(at) = text[from..].find(&name).map(|i| from + i) else { continue };
+        from = at + name.len();
+        let start = text[..at].encode_utf16().count();
+        mentions.push(Mention { start, end: start + name.encode_utf16().count(), ..m.clone() });
+    }
+    Comment { text: text.into(), mentions, ..c.clone() }
+}
+
 type Place = (usize, Option<usize>);
 
 pub struct CommentsPanel {
@@ -77,6 +95,7 @@ pub struct CommentsPanel {
     turn: u64,
     candidates_asked: bool,
     deleting: Option<(String, Instant)>,
+    translations: HashMap<String, Translation>,
 
     card: UserCard,
     share: SharePopup,
@@ -112,6 +131,7 @@ impl CommentsPanel {
             turn: turn(),
             candidates_asked: false,
             deleting: None,
+            translations: HashMap::new(),
             card: UserCard::default(),
             share: SharePopup::default(),
             track: false,
@@ -160,6 +180,7 @@ impl CommentsPanel {
 
     fn reload(&mut self, cx: &AppCtx) {
         self.threads.clear();
+        self.translations.clear();
         (self.more, self.next, self.turn) = (false, 0, turn());
         self.load(0, cx);
     }
@@ -241,6 +262,34 @@ impl CommentsPanel {
         }
     }
 
+    fn translate(&mut self, at: Place, cx: &AppCtx) {
+        let Some((id, text)) = self.get(at).map(|c| (c.id.clone(), c.text.clone())) else { return };
+        match self.translations.get_mut(&id) {
+            Some(t) => t.shown = !t.shown,
+            None => {
+                self.translations.insert(id, Translation { done: None, shown: true });
+                cx.clients.api.fetch_translation(&text, lk_lang::code());
+            }
+        }
+    }
+
+    fn translated(&mut self, text: &str, result: &str, cx: &mut AppCtx) {
+        let all = self.threads.iter().flat_map(|t| std::iter::once(&t.c).chain(&t.replies));
+        let mut failed = false;
+        for c in all.filter(|c| c.text == text) {
+            let Some(t) = self.translations.get_mut(&c.id).filter(|t| t.done.is_none()) else { continue };
+            if result.is_empty() {
+                failed = true;
+                self.translations.remove(&c.id);
+            } else {
+                t.done = Some(reworded(c, result));
+            }
+        }
+        if failed {
+            cx.toast(tr!("No se pudo traducir"), "alert");
+        }
+    }
+
     pub fn event(&mut self, e: &Event, cx: &mut AppCtx) {
         self.card.event(e, cx);
         self.share.event(e, cx);
@@ -270,6 +319,7 @@ impl CommentsPanel {
                     self.threads.push(c.clone().into());
                 }
             }
+            Translated { text, to, result } if to == lk_lang::code() => self.translated(text, result, cx),
             CommentsError { item_id, message } if *item_id == self.video_id => {
                 self.loading = false;
                 self.error.clone_from(message);
@@ -375,6 +425,18 @@ impl CommentsPanel {
             "say" => self.reply_input.text = arg.into(),
             "below" => self.input.text = arg.into(),
             "cancel" => self.stop_reply(),
+            "translate-comments" => {
+                let all = |(i, t): (usize, &Thread)| {
+                    std::iter::once((i, None)).chain((0..t.visible()).map(move |j| (i, Some(j)))).collect::<Vec<_>>()
+                };
+                let places: Vec<Place> = self.threads.iter().enumerate().take(6).flat_map(all).collect();
+                for at in places {
+                    if self.get(at).is_some_and(|c| lk_api::comment_translatable(c, lk_lang::code())) {
+                        self.translate(at, cx);
+                    }
+                }
+                return Some(6000);
+            }
             "more" => {
                 self.more_replies(first?, cx);
                 return Some(3500);
@@ -423,7 +485,7 @@ mod tests {
         assert_eq!(p.reply.as_ref().map(|r| (r.cid.as_str(), r.at())), Some(("a", "r2")));
         (p.sent, p.posting) = (p.reply.clone(), true);
         let mine = Comment { reply_id: "a".into(), ..comment("r3", 0, &[]) };
-        p.event(&Event::Api(lk_api::Event::CommentPosted { item_id: "1".into(), comment: mine }), &mut cx);
+        p.event(&Event::Api(lk_api::Event::CommentPosted { item_id: "1".into(), comment: mine.into() }), &mut cx);
         assert!(p.reply.is_none() && !p.posting && p.threads[0].expanded);
         assert_eq!((p.threads[0].c.replies, p.threads[0].replies[2].reply_to_cid.as_str()), (6, "r2"));
 
@@ -434,6 +496,32 @@ mod tests {
 
         p.event(&Event::Api(lk_api::Event::CommentDeleted { cid: "r1".into(), ok: true, error: String::new() }), &mut cx);
         assert_eq!((p.threads[0].replies.len(), p.threads[0].shown, p.threads[0].c.replies, p.total), (2, 0, 5, 2));
+    }
+
+    #[test]
+    fn se_traduce_y_se_vuelve_al_original() {
+        let ctx = egui::Context::default();
+        let mut cx = AppCtx::offline(&ctx);
+        let mut p = panel(&cx);
+        let mention = Mention { start: 3, end: 7, uid: "7".into(), ..Default::default() };
+        let c = Comment { text: "hi @ana".into(), lang: "en".into(), mentions: vec![mention], ..comment("a", 0, &["r"]) };
+        received(&mut p, vec![c], &mut cx);
+        p.translate((0, None), &cx);
+        assert!(p.translations["a"].shown && p.translations["a"].done.is_none());
+        let arrives = |text: &str, to: &str, result: &str| {
+            Event::Api(lk_api::Event::Translated { text: text.into(), to: to.into(), result: result.into() })
+        };
+        p.event(&arrives("hi @ana", "fr", "salut @ana"), &mut cx);
+        assert!(p.translations["a"].done.is_none());
+        p.event(&arrives("hi @ana", "es", "😀 hola @ana"), &mut cx);
+        let done = p.translations["a"].done.as_ref().unwrap();
+        assert_eq!((done.text.as_str(), done.mentions[0].start, done.mentions[0].end), ("😀 hola @ana", 8, 12));
+        p.translate((0, None), &cx);
+        assert!(!p.translations["a"].shown && p.threads[0].c.text == "hi @ana");
+        p.threads[0].replies[0].text = "bye".into();
+        p.translate((0, Some(0)), &cx);
+        p.event(&arrives("bye", "es", ""), &mut cx);
+        assert!(!p.translations.contains_key("r") && p.translations.contains_key("a"));
     }
 
     #[test]
@@ -466,13 +554,13 @@ mod tests {
         p.publish("hola", &[], None, &cx);
         p.follow(&Item { id: "2".into(), ..Default::default() }, &cx);
         assert!(!p.posting && p.input.text == "hola");
-        p.event(&Event::Api(lk_api::Event::CommentPosted { item_id: "1".into(), comment: comment("x", 0, &[]) }), &mut cx);
+        p.event(&Event::Api(lk_api::Event::CommentPosted { item_id: "1".into(), comment: comment("x", 0, &[]).into() }), &mut cx);
         assert!(p.input.text.is_empty() && p.threads.is_empty());
         p.input.text = "uno".into();
         p.publish("uno", &[], None, &cx);
         p.follow(&Item { id: "3".into(), ..Default::default() }, &cx);
         p.input.text = "dos".into();
-        p.event(&Event::Api(lk_api::Event::CommentPosted { item_id: "2".into(), comment: comment("y", 0, &[]) }), &mut cx);
+        p.event(&Event::Api(lk_api::Event::CommentPosted { item_id: "2".into(), comment: comment("y", 0, &[]).into() }), &mut cx);
         assert_eq!(p.input.text, "dos");
     }
 }

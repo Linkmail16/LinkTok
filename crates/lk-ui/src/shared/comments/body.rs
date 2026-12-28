@@ -16,6 +16,7 @@ pub(super) enum Act {
     Like,
     Reply,
     Share,
+    Translate,
     Delete,
     Post(Submitted),
 }
@@ -25,6 +26,12 @@ pub(super) struct ReplyBox<'a> {
     pub hint: String,
     pub busy: bool,
     pub reveal: bool,
+}
+
+pub(super) enum Translated<'a> {
+    Offered,
+    Waiting,
+    Shown(&'a Comment),
 }
 
 pub(super) struct Body<'a> {
@@ -37,6 +44,7 @@ pub(super) struct Body<'a> {
     pub focused: bool,
     pub confirm: bool,
     pub creator: &'a str,
+    pub translation: Option<Translated<'a>>,
     pub reply_box: Option<ReplyBox<'a>>,
 }
 
@@ -94,6 +102,7 @@ impl Body<'_> {
         let w = origin.x + width - x;
         let mut y = y0 + self.name(ui, pos2(x, y0), w, cx) + 4.0;
         if !c.text.is_empty() {
+            let c = if let Some(Translated::Shown(c)) = self.translation { c } else { c };
             let line = if c.mentions.is_empty() { 1.0 } else { 1.2 };
             let out = MentionText::comment(c).line_height(line).text().show_in(ui, self.id.with("texto"), pos2(x, y), w);
             y = out.response.rect.bottom() + 4.0;
@@ -103,6 +112,16 @@ impl Body<'_> {
                 let name = m.map(String::from_utf16_lossy).unwrap_or_default();
                 card.open(uid, "", name.trim_start_matches('@'), "", cx);
             }
+        }
+        if let Some(state) = &self.translation {
+            let label = if matches!(state, Translated::Shown(_)) { tr!("Ver original") } else { tr!("Ver traducción") };
+            let (r, m) = tap(ui, self.id.with("traducir"), pos2(x, y + 9.0), label, 12.0, [t.text_dim, t.text], w - 24.0);
+            if matches!(state, Translated::Waiting) {
+                Spinner::new().size(12.0).stroke(1.6).paint(&p, pos2(r.right() + 14.0, r.center().y));
+            } else if m.clicked() {
+                act = Some(Act::Translate);
+            }
+            y += 22.0;
         }
         if !c.sticker.is_empty() {
             y += self.sticker(ui, pos2(x, y), cx) + 4.0;

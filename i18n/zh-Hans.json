@@ -1151,5 +1151,6 @@
  "Cuentas guardadas": "已保存的账号",
  "Solo llegan mensajes y avisos de la cuenta abierta.": "只会收到当前打开账号的消息和通知。",
  "No se pudo abrir esa cuenta. Inicia sesión en ella otra vez.": "无法打开该账号，请重新登录。",
- "No se pudo guardar la cuenta abierta": "无法保存当前打开的账号"
+ "No se pudo guardar la cuenta abierta": "无法保存当前打开的账号",
+ "No se pudo traducir": "无法翻译"
 }

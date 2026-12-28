@@ -70,7 +70,7 @@ impl Api {
         }
         self.run(move |api| async move {
             api.emit(match api.sec_post("/api/comment/publish/", &q, &video_page(&item_id)).await {
-                Ok(o) => Event::CommentPosted { item_id, comment: parse_comment(o.at("comment")) },
+                Ok(o) => Event::CommentPosted { item_id, comment: parse_comment(o.at("comment")).into() },
                 Err((_, message)) => Event::CommentPostError { item_id, message },
             });
         });

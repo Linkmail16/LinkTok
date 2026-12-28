@@ -1180,5 +1180,6 @@
  "Cuentas guardadas": "Mga naka-save na account",
  "Solo llegan mensajes y avisos de la cuenta abierta.": "Mga mensahe at abiso lang ng nakabukas na account ang dumarating.",
  "No se pudo abrir esa cuenta. Inicia sesión en ella otra vez.": "Hindi mabuksan ang account na iyon. Mag-log in ulit dito.",
- "No se pudo guardar la cuenta abierta": "Hindi ma-save ang nakabukas na account"
+ "No se pudo guardar la cuenta abierta": "Hindi ma-save ang nakabukas na account",
+ "No se pudo traducir": "Hindi maisalin"
 }

@@ -1296,5 +1296,6 @@
  "Cuentas guardadas": "الحسابات المحفوظة",
  "Solo llegan mensajes y avisos de la cuenta abierta.": "تصلك الرسائل والإشعارات للحساب المفتوح فقط.",
  "No se pudo abrir esa cuenta. Inicia sesión en ella otra vez.": "تعذّر فتح هذا الحساب. سجّل الدخول إليه مرة أخرى.",
- "No se pudo guardar la cuenta abierta": "تعذّر حفظ الحساب المفتوح"
+ "No se pudo guardar la cuenta abierta": "تعذّر حفظ الحساب المفتوح",
+ "No se pudo traducir": "تعذّرت الترجمة"
 }

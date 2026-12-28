@@ -42,7 +42,7 @@ pub enum Event {
     CommentsReceived { item_id: String, comments: Vec<Comment>, next_cursor: i32, has_more: bool },
     CommentHistoryReceived { request: i32, items: Vec<HistoryComment>, offset: i32, more: bool, error: String },
     CommentsError { item_id: String, message: String },
-    CommentPosted { item_id: String, comment: Comment },
+    CommentPosted { item_id: String, comment: Box<Comment> },
     CommentPostError { item_id: String, message: String },
     MentionCandidatesReceived(Vec<User>),
     CommentLikeResult { cid: String, liked: bool, ok: bool, error: String },

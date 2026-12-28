@@ -1180,5 +1180,6 @@
  "Cuentas guardadas": "Kayıtlı hesaplar",
  "Solo llegan mensajes y avisos de la cuenta abierta.": "Yalnızca açık olan hesabın mesajları ve bildirimleri gelir.",
  "No se pudo abrir esa cuenta. Inicia sesión en ella otra vez.": "Bu hesap açılamadı. Yeniden giriş yap.",
- "No se pudo guardar la cuenta abierta": "Açık olan hesap kaydedilemedi"
+ "No se pudo guardar la cuenta abierta": "Açık olan hesap kaydedilemedi",
+ "No se pudo traducir": "Çevrilemedi"
 }

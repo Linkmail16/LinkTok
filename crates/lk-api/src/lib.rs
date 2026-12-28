@@ -34,7 +34,7 @@ pub use feed_model::FeedModel;
 pub use parse::{parse_comment, parse_item, parse_notice, parse_search_user, parse_user_info, parse_vtt};
 pub use prefs::{PrefValue, Prefs};
 pub use storage::Storage;
-pub use translate::{speaks, translatable};
+pub use translate::{comment_translatable, speaks, translatable};
 
 use crossbeam_channel::Sender;
 use feed::ListCursor;

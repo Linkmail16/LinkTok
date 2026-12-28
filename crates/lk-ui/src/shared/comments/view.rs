@@ -1,5 +1,5 @@
-use super::body::{Act, Body, ReplyBox};
-use super::{CommentsPanel, Place, Thread};
+use super::body::{Act, Body, ReplyBox, Translated};
+use super::{CommentsPanel, Place, Thread, Translation};
 use crate::app::AppCtx;
 use crate::components::{Avatar, CommentInput, IconButton, List, LkButton, Spinner, Submitted, touch};
 use crate::icons::Icon;
@@ -11,6 +11,7 @@ use crate::text::{self, Bold, Regular, SemiBold};
 use crate::theme::theme;
 use egui::{Align2, Id, Rect, Sense, Stroke, Ui, UiBuilder, Widget, pos2, vec2};
 use lk_lang::tr;
+use std::collections::HashMap;
 use std::time::{Duration, Instant};
 
 const LIST: &str = "comentarios";
@@ -32,6 +33,7 @@ struct Rows<'a> {
     busy: bool,
     reveal: bool,
     deleting: &'a str,
+    translations: &'a HashMap<String, Translation>,
     input: &'a mut CommentInput,
     card: &'a mut UserCard,
     seen: Vec<(String, bool)>,
@@ -53,6 +55,12 @@ impl Rows<'_> {
             reveal: self.reveal,
         });
         let reply = at.1.is_some();
+        let translation =
+            (!c.id.is_empty() && lk_api::comment_translatable(c, lk_lang::code())).then(|| match self.translations.get(&c.id) {
+                Some(Translation { shown: true, done: None }) => Translated::Waiting,
+                Some(Translation { shown: true, done: Some(done) }) => Translated::Shown(done),
+                _ => Translated::Offered,
+            });
         let body = Body {
             c,
             id,
@@ -63,6 +71,7 @@ impl Rows<'_> {
             focused: !c.id.is_empty() && c.id == self.first,
             confirm: !c.id.is_empty() && c.id == self.deleting,
             creator: self.creator,
+            translation,
             reply_box,
         };
         let mut child = ui.new_child(UiBuilder::new().scope_id(id).max_rect(rect));
@@ -216,6 +225,7 @@ impl CommentsPanel {
             busy: self.posting && self.sent.is_some(),
             reveal: self.reveal,
             deleting: self.deleting.as_ref().map_or("", |d| &d.0),
+            translations: &self.translations,
             input: &mut self.reply_input,
             card: &mut self.card,
             seen: Vec::new(),
@@ -274,6 +284,7 @@ impl CommentsPanel {
         match act {
             Act::Like => self.like(at, cx),
             Act::Reply => self.start_reply(at),
+            Act::Translate => self.translate(at, cx),
             Act::Share => {
                 let link = format!("https://www.tiktok.com/@_/video/{}", self.video_id);
                 self.share.open(tr!("Enviar comentario"), &link, Share::Comment { video_id: self.video_id.clone(), comment_id: cid }, cx);

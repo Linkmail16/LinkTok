@@ -1180,5 +1180,6 @@
  "Cuentas guardadas": "Opgeslagen accounts",
  "Solo llegan mensajes y avisos de la cuenta abierta.": "Je krijgt alleen berichten en meldingen van het geopende account.",
  "No se pudo abrir esa cuenta. Inicia sesión en ella otra vez.": "Dat account kon niet worden geopend. Log er opnieuw in.",
- "No se pudo guardar la cuenta abierta": "Het geopende account kon niet worden opgeslagen"
+ "No se pudo guardar la cuenta abierta": "Het geopende account kon niet worden opgeslagen",
+ "No se pudo traducir": "Vertalen is mislukt"
 }

@@ -1151,5 +1151,6 @@
  "Cuentas guardadas": "已儲存的帳號",
  "Solo llegan mensajes y avisos de la cuenta abierta.": "只會收到目前開啟帳號的訊息和通知。",
  "No se pudo abrir esa cuenta. Inicia sesión en ella otra vez.": "無法開啟該帳號，請重新登入。",
- "No se pudo guardar la cuenta abierta": "無法儲存目前開啟的帳號"
+ "No se pudo guardar la cuenta abierta": "無法儲存目前開啟的帳號",
+ "No se pudo traducir": "無法翻譯"
 }

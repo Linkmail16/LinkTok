@@ -1180,5 +1180,6 @@
  "Cuentas guardadas": "Gespeicherte Konten",
  "Solo llegan mensajes y avisos de la cuenta abierta.": "Nachrichten und Mitteilungen kommen nur für das geöffnete Konto an.",
  "No se pudo abrir esa cuenta. Inicia sesión en ella otra vez.": "Dieses Konto konnte nicht geöffnet werden. Melde dich dort erneut an.",
- "No se pudo guardar la cuenta abierta": "Das geöffnete Konto konnte nicht gespeichert werden"
+ "No se pudo guardar la cuenta abierta": "Das geöffnete Konto konnte nicht gespeichert werden",
+ "No se pudo traducir": "Übersetzen fehlgeschlagen"
 }

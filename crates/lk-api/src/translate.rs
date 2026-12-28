@@ -1,6 +1,6 @@
 use crate::json::Json;
 use crate::{Api, Event};
-use lk_model::Item;
+use lk_model::{Comment, Item};
 use regex::Regex;
 use serde_json::Value;
 use std::collections::HashMap;
@@ -41,6 +41,10 @@ pub fn translatable(item: &Item, to: &str) -> bool {
         return false;
     }
     v.translatable && speaks(&item.desc) || !v.texts.is_empty() && (v.translatable || !known)
+}
+
+pub fn comment_translatable(c: &Comment, to: &str) -> bool {
+    !c.lang.is_empty() && c.lang != "un" && !same_language(&c.lang, to) && speaks(&c.text)
 }
 
 fn split_tags(text: &str) -> (&str, &str) {
@@ -158,6 +162,15 @@ mod tests {
         assert!(!translatable(&item("#fyp", "en", true, &[]), "es") && !translatable(&item("nada", "un", false, &[]), "es"));
         assert!(translatable(&item("", "un", false, &["hello"]), "es"));
         assert!(!translatable(&item("", "fy", false, &["hello"]), "es"));
+    }
+
+    #[test]
+    fn que_comentarios_se_ofrecen() {
+        let c = |text: &str, lang: &str| Comment { text: text.into(), lang: lang.into(), ..Default::default() };
+        assert!(comment_translatable(&c("so cute", "en"), "tr") && comment_translatable(&c("天氣", "zh-Hant"), "zh-Hans"));
+        assert!(!comment_translatable(&c("so cute", "en"), "en") && !comment_translatable(&c("que dia", "pt"), "pt-BR"));
+        assert!(!comment_translatable(&c("jsjs", "un"), "es") && !comment_translatable(&c("hola", ""), "en"));
+        assert!(!comment_translatable(&c("@ana 😂", "en"), "es"));
     }
 
     #[test]

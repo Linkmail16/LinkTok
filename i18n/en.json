@@ -1180,5 +1180,6 @@
  "Cuentas guardadas": "Saved accounts",
  "Solo llegan mensajes y avisos de la cuenta abierta.": "You only get messages and notifications for the account that is open.",
  "No se pudo abrir esa cuenta. Inicia sesión en ella otra vez.": "Couldn't open that account. Sign in to it again.",
- "No se pudo guardar la cuenta abierta": "Couldn't save the account that is open"
+ "No se pudo guardar la cuenta abierta": "Couldn't save the account that is open",
+ "No se pudo traducir": "Couldn't translate"
 }

@@ -387,6 +387,7 @@ pub fn parse_comment(c: &Value) -> Comment {
         image_full: media.image_full,
         media_w: media.w,
         media_h: media.h,
+        lang: c.text("comment_language"),
     }
 }
 
@@ -600,6 +601,78 @@ pub(crate) fn parse_history_item(a: &Value, at: &Value) -> Option<Item> {
         extra: json!({ "viewed_at": at }),
         ..Default::default()
     })
+}
+
+pub(crate) fn parse_app_item(a: &Value) -> Option<Item> {
+    if a.flag("is_ads") {
+        return None;
+    }
+    let mut item = parse_history_item(a, &Value::Null)?;
+    let (video, music) = (a.at("video"), a.at("music"));
+    let post = a.at("image_post_info");
+    if item.video.kind == VideoKind::Images {
+        let photos = post.list("images").iter().map(|i| i.at("display_image"));
+        item.video.images = photos.clone().map(pick_image).filter(|u| !u.is_empty()).collect();
+        if item.video.images.is_empty() {
+            return None;
+        }
+        (item.video.width, item.video.height) = photos.clone().next().map_or((0, 0), |i| (size(i, "width"), size(i, "height")));
+        item.video.title = post.text("title");
+        item.video.play_url = first(music.at("play_url"));
+        item.video.duration = size(music, "duration");
+    } else {
+        let url = |addr: &Value| {
+            let list = || addr.list("url_list").iter().filter_map(Value::as_str);
+            list().find(|u| u.contains("/aweme/v1/play/")).or_else(|| list().next()).unwrap_or_default().to_owned()
+        };
+        let qualities: Vec<Value> = video
+            .list("bit_rate")
+            .iter()
+            .filter(|b| b.int("is_bytevc1") < 2)
+            .map(|b| {
+                let addr = b.at("play_addr");
+                let codec = if b.int("is_h265") == 1 || b.int("is_bytevc1") == 1 { "h265_hvc1" } else { "h264" };
+                json!({ "CodecType": codec, "Bitrate": b.int("bit_rate"), "Format": b.str_or("format", ""), "PlayAddr": {
+                    "UrlList": [url(addr)], "Width": addr.int("width"), "Height": addr.int("height"), "UrlKey": addr.str_or("url_key", ""),
+                } })
+            })
+            .collect();
+        item.video.qualities = parse_qualities(&qualities);
+        item.video.play_url = ["play_addr_h264", "play_addr"].iter().map(|k| url(video.at(k))).find(|u| !u.is_empty())?;
+        item.video.dynamic_cover = first(video.at("dynamic_cover"));
+        (item.video.width, item.video.height) = (size(video, "width"), size(video, "height"));
+        item.video.captions = video
+            .at("cla_info")
+            .list("caption_infos")
+            .iter()
+            .filter(|c| !c.str_or("url", "").is_empty())
+            .map(|c| Caption {
+                lang: c.text("lang"),
+                code: c.text("language_code"),
+                url: c.text("url"),
+                auto: c.flag("is_auto_generated"),
+                original: c.flag("is_original_caption"),
+            })
+            .collect();
+    }
+    item.time = a.any_num("create_time");
+    item.video.lang = a.text("desc_language");
+    item.video.translatable = a.flag("is_description_translatable");
+    let author = a.at("author");
+    item.author.relation = author.int("follow_status");
+    item.author.verified = !author.str_or("custom_verify", "").is_empty();
+    item.music = Music {
+        id: music.text("id_str"),
+        title: music.text("title"),
+        author: music.text("author"),
+        cover: pick_image(music.at("cover_thumb")),
+        cover_large: pick_image(music.at("cover_medium")),
+        play_url: first(music.at("play_url")),
+        duration: size(music, "duration"),
+        ..Default::default()
+    };
+    item.extra = Value::Null;
+    Some(item)
 }
 
 fn in_ms(t: i64) -> i64 {
