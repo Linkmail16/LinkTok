@@ -1210,5 +1210,25 @@
  "Solo llegan mensajes y avisos de la cuenta abierta.": "הודעות והתראות מגיעות רק לחשבון הפתוח.",
  "No se pudo abrir esa cuenta. Inicia sesión en ella otra vez.": "לא ניתן לפתוח את החשבון הזה. צריך להתחבר אליו מחדש.",
  "No se pudo guardar la cuenta abierta": "לא ניתן לשמור את החשבון הפתוח",
- "No se pudo traducir": "לא ניתן לתרגם"
+ "No se pudo traducir": "לא ניתן לתרגם",
+ "Seleccionar": "בחירה",
+ "%n seleccionado(s)": [
+  "אחד נבחר",
+  "2 נבחרו",
+  "%n נבחרו"
+ ],
+ "Seleccionar todos": "בחירת הכול",
+ "¿Eliminar %n chat(s)? Se borran solo para ti.": [
+  "למחוק צ׳אט אחד? הוא יימחק רק אצלך.",
+  "למחוק 2 צ׳אטים? הם יימחקו רק אצלך.",
+  "למחוק %n צ׳אטים? הם יימחקו רק אצלך."
+ ],
+ "¿Salir de %n grupo(s)? Para volver tendrán que añadirte.": [
+  "לצאת מקבוצה אחת? כדי לחזור יצטרכו להוסיף אותך.",
+  "לצאת מ־2 קבוצות? כדי לחזור יצטרכו להוסיף אותך.",
+  "לצאת מ־%n קבוצות? כדי לחזור יצטרכו להוסיף אותך."
+ ],
+ "En alguno eres el dueño: si quieres elegir quién se queda con el grupo, pásaselo antes.": "לפחות אחת מהן בבעלותך: כדי לבחור מי יקבל את הקבוצה, יש להעביר אותה קודם.",
+ "No se pudo con %1 de %2": "הפעולה נכשלה ב־%1 מתוך %2",
+ "Salir de los grupos": "יציאה מהקבוצות"
 }

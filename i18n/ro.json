@@ -1210,5 +1210,25 @@
  "Solo llegan mensajes y avisos de la cuenta abierta.": "Primești mesaje și notificări doar pentru contul deschis.",
  "No se pudo abrir esa cuenta. Inicia sesión en ella otra vez.": "Contul nu a putut fi deschis. Conectează-te din nou la el.",
  "No se pudo guardar la cuenta abierta": "Contul deschis nu a putut fi salvat",
- "No se pudo traducir": "Nu s-a putut traduce"
+ "No se pudo traducir": "Nu s-a putut traduce",
+ "Seleccionar": "Selectează",
+ "%n seleccionado(s)": [
+  "%n selectat",
+  "%n selectate",
+  "%n selectate"
+ ],
+ "Seleccionar todos": "Selectează tot",
+ "¿Eliminar %n chat(s)? Se borran solo para ti.": [
+  "Ștergi %n chat? Se șterge doar pentru tine.",
+  "Ștergi %n chaturi? Se șterg doar pentru tine.",
+  "Ștergi %n de chaturi? Se șterg doar pentru tine."
+ ],
+ "¿Salir de %n grupo(s)? Para volver tendrán que añadirte.": [
+  "Părăsești %n grup? Ca să revii, va trebui să te adauge cineva.",
+  "Părăsești %n grupuri? Ca să revii, va trebui să te adauge cineva.",
+  "Părăsești %n de grupuri? Ca să revii, va trebui să te adauge cineva."
+ ],
+ "En alguno eres el dueño: si quieres elegir quién se queda con el grupo, pásaselo antes.": "Ești proprietarul a cel puțin unuia: dacă vrei să alegi cine preia grupul, predă-l mai întâi.",
+ "No se pudo con %1 de %2": "Nu a reușit pentru %1 din %2",
+ "Salir de los grupos": "Părăsește grupurile"
 }

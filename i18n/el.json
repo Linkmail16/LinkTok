@@ -1181,5 +1181,22 @@
  "Solo llegan mensajes y avisos de la cuenta abierta.": "Λαμβάνεις μηνύματα και ειδοποιήσεις μόνο για τον ανοιχτό λογαριασμό.",
  "No se pudo abrir esa cuenta. Inicia sesión en ella otra vez.": "Δεν ήταν δυνατό το άνοιγμα του λογαριασμού. Συνδέσου ξανά.",
  "No se pudo guardar la cuenta abierta": "Δεν ήταν δυνατή η αποθήκευση του ανοιχτού λογαριασμού",
- "No se pudo traducir": "Η μετάφραση απέτυχε"
+ "No se pudo traducir": "Η μετάφραση απέτυχε",
+ "Seleccionar": "Επιλογή",
+ "%n seleccionado(s)": [
+  "%n επιλεγμένη",
+  "%n επιλεγμένες"
+ ],
+ "Seleccionar todos": "Επιλογή όλων",
+ "¿Eliminar %n chat(s)? Se borran solo para ti.": [
+  "Διαγραφή %n συνομιλίας; Διαγράφεται μόνο για εσένα.",
+  "Διαγραφή %n συνομιλιών; Διαγράφονται μόνο για εσένα."
+ ],
+ "¿Salir de %n grupo(s)? Para volver tendrán que añadirte.": [
+  "Αποχώρηση από %n ομάδα; Για να επιστρέψεις, πρέπει να σε προσθέσει κάποιος.",
+  "Αποχώρηση από %n ομάδες; Για να επιστρέψεις, πρέπει να σε προσθέσει κάποιος."
+ ],
+ "En alguno eres el dueño: si quieres elegir quién se queda con el grupo, pásaselo antes.": "Σου ανήκει τουλάχιστον μία: αν θέλεις να διαλέξεις ποιος θα πάρει την ομάδα, μεταβίβασέ την πρώτα.",
+ "No se pudo con %1 de %2": "Απέτυχε για %1 από %2",
+ "Salir de los grupos": "Αποχώρηση από τις ομάδες"
 }

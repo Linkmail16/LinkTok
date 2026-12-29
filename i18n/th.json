@@ -1152,5 +1152,19 @@
  "Solo llegan mensajes y avisos de la cuenta abierta.": "ข้อความและการแจ้งเตือนจะเข้ามาเฉพาะบัญชีที่เปิดอยู่",
  "No se pudo abrir esa cuenta. Inicia sesión en ella otra vez.": "เปิดบัญชีนั้นไม่ได้ โปรดเข้าสู่ระบบอีกครั้ง",
  "No se pudo guardar la cuenta abierta": "บันทึกบัญชีที่เปิดอยู่ไม่ได้",
- "No se pudo traducir": "แปลไม่ได้"
+ "No se pudo traducir": "แปลไม่ได้",
+ "Seleccionar": "เลือก",
+ "%n seleccionado(s)": [
+  "เลือกแล้ว %n รายการ"
+ ],
+ "Seleccionar todos": "เลือกทั้งหมด",
+ "¿Eliminar %n chat(s)? Se borran solo para ti.": [
+  "ลบ %n แชทไหม ระบบจะลบเฉพาะฝั่งคุณ"
+ ],
+ "¿Salir de %n grupo(s)? Para volver tendrán que añadirte.": [
+  "ออกจาก %n กลุ่มไหม หากต้องการกลับมา ต้องมีคนเพิ่มคุณอีกครั้ง"
+ ],
+ "En alguno eres el dueño: si quieres elegir quién se queda con el grupo, pásaselo antes.": "คุณเป็นเจ้าของอย่างน้อยหนึ่งกลุ่ม หากต้องการเลือกคนที่จะดูแลต่อ ให้โอนกลุ่มก่อน",
+ "No se pudo con %1 de %2": "ไม่สำเร็จ %1 จาก %2",
+ "Salir de los grupos": "ออกจากกลุ่มที่เลือก"
 }

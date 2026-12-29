@@ -1152,5 +1152,19 @@
  "Solo llegan mensajes y avisos de la cuenta abierta.": "メッセージと通知は、開いているアカウントの分だけ届きます。",
  "No se pudo abrir esa cuenta. Inicia sesión en ella otra vez.": "そのアカウントを開けませんでした。もう一度ログインしてください。",
  "No se pudo guardar la cuenta abierta": "開いているアカウントを保存できませんでした",
- "No se pudo traducir": "翻訳できませんでした"
+ "No se pudo traducir": "翻訳できませんでした",
+ "Seleccionar": "選択",
+ "%n seleccionado(s)": [
+  "%n件を選択中"
+ ],
+ "Seleccionar todos": "すべて選択",
+ "¿Eliminar %n chat(s)? Se borran solo para ti.": [
+  "%n件のチャットを削除しますか？削除されるのは自分の側だけです。"
+ ],
+ "¿Salir de %n grupo(s)? Para volver tendrán que añadirte.": [
+  "%n件のグループから退出しますか？戻るには誰かに追加してもらう必要があります。"
+ ],
+ "En alguno eres el dueño: si quieres elegir quién se queda con el grupo, pásaselo antes.": "あなたがオーナーのグループが含まれています。引き継ぐ人を選びたい場合は、先に譲渡してください。",
+ "No se pudo con %1 de %2": "%2件中%1件で失敗しました",
+ "Salir de los grupos": "グループから退出"
 }

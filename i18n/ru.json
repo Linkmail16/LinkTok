@@ -1210,5 +1210,25 @@
  "Solo llegan mensajes y avisos de la cuenta abierta.": "Сообщения и уведомления приходят только для открытого аккаунта.",
  "No se pudo abrir esa cuenta. Inicia sesión en ella otra vez.": "Не удалось открыть этот аккаунт. Войдите в него ещё раз.",
  "No se pudo guardar la cuenta abierta": "Не удалось сохранить открытый аккаунт",
- "No se pudo traducir": "Не удалось перевести"
+ "No se pudo traducir": "Не удалось перевести",
+ "Seleccionar": "Выбрать",
+ "%n seleccionado(s)": [
+  "Выбран %n",
+  "Выбрано %n",
+  "Выбрано %n"
+ ],
+ "Seleccionar todos": "Выбрать все",
+ "¿Eliminar %n chat(s)? Se borran solo para ti.": [
+  "Удалить %n чат? Он удалится только у вас.",
+  "Удалить %n чата? Они удалятся только у вас.",
+  "Удалить %n чатов? Они удалятся только у вас."
+ ],
+ "¿Salir de %n grupo(s)? Para volver tendrán que añadirte.": [
+  "Выйти из %n группы? Чтобы вернуться, вас должны будут добавить.",
+  "Выйти из %n групп? Чтобы вернуться, вас должны будут добавить.",
+  "Выйти из %n групп? Чтобы вернуться, вас должны будут добавить."
+ ],
+ "En alguno eres el dueño: si quieres elegir quién se queda con el grupo, pásaselo antes.": "Хотя бы одна из них принадлежит вам: если хотите выбрать, кому достанется группа, сначала передайте её.",
+ "No se pudo con %1 de %2": "Не удалось: %1 из %2",
+ "Salir de los grupos": "Выйти из групп"
 }

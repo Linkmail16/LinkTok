@@ -466,7 +466,7 @@ pub fn nuevo(m: &Pb, badge: u64) -> Value {
     llega(500, Pb::new().bytes(5, m).bytes(25, Pb::new().varint(4, badge)))
 }
 
-fn answer(status: i32, body: Pb, why: &str) -> Value {
+pub fn answer(status: i32, body: Pb, why: &str) -> Value {
     json!(["answer", status, b64(body), why])
 }
 

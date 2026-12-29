@@ -1210,5 +1210,25 @@
  "Solo llegan mensajes y avisos de la cuenta abierta.": "Zprávy a oznámení chodí jen pro otevřený účet.",
  "No se pudo abrir esa cuenta. Inicia sesión en ella otra vez.": "Tento účet se nepodařilo otevřít. Přihlaste se k němu znovu.",
  "No se pudo guardar la cuenta abierta": "Otevřený účet se nepodařilo uložit",
- "No se pudo traducir": "Nepodařilo se přeložit"
+ "No se pudo traducir": "Nepodařilo se přeložit",
+ "Seleccionar": "Vybrat",
+ "%n seleccionado(s)": [
+  "Vybrán %n",
+  "Vybrány %n",
+  "Vybráno %n"
+ ],
+ "Seleccionar todos": "Vybrat vše",
+ "¿Eliminar %n chat(s)? Se borran solo para ti.": [
+  "Smazat %n chat? Zmizí jen tobě.",
+  "Smazat %n chaty? Zmizí jen tobě.",
+  "Smazat %n chatů? Zmizí jen tobě."
+ ],
+ "¿Salir de %n grupo(s)? Para volver tendrán que añadirte.": [
+  "Opustit %n skupinu? K návratu tě bude muset někdo přidat.",
+  "Opustit %n skupiny? K návratu tě bude muset někdo přidat.",
+  "Opustit %n skupin? K návratu tě bude muset někdo přidat."
+ ],
+ "En alguno eres el dueño: si quieres elegir quién se queda con el grupo, pásaselo antes.": "Aspoň jednu z nich vlastníš: pokud chceš vybrat nástupce, nejdřív skupinu předej.",
+ "No se pudo con %1 de %2": "Nepodařilo se u %1 z %2",
+ "Salir de los grupos": "Opustit skupiny"
 }

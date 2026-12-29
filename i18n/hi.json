@@ -1181,5 +1181,22 @@
  "Solo llegan mensajes y avisos de la cuenta abierta.": "मैसेज और सूचनाएँ सिर्फ़ खुले अकाउंट की आती हैं।",
  "No se pudo abrir esa cuenta. Inicia sesión en ella otra vez.": "वह अकाउंट नहीं खुला। उसमें फिर से लॉग इन करें।",
  "No se pudo guardar la cuenta abierta": "खुला अकाउंट सेव नहीं हुआ",
- "No se pudo traducir": "अनुवाद नहीं हो सका"
+ "No se pudo traducir": "अनुवाद नहीं हो सका",
+ "Seleccionar": "चुनें",
+ "%n seleccionado(s)": [
+  "%n चुना गया",
+  "%n चुने गए"
+ ],
+ "Seleccionar todos": "सभी चुनें",
+ "¿Eliminar %n chat(s)? Se borran solo para ti.": [
+  "%n चैट हटाएँ? यह सिर्फ़ आपके लिए हटेगी।",
+  "%n चैट हटाएँ? ये सिर्फ़ आपके लिए हटेंगी।"
+ ],
+ "¿Salir de %n grupo(s)? Para volver tendrán que añadirte.": [
+  "%n ग्रुप छोड़ें? वापस आने के लिए किसी को आपको जोड़ना होगा।",
+  "%n ग्रुप छोड़ें? वापस आने के लिए किसी को आपको जोड़ना होगा।"
+ ],
+ "En alguno eres el dueño: si quieres elegir quién se queda con el grupo, pásaselo antes.": "इनमें से कम से कम एक के मालिक आप हैं: अगर तय करना चाहते हैं कि ग्रुप किसे मिले, तो पहले उन्हें सौंप दें।",
+ "No se pudo con %1 de %2": "%2 में से %1 में नहीं हो सका",
+ "Salir de los grupos": "ग्रुप छोड़ें"
 }

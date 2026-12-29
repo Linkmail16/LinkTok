@@ -163,6 +163,11 @@ impl Conv {
         Role::from_code(self.roles.get(uid).copied().unwrap_or(0))
     }
 
+    pub fn left(&self, own: &str) -> bool {
+        let n = self.member_uids.len();
+        self.kind != 1 && n > 0 && n as i32 >= self.members && !self.member_uids.iter().any(|u| u == own)
+    }
+
     pub fn apply(&mut self, cf: &Fields, inbox: i32, own: &str) {
         self.id = cf.str(1);
         self.short_id = cf.varint(2);
@@ -260,4 +265,23 @@ pub(crate) fn apply_status(streaks: &mut HashMap<String, Streak>, f: &Fields) ->
         };
     }
     true
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn ya_no_estoy_en_el_grupo() {
+        let group = |uids: &[&str], members| Conv {
+            kind: 2,
+            members,
+            member_uids: uids.iter().map(|u| u.to_string()).collect(),
+            ..Default::default()
+        };
+        assert!(group(&["2", "3"], 2).left("1"));
+        assert!(!group(&["1", "2"], 2).left("1"));
+        assert!(!group(&[], 0).left("1") && !group(&["2", "3"], 40).left("1"));
+        assert!(!Conv { kind: 1, ..group(&["2"], 1) }.left("1"));
+    }
 }

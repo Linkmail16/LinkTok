@@ -683,3 +683,52 @@ fn lo_que_se_manda_queda_en_recientes() {
     }
     assert_eq!((recent().len(), recent()[0].as_str()), (24, "129"));
 }
+
+#[test]
+fn salir_de_un_grupo_donde_ya_no_estoy() {
+    use lk_dm::pb::Pb;
+    let info = |list: Pb| datos::rule("/v2/conversation/get_info_list", datos::im(610, list));
+    let people = [2u64, 3].iter().fold(Pb::new(), |b, u| b.bytes(1, Pb::new().varint(1, 2000 + u)));
+    let without_me = Pb::new().str(1, datos::G).varint(2, 7700).varint(3, 2).bytes(6, people).varint(7, 2);
+    let cases = [
+        ("me sacaron", Some(info(Pb::new().bytes(1, without_me))), true),
+        ("ya no me lo da", Some(info(Pb::new())), true),
+        ("sigo dentro", Some(info(Pb::new().bytes(1, datos::grupo("Barrio", true)))), false),
+        ("no se sabe", None, false),
+    ];
+    for (name, rule, gone) in cases {
+        let (mut p, _temp) = play();
+        *p.net.rules.lock() = datos::pasos().into_iter().take(3).flat_map(|s| s["http"].as_array().unwrap().clone()).collect();
+        p.account.listeners.lock().iter().for_each(|l| l(AccountEvent::Me(p.account.me.clone())));
+        let wait = |p: &mut Play, ok: &dyn Fn(&Play) -> bool| {
+            let end = std::time::Instant::now() + Duration::from_secs(30);
+            while !ok(p) {
+                assert!(std::time::Instant::now() < end, "{name}: no llegó");
+                sleep(30);
+                p.drain();
+            }
+        };
+        wait(&mut p, &|p| p.dm.connected() && p.dm.conversation(datos::G).is_some());
+        sleep(500);
+        p.drain();
+        p.frames.clear();
+        p.net.rules.lock().extend(rule);
+        p.dm.leave_group(datos::G);
+        wait(&mut p, &|p| !p.frames.is_empty());
+        p.act(&datos::answer(1, Pb::new(), "not a member"));
+        if gone {
+            wait(&mut p, &|p| p.frames.len() == 2);
+            p.act(&datos::answer(0, Pb::new(), ""));
+        }
+        let left = |p: &Play| {
+            p.got.iter().find_map(|e| match e {
+                Event::GroupActionResult { action: "leave", ok, error, .. } => Some((*ok, error.clone())),
+                _ => None,
+            })
+        };
+        wait(&mut p, &|p| left(p).is_some());
+        let error = if gone { "" } else { "not a member" };
+        assert_eq!(left(&p), Some((gone, error.to_string())), "{name}");
+        assert_eq!(p.dm.conversation(datos::G).is_none(), gone, "{name}");
+    }
+}

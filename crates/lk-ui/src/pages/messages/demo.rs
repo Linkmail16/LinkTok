@@ -93,6 +93,15 @@ impl Messages {
                 return Some(4000);
             }
             "newmenu" => self.list.new_menu.open(&cx.ctx),
+            "mark" => {
+                for id in arg.split(',') {
+                    if self.marked.is_on() {
+                        self.marked.tap(id, false, self.list.all());
+                    } else {
+                        self.marked.start(id, self.list.all());
+                    }
+                }
+            }
             "chatmenu" => {
                 let id = self.conv_id.clone();
                 self.open_chat_menu(&id, Ok(Rect::from_min_size(pos2(400.0, 160.0), vec2(30.0, 30.0))), cx);

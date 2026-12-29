@@ -1181,5 +1181,22 @@
  "Solo llegan mensajes y avisos de la cuenta abierta.": "Mga mensahe at abiso lang ng nakabukas na account ang dumarating.",
  "No se pudo abrir esa cuenta. Inicia sesión en ella otra vez.": "Hindi mabuksan ang account na iyon. Mag-log in ulit dito.",
  "No se pudo guardar la cuenta abierta": "Hindi ma-save ang nakabukas na account",
- "No se pudo traducir": "Hindi maisalin"
+ "No se pudo traducir": "Hindi maisalin",
+ "Seleccionar": "Pumili",
+ "%n seleccionado(s)": [
+  "%n napili",
+  "%n napili"
+ ],
+ "Seleccionar todos": "Piliin lahat",
+ "¿Eliminar %n chat(s)? Se borran solo para ti.": [
+  "Burahin ang %n chat? Sa iyo lang ito mabubura.",
+  "Burahin ang %n chat? Sa iyo lang mabubura ang mga ito."
+ ],
+ "¿Salir de %n grupo(s)? Para volver tendrán que añadirte.": [
+  "Umalis sa %n grupo? Kailangang may magdagdag sa iyo para makabalik.",
+  "Umalis sa %n grupo? Kailangang may magdagdag sa iyo para makabalik."
+ ],
+ "En alguno eres el dueño: si quieres elegir quién se queda con el grupo, pásaselo antes.": "Ikaw ang may-ari ng kahit isa sa mga ito: kung gusto mong piliin kung kanino mapupunta ang grupo, ilipat muna ito.",
+ "No se pudo con %1 de %2": "Hindi nagawa sa %1 sa %2",
+ "Salir de los grupos": "Umalis sa mga grupo"
 }

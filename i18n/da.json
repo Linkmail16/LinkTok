@@ -1181,5 +1181,22 @@
  "Solo llegan mensajes y avisos de la cuenta abierta.": "Du får kun beskeder og notifikationer for den konto, der er åben.",
  "No se pudo abrir esa cuenta. Inicia sesión en ella otra vez.": "Kontoen kunne ikke åbnes. Log ind på den igen.",
  "No se pudo guardar la cuenta abierta": "Den åbne konto kunne ikke gemmes",
- "No se pudo traducir": "Kunne ikke oversætte"
+ "No se pudo traducir": "Kunne ikke oversætte",
+ "Seleccionar": "Vælg",
+ "%n seleccionado(s)": [
+  "%n valgt",
+  "%n valgt"
+ ],
+ "Seleccionar todos": "Vælg alle",
+ "¿Eliminar %n chat(s)? Se borran solo para ti.": [
+  "Slet %n chat? Den slettes kun for dig.",
+  "Slet %n chats? De slettes kun for dig."
+ ],
+ "¿Salir de %n grupo(s)? Para volver tendrán que añadirte.": [
+  "Forlad %n gruppe? Nogen skal tilføje dig, før du kan vende tilbage.",
+  "Forlad %n grupper? Nogen skal tilføje dig, før du kan vende tilbage."
+ ],
+ "En alguno eres el dueño: si quieres elegir quién se queda con el grupo, pásaselo antes.": "Du ejer mindst én af dem: Hvis du vil vælge, hvem der overtager gruppen, så overdrag den først.",
+ "No se pudo con %1 de %2": "Mislykkedes for %1 af %2",
+ "Salir de los grupos": "Forlad grupperne"
 }

@@ -175,7 +175,10 @@ impl Messages {
             }
             E::ChatFailed { error } => cx.toast(error, "alert"),
             E::ChatGone { conv_id } if here(conv_id) => self.close(cx),
-            E::GroupActionResult { action, ok, error, .. } => self.group_result(action, *ok, error, cx),
+            E::GroupActionResult { conv_id, action, ok, error } => match self.marked.result(conv_id, action, *ok, error) {
+                Some(said) => said.into_iter().for_each(|(s, icon)| cx.toast(s, icon)),
+                None => self.group_result(action, *ok, error, cx),
+            },
             E::TranslationReady { msg_id, text, error } => {
                 if !error.is_empty() {
                     cx.toast(tr!("No se pudo traducir: %1", error), "alert");
@@ -219,6 +222,9 @@ impl Messages {
                 _ => cx.toast(with_reason(tr!("No se pudo eliminar"), error), "alert"),
             },
             E::ChatActionResult { conv_id, action, ok, error } => {
+                if let Some(said) = self.marked.result(conv_id, action, *ok, error) {
+                    return said.into_iter().for_each(|(s, icon)| cx.toast(s, icon));
+                }
                 if !ok {
                     return cx.toast(if error.is_empty() { tr!("No se pudo hacer el cambio") } else { error }, "alert");
                 }

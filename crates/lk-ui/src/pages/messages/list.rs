@@ -1,6 +1,6 @@
 use super::kit::{self, MenuLook, menu_rows};
 use super::people::{Asked, Choice};
-use super::{Messages, when};
+use super::{Messages, many, when};
 use crate::app::AppCtx;
 use crate::components::{Avatar, IconButton, List, Popup, Side, Spinner, at, touch_as};
 use crate::icons::Icon;
@@ -29,13 +29,20 @@ impl ChatList {
         self.shown.is_empty()
     }
 
+    pub fn all(&self) -> &[Conversation] {
+        &self.shown
+    }
+
     pub fn find(&self, id: &str) -> Option<Conversation> {
         self.shown.iter().find(|c| c.id == id).cloned()
     }
 
-    pub fn sync(&mut self, cx: &AppCtx) {
+    pub fn sync(&mut self, marked: &mut many::Marked, cx: &AppCtx) {
         let dm = &cx.clients.dm;
         self.shown = if self.requests { dm.requests() } else { dm.conversations() };
+        if !self.requests {
+            marked.settle(&mut self.shown);
+        }
         let q = self.filter.trim().to_lowercase();
         if !q.is_empty() {
             self.shown.retain(|c| format!("{} {}", c.name, c.username).to_lowercase().contains(&q));
@@ -58,17 +65,29 @@ impl Messages {
             ui.painter().vline(full.right() - 0.5, full.y_range(), Stroke::new(1.0, t.border_soft));
         }
         let head = Rect::from_min_size(full.min, vec2(full.width(), 76.0));
-        self.list_head(ui, head, cx);
+        if self.marked.is_on() {
+            let shown = std::mem::take(&mut self.list.shown);
+            self.many_head(ui, head, &shown);
+            self.list.shown = shown;
+            if !self.marked.is_on() {
+                self.sync(cx);
+            }
+        } else {
+            self.list_head(ui, head, cx);
+        }
         let search = Rect::from_min_size(pos2(full.left() + 16.0, head.bottom()), vec2(full.width() - 32.0, 38.0));
         if self.list_search(ui, search) {
             self.sync(cx);
         }
 
         let area = Rect::from_min_max(pos2(full.left() + 8.0, search.bottom() + 8.0), pos2(full.right() - 8.0, full.bottom()));
+        let marking = self.marked.is_on();
+        let bar = Rect::from_min_max(pos2(full.left(), full.bottom() - many::BAR), pos2(full.right() - 1.0, full.bottom()));
+        let area = if marking { area.with_max_y(bar.top()) } else { area };
         let requests = cx.clients.dm.request_count();
         let extra = usize::from(self.list.requests || requests > 0);
         let chats = std::mem::take(&mut self.list.shown);
-        let (mut open, mut menu, mut see_requests) = (None, None, false);
+        let (mut open, mut menu, mut see_requests, mut marks) = (None, None, false, None);
         let menu_for = self.chat_menu.conv.as_ref().filter(|_| self.chat_menu.popup.is_open()).map(|c| c.id.clone());
         let name = if self.list.requests { "solicitudes" } else { "chats" };
         at(ui, area, |ui| {
@@ -86,8 +105,18 @@ impl Messages {
                     };
                     let c = &chats[i];
                     let (row, _) = ui.allocate_exact_size(vec2(ui.available_width(), 72.0), Sense::hover());
-                    match chat_row(ui, row, c, c.id == self.conv_id, menu_for.as_ref() == Some(&c.id), self.list.requests, cx) {
+                    match chat_row(
+                        ui,
+                        row,
+                        c,
+                        c.id == self.conv_id,
+                        menu_for.as_ref() == Some(&c.id),
+                        self.list.requests,
+                        marking.then(|| self.marked.has(&c.id)),
+                        cx,
+                    ) {
                         Some(Tap::Open) => open = Some(c.id.clone()),
+                        Some(Tap::Mark(range)) => marks = Some((c.id.clone(), range)),
                         Some(Tap::Menu(at)) => menu = Some((c.id.clone(), at)),
                         None => {}
                     }
@@ -95,7 +124,18 @@ impl Messages {
             );
         });
         let empty = chats.is_empty();
+        if let Some((id, range)) = marks {
+            if marking {
+                self.marked.tap(&id, range, &chats);
+            } else {
+                self.marked.start(&id, &chats);
+            }
+            ui.ctx().request_repaint();
+        }
         self.list.shown = chats;
+        if marking {
+            self.many_bar(ui, bar, cx);
+        }
         if empty {
             let q = !self.list.filter.trim().is_empty();
             if cx.clients.dm.loading() {
@@ -121,6 +161,7 @@ impl Messages {
             }
         }
         if see_requests {
+            self.marked.stop();
             self.list.requests = true;
             self.sync(cx);
         }
@@ -205,6 +246,7 @@ impl Messages {
 
 enum Tap {
     Open,
+    Mark(bool),
     Menu(Result<Rect, Pos2>),
 }
 
@@ -253,7 +295,17 @@ fn badge(p: &Painter, right: Pos2, n: i32, color: Color32) -> f32 {
     w
 }
 
-fn chat_row(ui: &mut Ui, r: Rect, c: &Conversation, selected: bool, menu_open: bool, requests: bool, cx: &AppCtx) -> Option<Tap> {
+#[allow(clippy::too_many_arguments)]
+fn chat_row(
+    ui: &mut Ui,
+    r: Rect,
+    c: &Conversation,
+    selected: bool,
+    menu_open: bool,
+    requests: bool,
+    marked: Option<bool>,
+    cx: &AppCtx,
+) -> Option<Tap> {
     let t = theme();
     let hit = touch_as(ui, r, "chat");
     hit.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, &c.name));
@@ -263,7 +315,7 @@ fn chat_row(ui: &mut Ui, r: Rect, c: &Conversation, selected: bool, menu_open: b
     p.rect_filled(
         r,
         12.0,
-        if selected {
+        if marked.unwrap_or(selected) {
             t.surface_hi
         } else if over {
             t.tint
@@ -273,7 +325,10 @@ fn chat_row(ui: &mut Ui, r: Rect, c: &Conversation, selected: bool, menu_open: b
     );
     Avatar::new(&c.avatar).size(52.0).paint(&p, pos2(r.left() + 38.0, cy), cx);
     let unread = c.unread > 0;
-    let has_menu = !requests && !c.request;
+    if let Some(on) = marked {
+        many::mark(&p, pos2(r.left() + 57.0, cy + 18.0), on, if on { t.surface_hi } else { t.surface });
+    }
+    let has_menu = !requests && !c.request && marked.is_none();
     let tools = has_menu && (over || menu_open);
 
     let time = when::short(c.last_time);
@@ -349,7 +404,9 @@ fn chat_row(ui: &mut Ui, r: Rect, c: &Conversation, selected: bool, menu_open: b
     if has_menu && hit.secondary_clicked() {
         return hit.interact_pointer_pos().map(|p| Tap::Menu(Err(p)));
     }
-    hit.clicked().then_some(Tap::Open)
+    let keys = ui.input(|i| i.modifiers);
+    let marks = marked.is_some() || (has_menu && keys.command);
+    hit.clicked().then_some(if marks { Tap::Mark(marked.is_some() && keys.shift) } else { Tap::Open })
 }
 
 pub const STREAK_SMALL: f32 = 14.0;

@@ -6791,5 +6791,53 @@
   "en": [
    "lk-ui/src/shared/comments.rs"
   ]
+ },
+ "Seleccionar": {
+  "plural": false,
+  "en": [
+   "lk-ui/src/pages/messages/mod.rs"
+  ]
+ },
+ "%n seleccionado(s)": {
+  "plural": true,
+  "en": [
+   "lk-ui/src/pages/messages/many.rs"
+  ]
+ },
+ "Seleccionar todos": {
+  "plural": false,
+  "en": [
+   "lk-ui/src/pages/messages/many.rs"
+  ]
+ },
+ "¿Eliminar %n chat(s)? Se borran solo para ti.": {
+  "plural": true,
+  "en": [
+   "lk-ui/src/pages/messages/many.rs"
+  ]
+ },
+ "¿Salir de %n grupo(s)? Para volver tendrán que añadirte.": {
+  "plural": true,
+  "en": [
+   "lk-ui/src/pages/messages/many.rs"
+  ]
+ },
+ "En alguno eres el dueño: si quieres elegir quién se queda con el grupo, pásaselo antes.": {
+  "plural": false,
+  "en": [
+   "lk-ui/src/pages/messages/many.rs"
+  ]
+ },
+ "No se pudo con %1 de %2": {
+  "plural": false,
+  "en": [
+   "lk-ui/src/pages/messages/many.rs"
+  ]
+ },
+ "Salir de los grupos": {
+  "plural": false,
+  "en": [
+   "lk-ui/src/pages/messages/many.rs"
+  ]
  }
 }

@@ -1181,5 +1181,22 @@
  "Solo llegan mensajes y avisos de la cuenta abierta.": "Nachrichten und Mitteilungen kommen nur für das geöffnete Konto an.",
  "No se pudo abrir esa cuenta. Inicia sesión en ella otra vez.": "Dieses Konto konnte nicht geöffnet werden. Melde dich dort erneut an.",
  "No se pudo guardar la cuenta abierta": "Das geöffnete Konto konnte nicht gespeichert werden",
- "No se pudo traducir": "Übersetzen fehlgeschlagen"
+ "No se pudo traducir": "Übersetzen fehlgeschlagen",
+ "Seleccionar": "Auswählen",
+ "%n seleccionado(s)": [
+  "%n ausgewählt",
+  "%n ausgewählt"
+ ],
+ "Seleccionar todos": "Alle auswählen",
+ "¿Eliminar %n chat(s)? Se borran solo para ti.": [
+  "%n Chat löschen? Er wird nur für dich gelöscht.",
+  "%n Chats löschen? Sie werden nur für dich gelöscht."
+ ],
+ "¿Salir de %n grupo(s)? Para volver tendrán que añadirte.": [
+  "%n Gruppe verlassen? Um zurückzukommen, muss dich jemand hinzufügen.",
+  "%n Gruppen verlassen? Um zurückzukommen, muss dich jemand hinzufügen."
+ ],
+ "En alguno eres el dueño: si quieres elegir quién se queda con el grupo, pásaselo antes.": "Mindestens eine davon gehört dir: Wenn du bestimmen willst, wer sie bekommt, übergib sie vorher.",
+ "No se pudo con %1 de %2": "Bei %1 von %2 fehlgeschlagen",
+ "Salir de los grupos": "Gruppen verlassen"
 }

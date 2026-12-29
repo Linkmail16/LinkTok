@@ -1181,5 +1181,22 @@
  "Solo llegan mensajes y avisos de la cuenta abierta.": "Csak a megnyitott fiók üzenetei és értesítései érkeznek meg.",
  "No se pudo abrir esa cuenta. Inicia sesión en ella otra vez.": "Ezt a fiókot nem sikerült megnyitni. Jelentkezz be újra.",
  "No se pudo guardar la cuenta abierta": "A megnyitott fiókot nem sikerült menteni",
- "No se pudo traducir": "Nem sikerült lefordítani"
+ "No se pudo traducir": "Nem sikerült lefordítani",
+ "Seleccionar": "Kijelölés",
+ "%n seleccionado(s)": [
+  "%n kijelölve",
+  "%n kijelölve"
+ ],
+ "Seleccionar todos": "Összes kijelölése",
+ "¿Eliminar %n chat(s)? Se borran solo para ti.": [
+  "Törölsz %n csevegést? Csak nálad törlődik.",
+  "Törölsz %n csevegést? Csak nálad törlődnek."
+ ],
+ "¿Salir de %n grupo(s)? Para volver tendrán que añadirte.": [
+  "Kilépsz %n csoportból? Csak akkor térhetsz vissza, ha valaki újra hozzáad.",
+  "Kilépsz %n csoportból? Csak akkor térhetsz vissza, ha valaki újra hozzáad."
+ ],
+ "En alguno eres el dueño: si quieres elegir quién se queda con el grupo, pásaselo antes.": "Legalább az egyiknek te vagy a tulajdonosa: ha szeretnéd eldönteni, kié legyen a csoport, előbb add át.",
+ "No se pudo con %1 de %2": "Nem sikerült: %1 / %2",
+ "Salir de los grupos": "Kilépés a csoportokból"
 }

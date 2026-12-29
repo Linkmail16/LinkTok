@@ -1181,5 +1181,22 @@
  "Solo llegan mensajes y avisos de la cuenta abierta.": "Arrivano messaggi e notifiche solo dell'account aperto.",
  "No se pudo abrir esa cuenta. Inicia sesión en ella otra vez.": "Impossibile aprire quell'account. Accedi di nuovo.",
  "No se pudo guardar la cuenta abierta": "Impossibile salvare l'account aperto",
- "No se pudo traducir": "Impossibile tradurre"
+ "No se pudo traducir": "Impossibile tradurre",
+ "Seleccionar": "Seleziona",
+ "%n seleccionado(s)": [
+  "%n selezionata",
+  "%n selezionate"
+ ],
+ "Seleccionar todos": "Seleziona tutto",
+ "¿Eliminar %n chat(s)? Se borran solo para ti.": [
+  "Eliminare %n chat? Viene eliminata solo per te.",
+  "Eliminare %n chat? Vengono eliminate solo per te."
+ ],
+ "¿Salir de %n grupo(s)? Para volver tendrán que añadirte.": [
+  "Uscire da %n gruppo? Per rientrare qualcuno dovrà aggiungerti.",
+  "Uscire da %n gruppi? Per rientrare qualcuno dovrà aggiungerti."
+ ],
+ "En alguno eres el dueño: si quieres elegir quién se queda con el grupo, pásaselo antes.": "Sei proprietario di almeno uno: se vuoi scegliere a chi lasciare il gruppo, trasferiscilo prima.",
+ "No se pudo con %1 de %2": "Non riuscito per %1 su %2",
+ "Salir de los grupos": "Esci dai gruppi"
 }

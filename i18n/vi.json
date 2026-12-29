@@ -1152,5 +1152,19 @@
  "Solo llegan mensajes y avisos de la cuenta abierta.": "Bạn chỉ nhận tin nhắn và thông báo của tài khoản đang mở.",
  "No se pudo abrir esa cuenta. Inicia sesión en ella otra vez.": "Không mở được tài khoản đó. Hãy đăng nhập lại.",
  "No se pudo guardar la cuenta abierta": "Không lưu được tài khoản đang mở",
- "No se pudo traducir": "Không thể dịch"
+ "No se pudo traducir": "Không thể dịch",
+ "Seleccionar": "Chọn",
+ "%n seleccionado(s)": [
+  "Đã chọn %n"
+ ],
+ "Seleccionar todos": "Chọn tất cả",
+ "¿Eliminar %n chat(s)? Se borran solo para ti.": [
+  "Xóa %n cuộc trò chuyện? Chỉ bị xóa ở phía bạn."
+ ],
+ "¿Salir de %n grupo(s)? Para volver tendrán que añadirte.": [
+  "Rời %n nhóm? Muốn quay lại thì phải có người thêm bạn."
+ ],
+ "En alguno eres el dueño: si quieres elegir quién se queda con el grupo, pásaselo antes.": "Bạn là chủ của ít nhất một nhóm: nếu muốn chọn người tiếp quản, hãy chuyển nhóm trước.",
+ "No se pudo con %1 de %2": "Không thực hiện được với %1 trong %2",
+ "Salir de los grupos": "Rời các nhóm"
 }

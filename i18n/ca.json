@@ -1181,5 +1181,22 @@
  "Solo llegan mensajes y avisos de la cuenta abierta.": "Només arriben missatges i avisos del compte obert.",
  "No se pudo abrir esa cuenta. Inicia sesión en ella otra vez.": "No s'ha pogut obrir aquest compte. Torna-hi a iniciar la sessió.",
  "No se pudo guardar la cuenta abierta": "No s'ha pogut desar el compte obert",
- "No se pudo traducir": "No s'ha pogut traduir"
+ "No se pudo traducir": "No s'ha pogut traduir",
+ "Seleccionar": "Selecciona",
+ "%n seleccionado(s)": [
+  "%n seleccionat",
+  "%n seleccionats"
+ ],
+ "Seleccionar todos": "Selecciona-ho tot",
+ "¿Eliminar %n chat(s)? Se borran solo para ti.": [
+  "Vols eliminar %n xat? Només s'elimina per a tu.",
+  "Vols eliminar %n xats? Només s'eliminen per a tu."
+ ],
+ "¿Salir de %n grupo(s)? Para volver tendrán que añadirte.": [
+  "Vols sortir de %n grup? Per tornar-hi, t'hi hauran d'afegir.",
+  "Vols sortir de %n grups? Per tornar-hi, t'hi hauran d'afegir."
+ ],
+ "En alguno eres el dueño: si quieres elegir quién se queda con el grupo, pásaselo antes.": "Ets el propietari d'algun: si vols triar qui es queda el grup, passa-li abans.",
+ "No se pudo con %1 de %2": "No s'ha pogut amb %1 de %2",
+ "Salir de los grupos": "Surt dels grups"
 }

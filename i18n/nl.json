@@ -1181,5 +1181,22 @@
  "Solo llegan mensajes y avisos de la cuenta abierta.": "Je krijgt alleen berichten en meldingen van het geopende account.",
  "No se pudo abrir esa cuenta. Inicia sesión en ella otra vez.": "Dat account kon niet worden geopend. Log er opnieuw in.",
  "No se pudo guardar la cuenta abierta": "Het geopende account kon niet worden opgeslagen",
- "No se pudo traducir": "Vertalen is mislukt"
+ "No se pudo traducir": "Vertalen is mislukt",
+ "Seleccionar": "Selecteren",
+ "%n seleccionado(s)": [
+  "%n geselecteerd",
+  "%n geselecteerd"
+ ],
+ "Seleccionar todos": "Alles selecteren",
+ "¿Eliminar %n chat(s)? Se borran solo para ti.": [
+  "%n chat verwijderen? Die wordt alleen voor jou verwijderd.",
+  "%n chats verwijderen? Ze worden alleen voor jou verwijderd."
+ ],
+ "¿Salir de %n grupo(s)? Para volver tendrán que añadirte.": [
+  "%n groep verlaten? Om terug te komen moet iemand je toevoegen.",
+  "%n groepen verlaten? Om terug te komen moet iemand je toevoegen."
+ ],
+ "En alguno eres el dueño: si quieres elegir quién se queda con el grupo, pásaselo antes.": "Je bent eigenaar van minstens één groep: als je wilt kiezen wie die krijgt, draag hem dan eerst over.",
+ "No se pudo con %1 de %2": "Mislukt voor %1 van %2",
+ "Salir de los grupos": "Groepen verlaten"
 }

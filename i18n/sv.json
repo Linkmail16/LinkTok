@@ -1181,5 +1181,22 @@
  "Solo llegan mensajes y avisos de la cuenta abierta.": "Du får bara meddelanden och aviseringar för kontot som är öppet.",
  "No se pudo abrir esa cuenta. Inicia sesión en ella otra vez.": "Kontot kunde inte öppnas. Logga in på det igen.",
  "No se pudo guardar la cuenta abierta": "Det öppna kontot kunde inte sparas",
- "No se pudo traducir": "Det gick inte att översätta"
+ "No se pudo traducir": "Det gick inte att översätta",
+ "Seleccionar": "Välj",
+ "%n seleccionado(s)": [
+  "%n vald",
+  "%n valda"
+ ],
+ "Seleccionar todos": "Välj alla",
+ "¿Eliminar %n chat(s)? Se borran solo para ti.": [
+  "Ta bort %n chatt? Den tas bara bort för dig.",
+  "Ta bort %n chattar? De tas bara bort för dig."
+ ],
+ "¿Salir de %n grupo(s)? Para volver tendrán que añadirte.": [
+  "Lämna %n grupp? Någon måste lägga till dig för att du ska komma tillbaka.",
+  "Lämna %n grupper? Någon måste lägga till dig för att du ska komma tillbaka."
+ ],
+ "En alguno eres el dueño: si quieres elegir quién se queda con el grupo, pásaselo antes.": "Du äger minst en av dem: om du vill välja vem som tar över gruppen, överlåt den först.",
+ "No se pudo con %1 de %2": "Misslyckades för %1 av %2",
+ "Salir de los grupos": "Lämna grupperna"
 }

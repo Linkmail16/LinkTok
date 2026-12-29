@@ -1152,5 +1152,19 @@
  "Solo llegan mensajes y avisos de la cuenta abierta.": "Pesan dan notifikasi hanya masuk untuk akun yang sedang dibuka.",
  "No se pudo abrir esa cuenta. Inicia sesión en ella otra vez.": "Akun itu tidak bisa dibuka. Masuk lagi ke akun tersebut.",
  "No se pudo guardar la cuenta abierta": "Akun yang sedang dibuka tidak bisa disimpan",
- "No se pudo traducir": "Tidak bisa diterjemahkan"
+ "No se pudo traducir": "Tidak bisa diterjemahkan",
+ "Seleccionar": "Pilih",
+ "%n seleccionado(s)": [
+  "%n dipilih"
+ ],
+ "Seleccionar todos": "Pilih semua",
+ "¿Eliminar %n chat(s)? Se borran solo para ti.": [
+  "Hapus %n obrolan? Hanya terhapus untukmu."
+ ],
+ "¿Salir de %n grupo(s)? Para volver tendrán que añadirte.": [
+  "Keluar dari %n grup? Untuk kembali, harus ada yang menambahkanmu."
+ ],
+ "En alguno eres el dueño: si quieres elegir quién se queda con el grupo, pásaselo antes.": "Kamu pemilik setidaknya satu grup: jika ingin memilih siapa yang mengambil alih, serahkan dulu grupnya.",
+ "No se pudo con %1 de %2": "Gagal untuk %1 dari %2",
+ "Salir de los grupos": "Keluar dari grup-grup"
 }

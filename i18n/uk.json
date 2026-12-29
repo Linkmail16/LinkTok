@@ -1210,5 +1210,25 @@
  "Solo llegan mensajes y avisos de la cuenta abierta.": "Повідомлення й сповіщення надходять лише для відкритого облікового запису.",
  "No se pudo abrir esa cuenta. Inicia sesión en ella otra vez.": "Не вдалося відкрити цей обліковий запис. Увійдіть у нього ще раз.",
  "No se pudo guardar la cuenta abierta": "Не вдалося зберегти відкритий обліковий запис",
- "No se pudo traducir": "Не вдалося перекласти"
+ "No se pudo traducir": "Не вдалося перекласти",
+ "Seleccionar": "Вибрати",
+ "%n seleccionado(s)": [
+  "Вибрано %n",
+  "Вибрано %n",
+  "Вибрано %n"
+ ],
+ "Seleccionar todos": "Вибрати всі",
+ "¿Eliminar %n chat(s)? Se borran solo para ti.": [
+  "Видалити %n чат? Він зникне лише у вас.",
+  "Видалити %n чати? Вони зникнуть лише у вас.",
+  "Видалити %n чатів? Вони зникнуть лише у вас."
+ ],
+ "¿Salir de %n grupo(s)? Para volver tendrán que añadirte.": [
+  "Вийти з %n групи? Щоб повернутися, вас мають додати.",
+  "Вийти з %n груп? Щоб повернутися, вас мають додати.",
+  "Вийти з %n груп? Щоб повернутися, вас мають додати."
+ ],
+ "En alguno eres el dueño: si quieres elegir quién se queda con el grupo, pásaselo antes.": "Щонайменше одна з них належить вам: якщо хочете вибрати, кому дістанеться група, спершу передайте її.",
+ "No se pudo con %1 de %2": "Не вдалося: %1 з %2",
+ "Salir de los grupos": "Вийти з груп"
 }

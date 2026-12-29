@@ -1210,5 +1210,25 @@
  "Solo llegan mensajes y avisos de la cuenta abierta.": "Wiadomości i powiadomienia przychodzą tylko dla otwartego konta.",
  "No se pudo abrir esa cuenta. Inicia sesión en ella otra vez.": "Nie udało się otworzyć tego konta. Zaloguj się na nie ponownie.",
  "No se pudo guardar la cuenta abierta": "Nie udało się zapisać otwartego konta",
- "No se pudo traducir": "Nie udało się przetłumaczyć"
+ "No se pudo traducir": "Nie udało się przetłumaczyć",
+ "Seleccionar": "Zaznacz",
+ "%n seleccionado(s)": [
+  "Zaznaczono %n",
+  "Zaznaczono %n",
+  "Zaznaczono %n"
+ ],
+ "Seleccionar todos": "Zaznacz wszystko",
+ "¿Eliminar %n chat(s)? Se borran solo para ti.": [
+  "Usunąć %n czat? Zniknie tylko u ciebie.",
+  "Usunąć %n czaty? Znikną tylko u ciebie.",
+  "Usunąć %n czatów? Znikną tylko u ciebie."
+ ],
+ "¿Salir de %n grupo(s)? Para volver tendrán que añadirte.": [
+  "Opuścić %n grupę? Aby wrócić, ktoś musi cię dodać.",
+  "Opuścić %n grupy? Aby wrócić, ktoś musi cię dodać.",
+  "Opuścić %n grup? Aby wrócić, ktoś musi cię dodać."
+ ],
+ "En alguno eres el dueño: si quieres elegir quién se queda con el grupo, pásaselo antes.": "Co najmniej jedna z nich należy do ciebie: jeśli chcesz wybrać, kto ją przejmie, najpierw ją przekaż.",
+ "No se pudo con %1 de %2": "Nie udało się: %1 z %2",
+ "Salir de los grupos": "Opuść grupy"
 }

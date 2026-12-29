@@ -1152,5 +1152,19 @@
  "Solo llegan mensajes y avisos de la cuenta abierta.": "只會收到目前開啟帳號的訊息和通知。",
  "No se pudo abrir esa cuenta. Inicia sesión en ella otra vez.": "無法開啟該帳號，請重新登入。",
  "No se pudo guardar la cuenta abierta": "無法儲存目前開啟的帳號",
- "No se pudo traducir": "無法翻譯"
+ "No se pudo traducir": "無法翻譯",
+ "Seleccionar": "選取",
+ "%n seleccionado(s)": [
+  "已選取 %n 個"
+ ],
+ "Seleccionar todos": "全選",
+ "¿Eliminar %n chat(s)? Se borran solo para ti.": [
+  "刪除 %n 個聊天？只會在你這邊刪除。"
+ ],
+ "¿Salir de %n grupo(s)? Para volver tendrán que añadirte.": [
+  "退出 %n 個群組？想回來需要有人重新加入你。"
+ ],
+ "En alguno eres el dueño: si quieres elegir quién se queda con el grupo, pásaselo antes.": "其中至少有一個群組由你擁有：若想選擇由誰接手，請先轉讓。",
+ "No se pudo con %1 de %2": "%2 個中有 %1 個失敗",
+ "Salir de los grupos": "退出群組"
 }

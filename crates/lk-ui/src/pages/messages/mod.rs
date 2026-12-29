@@ -8,6 +8,7 @@ mod events;
 mod input;
 mod kit;
 mod list;
+mod many;
 mod model;
 mod panel;
 mod peek;
@@ -88,6 +89,7 @@ struct ChatMenu {
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 enum ChatDo {
+    Mark,
     Info,
     Read,
     Pin,
@@ -160,6 +162,7 @@ struct Messages {
     peeks: Peeks,
 
     chat_menu: ChatMenu,
+    marked: many::Marked,
     msg_menu: MsgMenu,
     picker: Popup,
     picker_for: String,
@@ -222,6 +225,7 @@ impl Default for Messages {
             quick: Default::default(),
             peeks: Peeks::default(),
             chat_menu: ChatMenu::default(),
+            marked: Default::default(),
             msg_menu: MsgMenu::default(),
             picker: Popup::default(),
             picker_for: String::new(),
@@ -351,7 +355,7 @@ impl Messages {
     }
 
     fn sync(&mut self, cx: &mut AppCtx) {
-        self.list.sync(cx);
+        self.list.sync(&mut self.marked, cx);
         if !self.conv_id.is_empty()
             && let Some(c) = cx.clients.dm.conversation(&self.conv_id)
         {
@@ -651,6 +655,7 @@ impl Messages {
                     self.panel.show(&self.conv, &self.members, "", cx);
                 }
             }
+            ChatDo::Mark => self.marked.start(id, self.list.all()),
             ChatDo::Read => act(cx, "marcar como leído", |dm| dm.mark_read(id)),
             ChatDo::Pin => act(cx, "fijar el chat", |dm| dm.set_pinned(id, !c.pinned)),
             ChatDo::Mute => act(cx, "silenciar el chat", |dm| dm.set_muted(id, !c.muted)),
@@ -955,6 +960,7 @@ fn chat_items(c: &Conversation) -> Vec<Entry<ChatDo>> {
     if c.is_group {
         items.push((ChatDo::Info, "users", tr!("Información del grupo"), false));
     }
+    items.push((ChatDo::Mark, "list", tr!("Seleccionar"), false));
     if c.unread > 0 {
         items.push((ChatDo::Read, "check", tr!("Marcar como leído"), false));
     }
@@ -991,6 +997,7 @@ impl Page for Messages {
             cx.clients.dm.refresh_inbox();
         }
         if !on {
+            self.marked.stop();
             self.listener.pause();
             self.engaged = false;
         } else if !self.engaged && self.conv.unread > 0 {
@@ -1084,6 +1091,7 @@ impl Page for Messages {
         }
 
         let ctx = cx.ctx.clone();
+        self.many_tick(cx);
         self.chat_menu_ui(cx);
         self.msg_menu_ui(cx);
         self.picker_ui(page, cx);

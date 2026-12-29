@@ -1,5 +1,5 @@
 use crate::conv::{GroupInvite, INBOX_GROUPS, INBOX_PRIVATE, JoinRequest, Member, Role, background_of};
-use crate::core::{Dm, Inner, Me};
+use crate::core::{Dm, Inner, Me, Target};
 use crate::event::Event;
 use crate::message::{Kind, Message, clean_name, parse};
 use crate::pb::{Fields, Pb};
@@ -41,20 +41,41 @@ impl Inner {
         let Some(t) = self.state.lock().target(conv).filter(|t| t.kind != 1) else { return };
         let me = self.clone();
         self.spawn(async move {
-            let Ok(body) = me.im_read("/v2/conversation/get_info_list", 610, t.inbox, Pb::new().bytes(1, t.pb())).await else { return };
-            {
-                let f = Fields::parse(&body);
-                let Some(blob) = f.all(1).find(|b| Fields::parse(b).str(1) == t.id) else { return };
-                let mut st = me.state.lock();
-                if !st.convs.contains_key(&t.id) {
-                    return;
-                }
-                Self::apply_conversation(&mut st, blob, t.inbox);
-                me.recompute_unread(&mut st);
+            if me.read_group(&t).await == Ok(true) {
+                me.list_changed();
+                me.fetch_group_members(&t.id);
             }
-            me.list_changed();
-            me.fetch_group_members(&t.id);
         });
+    }
+
+    async fn read_group(&self, t: &Target) -> Result<bool> {
+        let body = self.im_read("/v2/conversation/get_info_list", 610, t.inbox, Pb::new().bytes(1, t.pb())).await?;
+        let f = Fields::parse(&body);
+        let Some(blob) = f.all(1).find(|b| Fields::parse(b).str(1) == t.id) else { return Ok(false) };
+        let mut st = self.state.lock();
+        if !st.convs.contains_key(&t.id) {
+            return Ok(false);
+        }
+        Self::apply_conversation(&mut st, blob, t.inbox);
+        self.recompute_unread(&mut st);
+        Ok(true)
+    }
+
+    fn left(&self, conv: &str) -> bool {
+        let st = self.state.lock();
+        st.convs.get(conv).is_some_and(|c| c.left(&st.own))
+    }
+
+    async fn delete(&self, conv: &str) -> Result<()> {
+        let found = {
+            let st = self.state.lock();
+            let c = st.convs.get(conv).filter(|c| !c.request);
+            c.and_then(|c| Some((st.target(conv)?, c.last_index as u64, c.badge as u64)))
+        };
+        let Some((t, last, badge)) = found else { return Err(tr!("Chat no disponible").into()) };
+        self.ws_request(603, t.inbox, t.pb().varint(4, last).varint(5, last).varint(6, badge)).await?;
+        self.drop_chat(conv);
+        Ok(())
     }
 
     fn fetch_group_members(self: &Me, conv: &str) {
@@ -406,7 +427,22 @@ impl Dm {
     }
 
     pub fn leave_group(&self, conv_id: &str) {
-        self.0.group_change(652, conv_id, Pb::new(), None, "leave");
+        let (me, conv) = (self.0.clone(), conv_id.to_owned());
+        let Some(t) = me.state.lock().target(&conv).filter(|t| t.kind != 1) else {
+            return me.group_action(conv, "leave", Err(tr!("Grupo desconocido").into()));
+        };
+        self.0.spawn(async move {
+            let mut done = me.ws_request(652, t.inbox, t.pb()).await.map(drop);
+            if done.is_ok() {
+                me.drop_chat(&conv);
+            } else {
+                let out = me.left(&conv) || me.read_group(&t).await == Ok(false) || me.left(&conv);
+                if out {
+                    done = me.delete(&conv).await;
+                }
+            }
+            me.group_action(conv, "leave", done);
+        });
     }
 
     pub fn dissolve_group(&self, conv_id: &str) {
@@ -415,17 +451,8 @@ impl Dm {
 
     pub fn delete_chat(&self, conv_id: &str) {
         let (me, conv) = (self.0.clone(), conv_id.to_owned());
-        let found = {
-            let st = me.state.lock();
-            let c = st.convs.get(&conv).filter(|c| !c.request);
-            c.and_then(|c| Some((st.target(&conv)?, c.last_index as u64, c.badge as u64)))
-        };
-        let Some((t, last, badge)) = found else { return me.chat_action(conv, "delete", Err(tr!("Chat no disponible").into())) };
         self.0.spawn(async move {
-            let done = me.ws_request(603, t.inbox, t.pb().varint(4, last).varint(5, last).varint(6, badge)).await.map(drop);
-            if done.is_ok() {
-                me.drop_chat(&conv);
-            }
+            let done = me.delete(&conv).await;
             me.chat_action(conv, "delete", done);
         });
     }
