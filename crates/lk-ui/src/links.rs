@@ -48,7 +48,7 @@ pub fn find(text: &str) -> Vec<Found> {
         let mut s = all.as_str();
         while let Some(c) = s.chars().next_back() {
             let more = |close: char, open: char| c == close && s.matches(close).count() > s.matches(open).count();
-            if !(".,;:!?'*_~…»”’\u{2069}".contains(c) || more(')', '(') || more(']', '[')) {
+            if !(".,;:!?'*~…»”’\u{2069}".contains(c) || more(')', '(') || more(']', '[')) {
                 break;
             }
             s = &s[..s.len() - c.len_utf8()];
@@ -214,6 +214,8 @@ mod tests {
         let urls = |s: &str| find(s).into_iter().map(|f| (s[f.range].to_owned(), f.url)).collect::<Vec<_>>();
         let same = |s: &str, shown: &str, url: &str| assert_eq!(urls(s), [(shown.to_owned(), url.to_owned())], "{s}");
         same("mira tiktok.com/@user.name", "tiktok.com/@user.name", "https://tiktok.com/@user.name");
+        same("https://www.tiktok.com/@user_", "https://www.tiktok.com/@user_", "https://www.tiktok.com/@user_");
+        same("mira tiktok.com/@__user__, jaja", "tiktok.com/@__user__", "https://tiktok.com/@__user__");
         same("https://vm.tiktok.com/ZMabc123/ jaja", "https://vm.tiktok.com/ZMabc123/", "https://vm.tiktok.com/ZMabc123/");
         same("entra: discord.gg/abc123!", "discord.gg/abc123", "https://discord.gg/abc123");
         same(
@@ -251,6 +253,7 @@ mod tests {
         assert_eq!(t("https://m.tiktok.com/v/7400000000000000001.html"), video(""));
         assert_eq!(t("https://www.tiktok.com/embed/v2/7400000000000000001"), video(""));
         assert_eq!(t("https://tiktok.com/@user.name"), Some(Target::Profile("user.name".into())));
+        assert_eq!(t("https://tiktok.com/@user_"), Some(Target::Profile("user_".into())));
         assert_eq!(t("https://www.tiktok.com/@user.name/live?x=1"), Some(Target::Live("user.name".into())));
         assert_eq!(
             t("https://www.tiktok.com/music/original-sound-7012345"),

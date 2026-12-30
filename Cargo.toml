@@ -5,7 +5,7 @@ default-members = ["crates/lk-ui"]
 exclude = ["vendor"]
 
 [workspace.package]
-version = "0.1.7"
+version = "0.1.8"
 edition = "2024"
 publish = false
 
@@ -56,4 +56,5 @@ panic = "abort"
 btls-sys = { path = "vendor/btls-sys" }
 epaint = { path = "vendor/epaint" }
 egui_glow = { path = "vendor/egui_glow" }
+egui-winit = { path = "vendor/egui-winit" }
 glutin-winit = { path = "vendor/glutin-winit" }
