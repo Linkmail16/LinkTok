@@ -66,9 +66,7 @@ pub(crate) fn prepare_photo(file: &Path) -> Result<Photo> {
         let mut img = upright(&raw, format).ok_or_else(unreadable)?;
         let (w, h) = (img.width(), img.height());
         if w.max(h) > 2560 {
-            let small = |a: u32, b: u32| ((u64::from(a) * 2560 / u64::from(b)) as u32).max(1);
-            let (nw, nh) = if w >= h { (2560, small(h, w)) } else { (small(w, h), 2560) };
-            img = img.resize_exact(nw, nh, image::imageops::FilterType::Triangle);
+            img = fit(img);
         }
         let alpha = img.color().has_alpha() && (format != ImageFormat::Gif || img.to_rgba8().pixels().any(|p| p[3] < 255));
         let mut data = Vec::new();
@@ -84,6 +82,31 @@ pub(crate) fn prepare_photo(file: &Path) -> Result<Photo> {
         return Err(tr!("La imagen pesa demasiado").into());
     }
     Ok(photo)
+}
+
+fn fit(img: DynamicImage) -> DynamicImage {
+    let (w, h) = (img.width(), img.height());
+    if w.max(h) <= 2560 {
+        return img;
+    }
+    let small = |a: u32, b: u32| ((u64::from(a) * 2560 / u64::from(b)) as u32).max(1);
+    let (nw, nh) = if w >= h { (2560, small(h, w)) } else { (small(w, h), 2560) };
+    img.resize_exact(nw, nh, image::imageops::FilterType::Triangle)
+}
+
+fn comment_jpeg(file: &Path) -> Result<(Vec<u8>, u32, u32)> {
+    let unreadable = || tr!("No se pudo leer la imagen");
+    let raw = read_image(file)?;
+    let format = image::guess_format(&raw).map_err(|_| unreadable())?;
+    let mut img = fit(upright(&raw, format).ok_or_else(unreadable)?);
+    if img.color().has_alpha() {
+        let mut back = image::RgbaImage::from_pixel(img.width(), img.height(), image::Rgba([255; 4]));
+        image::imageops::overlay(&mut back, &img.to_rgba8(), 0, 0);
+        img = back.into();
+    }
+    let mut data = Vec::new();
+    JpegEncoder::new_with_quality(&mut data, 92).encode_image(&img.to_rgb8()).map_err(|_| unreadable())?;
+    Ok((data, img.width(), img.height()))
 }
 
 fn square_jpeg(file: &Path) -> Result<Vec<u8>> {
@@ -236,6 +259,23 @@ impl Inner {
         self.store_photo(&keys, data, None).await
     }
 
+    async fn comment_photo_keys(&self) -> Result<Keys> {
+        const URL: &str = "https://api16-normal-c-useast1a.tiktokv.com/aweme/v2/comment/upload/auth/";
+        let q = [("aid", "1233".into()), ("content_type", "0".into())];
+        let o = self.account.signed_json("POST", URL, &q, "https://www.tiktok.com/").await?;
+        let k = Keys {
+            space: o["service_id"].text(),
+            host: o["upload_domain"].text(),
+            access: o["access_key"].text(),
+            token: o["session_token"].text(),
+            secret: o["secret_key"].text(),
+        };
+        if k.space.is_empty() || k.host.is_empty() || k.secret.is_empty() {
+            return Err(tr!("TikTok no deja subir la foto con esta cuenta").into());
+        }
+        Ok(k)
+    }
+
     async fn store_photo(&self, k: &Keys, data: Vec<u8>, progress: Option<Progress>) -> Result<String> {
         let base = BTreeMap::from([("Version", "2018-08-01".to_owned()), ("ServiceId", k.space.clone())]);
         let mut apply = base.clone();
@@ -308,6 +348,15 @@ impl Inner {
 }
 
 impl crate::Dm {
+    pub async fn upload_comment_photo(&self, file: &Path) -> Result<(&'static str, Value)> {
+        let file = file.to_owned();
+        let made = tokio::task::spawn_blocking(move || comment_jpeg(&file)).await;
+        let (data, width, height) = made.map_err(|_| tr!("No se pudo leer la imagen"))??;
+        let keys = self.0.comment_photo_keys().await?;
+        let uri = self.0.store_photo(&keys, data, None).await?;
+        Ok(("image_extra", serde_json::json!([{ "uri": uri, "width": width, "height": height, "format": "jpeg", "source": 0 }])))
+    }
+
     #[doc(hidden)]
     pub async fn can_upload_group_photo(&self) -> Result<()> {
         self.0
@@ -349,6 +398,16 @@ mod tests {
         for f in [wide, clear, text] {
             let _ = std::fs::remove_file(f);
         }
+    }
+
+    #[test]
+    fn foto_de_un_comentario() {
+        let clear = DynamicImage::from(image::RgbaImage::from_pixel(3000, 1500, image::Rgba([255, 0, 0, 0])));
+        let file = temp("comentario.png", &clear, ImageFormat::Png);
+        let (data, w, h) = comment_jpeg(&file).unwrap();
+        assert_eq!((w, h, image::guess_format(&data).unwrap()), (2560, 1280, ImageFormat::Jpeg));
+        assert!(image::load_from_memory(&data).unwrap().to_rgb8().get_pixel(9, 9).0.iter().all(|c| *c > 250));
+        let _ = std::fs::remove_file(file);
     }
 
     #[test]

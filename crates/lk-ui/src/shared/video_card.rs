@@ -130,6 +130,9 @@ pub struct VideoCard {
     followed: Option<Instant>,
     floating: bool,
     drag: Option<f32>,
+    jumped: Option<Instant>,
+    hold: Option<f64>,
+    fast: bool,
     like_id: Option<egui::Id>,
     backdrop: Backdrop,
 }
@@ -166,6 +169,10 @@ fn expired(url: &str) -> bool {
     let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_secs());
     at.is_some_and(|at| at > 1_500_000_000 && at < now + 60)
 }
+
+const JUMP: i64 = 5000;
+const FAST: f32 = 2.0;
+const HOLD: f64 = 0.35;
 
 impl VideoCard {
     pub fn new(item: &Item) -> Self {
@@ -219,6 +226,9 @@ impl VideoCard {
             followed: None,
             floating: false,
             drag: None,
+            jumped: None,
+            hold: None,
+            fast: false,
             like_id: None,
             backdrop: Backdrop::default(),
         }
@@ -241,6 +251,29 @@ impl VideoCard {
 
     pub fn toggle_pause(&mut self) {
         self.toggle = true;
+    }
+
+    pub(super) fn jump(&mut self, forward: bool, item: &Item) {
+        if !self.seen || is_live(item) {
+            return;
+        }
+        if is_images(item) {
+            let n = item.video.images.len();
+            if n > 1 {
+                (self.photo, self.by_hand) = (if forward { (self.photo + 1) % n } else { (self.photo + n - 1) % n }, true);
+            }
+        } else if let Some(p) = self.player.as_ref().filter(|p| p.seekable() && p.duration() > 0) {
+            p.seek((p.position() + if forward { JUMP } else { -JUMP }).clamp(0, p.duration()));
+            self.jumped = Some(Instant::now());
+        }
+    }
+
+    fn speed(&self, item: &Item, cx: &AppCtx) -> f32 {
+        match () {
+            _ if is_live(item) || is_images(item) => 1.0,
+            _ if self.fast => cx.state.speed.max(FAST),
+            _ => cx.state.speed,
+        }
     }
 
     pub(super) fn qualities(&self, item: &Item) -> (Vec<Quality>, Option<Quality>) {
@@ -548,12 +581,15 @@ impl VideoCard {
             }
         }
 
+        if !seen {
+            (self.hold, self.fast) = (None, false);
+        }
         let wanted = self.wanted(item);
         if wanted != self.source {
             self.close_player();
             self.failed = false;
             if let Some(input) = wanted {
-                let speed = if live || images { 1.0 } else { cx.state.speed };
+                let speed = self.speed(item, cx);
                 let play = seen && !self.paused;
                 let start_at = std::mem::take(&mut self.resume_at);
                 let options = Options { loops: true, volume: cx.state.output_volume(), speed, play: false, start_at, ..Default::default() };
@@ -568,7 +604,7 @@ impl VideoCard {
         let mut action = None;
         if let Some(p) = &self.player {
             p.set_volume(cx.state.output_volume());
-            p.set_speed(if live || images { 1.0 } else { cx.state.speed });
+            p.set_speed(self.speed(item, cx));
             let (pos, laps) = (p.position(), p.laps());
             let error = p.error();
             let format = error.as_ref().is_some_and(|e| e.kind == ErrorKind::Format);
@@ -929,8 +965,189 @@ fn aspect(item: &Item) -> f32 {
 
 #[cfg(test)]
 mod tests {
-    use super::{expired, to_save, video_in};
-    use lk_model::Quality;
+    use super::{VideoCard, expired, to_save, video_in};
+    use crate::app::AppCtx;
+    use crate::player::{Playback, Player, PlayerError};
+    use eframe::glow;
+    use egui::{Event, PointerButton, Pos2, RawInput, Rect, pos2, vec2};
+    use lk_model::{Item, Quality, Video, VideoKind};
+    use std::cell::Cell;
+    use std::rc::Rc;
+    use std::sync::Arc;
+
+    #[derive(Default)]
+    struct Fake {
+        at: Cell<i64>,
+        speed: Cell<f32>,
+        stopped: Cell<bool>,
+    }
+
+    impl Playback for Fake {
+        fn play(&self) {
+            self.stopped.set(false);
+        }
+
+        fn pause(&self) {
+            self.stopped.set(true);
+        }
+
+        fn stop(&self) {}
+        fn seek(&self, ms: i64) {
+            self.at.set(ms);
+        }
+
+        fn set_volume(&self, _: f32) {}
+        fn set_speed(&self, speed: f32) {
+            self.speed.set(speed);
+        }
+
+        fn set_loops(&self, _: bool) {}
+        fn playing(&self) -> bool {
+            !self.stopped.get()
+        }
+
+        fn buffering(&self) -> bool {
+            false
+        }
+
+        fn ended(&self) -> bool {
+            false
+        }
+
+        fn error(&self) -> Option<PlayerError> {
+            None
+        }
+
+        fn position(&self) -> i64 {
+            self.at.get()
+        }
+
+        fn duration(&self) -> i64 {
+            12_000
+        }
+
+        fn seekable(&self) -> bool {
+            true
+        }
+
+        fn laps(&self) -> u32 {
+            0
+        }
+
+        fn size(&self) -> (u32, u32) {
+            (720, 1280)
+        }
+
+        fn texture(&self, _: &Arc<glow::Context>) -> Option<(glow::Texture, u32, u32)> {
+            None
+        }
+
+        fn report(&self) -> String {
+            String::new()
+        }
+    }
+
+    struct Bench {
+        ctx: egui::Context,
+        cx: AppCtx,
+        card: VideoCard,
+        item: Item,
+        fake: Rc<Fake>,
+        time: f64,
+    }
+
+    impl Bench {
+        fn new() -> Self {
+            let ctx = egui::Context::default();
+            crate::install(&ctx);
+            let mut cx = AppCtx::offline(&ctx);
+            let video = Video { play_url: "https://prueba.invalid/a.mp4".into(), ..Default::default() };
+            let item = Item { id: "a".into(), video, ..Default::default() };
+            let mut card = VideoCard::new(&item);
+            card.active(true, &item, &mut cx);
+            let fake = Rc::new(Fake::default());
+            card.player = Some(Player::fake(fake.clone(), cx.media.clone()));
+            let mut b = Self { ctx, cx, card, item, fake, time: 1.0 };
+            b.frame(0.1, vec![]);
+            b
+        }
+
+        fn frame(&mut self, after: f64, events: Vec<Event>) {
+            self.time += after;
+            let screen_rect = Some(Rect::from_min_size(Pos2::ZERO, vec2(1000.0, 700.0)));
+            let input = RawInput { time: Some(self.time), events, screen_rect, ..Default::default() };
+            self.ctx.clone().run_ui(input, |ui| _ = self.card.show(ui, &self.item, &mut self.cx)).drop_without_applying_deltas();
+        }
+
+        fn mouse(&mut self, after: f64, pressed: bool) {
+            let pos = pos2(500.0, 350.0);
+            let button = Event::PointerButton { pos, button: PointerButton::Primary, pressed, modifiers: Default::default() };
+            self.frame(after, vec![Event::PointerMoved(pos), button]);
+            self.frame(0.01, vec![]);
+        }
+    }
+
+    #[test]
+    fn con_el_clic_mantenido_va_a_2x() {
+        for (before, fast) in [(1.0, 2.0), (0.5, 2.0), (3.0, 3.0)] {
+            for held in [0.1, 2.0] {
+                let mut b = Bench::new();
+                b.cx.state.speed = before;
+                b.frame(0.1, vec![]);
+                b.mouse(0.1, true);
+                assert_eq!(b.fake.speed.get(), before);
+                b.frame(0.4, vec![]);
+                b.frame(0.01, vec![]);
+                assert_eq!(b.fake.speed.get(), fast);
+                b.mouse(held, false);
+                assert_eq!((b.fake.speed.get(), b.fake.playing()), (before, true));
+            }
+        }
+    }
+
+    #[test]
+    fn un_clic_corto_sigue_pausando() {
+        let mut b = Bench::new();
+        b.mouse(0.1, true);
+        b.mouse(0.1, false);
+        assert!(!b.fake.playing() && b.fake.speed.get() == 1.0);
+        b.mouse(0.1, true);
+        b.frame(1.0, vec![]);
+        b.frame(0.01, vec![]);
+        assert_eq!(b.fake.speed.get(), 1.0);
+    }
+
+    #[test]
+    fn al_dejar_de_verse_no_sigue_a_2x() {
+        let mut b = Bench::new();
+        b.mouse(0.1, true);
+        b.frame(0.5, vec![]);
+        assert!(b.card.fast);
+        b.card.active(false, &b.item, &mut b.cx);
+        assert!(!b.card.fast && b.card.hold.is_none());
+    }
+
+    #[test]
+    fn las_flechas_saltan_cinco_segundos() {
+        let mut b = Bench::new();
+        let mut at = |forward| {
+            b.card.jump(forward, &b.item);
+            b.fake.at.get()
+        };
+        assert_eq!([at(true), at(true), at(true), at(false), at(false), at(false)], [5000, 10_000, 12_000, 7000, 2000, 0]);
+    }
+
+    #[test]
+    fn las_flechas_pasan_las_fotos() {
+        let mut b = Bench::new();
+        b.item.video.kind = VideoKind::Images;
+        b.item.video.images = vec![Default::default(); 3];
+        let mut at = |forward| {
+            b.card.jump(forward, &b.item);
+            b.card.photo
+        };
+        assert_eq!([at(true), at(true), at(true), at(false)], [1, 2, 0, 2]);
+    }
 
     #[test]
     fn que_se_descarga() {

@@ -79,6 +79,12 @@ fn tap(ui: &Ui, id: Id, pos: egui::Pos2, label: &str, px: f32, colors: [Color32;
     (r, m)
 }
 
+fn heart_at(r: Rect, x: f32, need: f32) -> Rect {
+    let end = r.right() - 25.0;
+    let left = (end - 58.0).max(x.min(end - need));
+    Rect::from_min_max(pos2(left, r.top()), pos2(end, r.top() + 24.0))
+}
+
 impl Body<'_> {
     pub fn show(self, ui: &mut Ui, card: &mut UserCard, cx: &mut AppCtx) -> Option<Act> {
         let t = theme();
@@ -136,7 +142,7 @@ impl Body<'_> {
         }
         let (top, thread, focused, avatar) = (self.top, self.thread, self.focused, self.avatar);
         if let Some(b) = self.reply_box {
-            let r = Rect::from_min_size(pos2(x, y + 4.0), vec2(w, 42.0));
+            let r = Rect::from_min_size(pos2(x, y + 4.0), vec2(w, b.input.height()));
             let mut child = ui.new_child(UiBuilder::new().scope_id(self.id.with("responder")).max_rect(r));
             if let Some(s) = b.input.show(&mut child, cx, &b.hint, true, b.busy) {
                 act = Some(Act::Post(s));
@@ -282,15 +288,16 @@ impl Body<'_> {
                     + wide(delete, SemiBold)
                     + if c.author_liked { 62.0 } else { 28.0 }
                     > r.width() - 90.0;
+        let gap = if tight { 7.0 } else { 14.0 };
         if !when.is_empty() {
-            x = text::draw(p, pos2(x, y), Align2::LEFT_CENTER, &when, text::font(12.0, Regular), t.text_mute).right() + 14.0;
+            x = text::draw(p, pos2(x, y), Align2::LEFT_CENTER, &when, text::font(12.0, Regular), t.text_mute).right() + gap;
         }
         if c.id.is_empty() {
             return None;
         }
         if !(tight && self.confirm) {
             let (r, m) = tap(ui, self.id.with("responder"), pos2(x, y), tr!("Responder"), 12.0, [t.text_dim, t.text], 200.0);
-            x = r.right() + 14.0;
+            x = r.right() + gap;
             if m.clicked() {
                 act = Some(Act::Reply);
             }
@@ -307,11 +314,14 @@ impl Body<'_> {
             let hot = if self.confirm { t.accent } else { t.text };
             let id = self.id.with("eliminar");
             let m = if self.confirm || !tight {
-                tap(ui, id, pos2(x, y), delete, 12.0, [color, hot], 200.0).1
+                let (r, m) = tap(ui, id, pos2(x, y), delete, 12.0, [color, hot], 200.0);
+                x = r.right() + gap;
+                m
             } else {
                 let at = Rect::from_center_size(pos2(x + 7.0, y), vec2(14.0, 16.0));
                 let m = touch(ui, at.expand(5.0), id);
                 Icon::new("trash").size(14.0).color(if m.hovered() { hot } else { color }).paint(p, at.center());
+                x = at.right() + gap;
                 m
             };
             if m.clicked() {
@@ -325,7 +335,8 @@ impl Body<'_> {
         if m.clicked() {
             act = Some(Act::Share);
         }
-        let heart = Rect::from_min_size(pos2(r.right() - 83.0, r.top()), vec2(58.0, 24.0));
+        let likes = if c.likes > 0 { count_label(c.likes) } else { String::new() };
+        let heart = heart_at(r, x, if likes.is_empty() { 17.0 } else { 22.0 + wide(&likes, Regular) });
         let m = touch(ui, heart.expand(3.0), self.id.with("corazon"));
         let k = anim::value(ui.ctx(), m.id.with("s"), if m.is_pointer_button_down_on() { 0.8 } else { 1.0 }, 90, Ease::Linear);
         let color = if c.liked {
@@ -338,7 +349,7 @@ impl Body<'_> {
         Icon::new("heart").size(17.0).filled(c.liked).color(color).scale(k).paint(p, pos2(heart.left() + 8.5, y));
         if c.likes > 0 {
             let color = if c.liked { t.like } else { t.text_dim };
-            text::draw(p, pos2(heart.left() + 22.0, y), Align2::LEFT_CENTER, &count_label(c.likes), text::font(12.0, Regular), color);
+            text::draw(p, pos2(heart.left() + 22.0, y), Align2::LEFT_CENTER, &likes, text::font(12.0, Regular), color);
         }
         if m.clicked() {
             act = Some(Act::Like);
@@ -350,6 +361,13 @@ impl Body<'_> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn el_corazon_deja_sitio() {
+        let r = Rect::from_min_size(pos2(0.0, 0.0), vec2(204.0, 24.0));
+        let left = |x| heart_at(r, x, 28.0).left();
+        assert_eq!((left(80.0), left(143.0), left(190.0)), (121.0, 143.0, 151.0));
+    }
 
     #[test]
     fn hace_cuanto() {

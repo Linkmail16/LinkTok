@@ -1,4 +1,4 @@
-use super::{CardAction, VideoCard, is_images, is_live, stage};
+use super::{CardAction, HOLD, VideoCard, is_images, is_live, stage};
 use crate::anim::{self, Ease};
 use crate::app::AppCtx;
 use crate::components::{ActionButton, Avatar, Spinner, pop, touch};
@@ -39,16 +39,20 @@ impl VideoCard {
         }
         self.paint_media(&p, stage, id, item, frame, cx);
         let r = touch(ui, stage, id.with("video"));
+        let held = self.hold_fast(ui, &r, item);
         for r in [&back, &r] {
             if r.secondary_clicked() && !is_live(item) && !self.id.is_empty() {
                 action = r.interact_pointer_pos().map(CardAction::Menu);
             }
         }
-        if r.clicked() {
+        if r.clicked() && !held {
             if is_live(item) { self.open_live(item, cx) } else { self.do_toggle(item, cx) }
         }
         self.paint_translation(&p, stage, id, item);
         self.paint_states(&p, stage, full, id, item, cx);
+        if self.fast {
+            self.fast_label(&p, stage);
+        }
         self.captions_button(ui, stage, id, item, cx);
         if is_live(item) {
             self.live_labels(ui, stage, id, item, cx);
@@ -61,6 +65,24 @@ impl VideoCard {
             self.progress(ui, stage, id);
         }
         self.actions(ui, stage, id, item, cx).or(action)
+    }
+
+    fn hold_fast(&mut self, ui: &Ui, r: &egui::Response, item: &Item) -> bool {
+        let (now, pressed, down, touch) = ui.input(|i| (i.time, i.pointer.primary_pressed(), i.pointer.primary_down(), i.any_touches()));
+        let was = self.fast;
+        if pressed && r.is_pointer_button_down_on() && !touch && !is_images(item) && !is_live(item) && self.playing() {
+            self.hold = Some(now);
+        }
+        if !down {
+            self.hold = None;
+        }
+        self.fast = self.hold.is_some_and(|t| now - t >= HOLD);
+        if self.fast != was {
+            ui.ctx().request_repaint();
+        } else if let Some(t) = self.hold.filter(|_| !self.fast) {
+            ui.ctx().request_repaint_after(Duration::from_secs_f64((HOLD - (now - t)).max(0.0) + 0.005));
+        }
+        was || self.fast
     }
 
     pub(in crate::shared) fn pop_like(&self, ctx: &egui::Context) {

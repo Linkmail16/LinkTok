@@ -5,14 +5,14 @@ use super::stickers::{Choice, StickerPicker};
 use super::{Link, Messages, Reply, WhisperTo, when};
 use crate::anim::{self, Ease};
 use crate::app::AppCtx;
-use crate::components::{Avatar, LkButton, Popup, Side, Spinner, at, touch_as};
+use crate::components::{Avatar, LkButton, Popup, Side, Spinner, at, pastes_media, touch_as};
 use crate::icons::Icon;
 use crate::images::Img;
 use crate::paint;
 use crate::shared::SharePopup;
 use crate::text::{self, Regular, SemiBold};
 use crate::theme::{rgb, theme};
-use egui::{Align2, Color32, CursorIcon, Event, Id, Key, Modifiers, Rect, ScrollArea, Sense, Stroke, Ui, pos2, vec2};
+use egui::{Align2, Color32, CursorIcon, Id, Key, Modifiers, Rect, ScrollArea, Sense, Stroke, Ui, pos2, vec2};
 use lk_dm::{Attachment, Dm, Kind, Mention, MentionTarget, Message, Quote, SendOptions, Whisper};
 use lk_lang::tr;
 use std::collections::{HashMap, VecDeque};
@@ -392,31 +392,7 @@ impl Messages {
                 None => *go = true,
             }
         }
-        let mut paste = false;
-        ui.input_mut(|i| {
-            let mut told = false;
-            i.events.retain(|e| match e {
-                Event::Paste(_) => {
-                    told = true;
-                    let media = has_media();
-                    paste |= media;
-                    !media
-                }
-                Event::PasteImage(_) => {
-                    (told, paste) = (true, true);
-                    false
-                }
-                _ => true,
-            });
-            self.input.v_down |= told;
-            for e in &i.events {
-                if let Event::Key { key: Key::V, pressed, .. } = e {
-                    paste |= !*pressed && !self.input.v_down;
-                    self.input.v_down = *pressed;
-                }
-            }
-        });
-        if paste {
+        if pastes_media(ui, &mut self.input.v_down) {
             self.paste(cx);
         }
     }
@@ -797,10 +773,6 @@ fn put_lines(ui: &Ui, r: Rect, lines: Vec<(String, f32, Color32)>) -> f32 {
 
 pub fn connected(cx: &AppCtx) -> bool {
     cx.clients.dm.connected() || !crate::dev::hooks().me.is_empty()
-}
-
-fn has_media() -> bool {
-    lk_desktop::clipboard::has_media()
 }
 
 fn mention_list(ui: &Ui, base: egui::Pos2, width: f32, people: &[(Person, bool)], cx: &AppCtx) -> Option<Person> {

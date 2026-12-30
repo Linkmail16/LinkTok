@@ -224,6 +224,11 @@ impl std::ops::Deref for Player {
 }
 
 impl Player {
+    #[cfg(test)]
+    pub(crate) fn fake(inner: Rc<dyn Playback>, media: Media) -> Self {
+        Self { inner, media, last: Cell::default() }
+    }
+
     pub fn frame(&self, ctx: &egui::Context) -> Option<VideoFrame> {
         let now = ctx.cumulative_frame_nr();
         let (seen, last) = self.last.get();

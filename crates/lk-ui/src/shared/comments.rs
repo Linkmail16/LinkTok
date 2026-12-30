@@ -4,11 +4,13 @@ mod view;
 use super::{SharePopup, UserCard};
 use crate::app::AppCtx;
 use crate::clients::Event;
-use crate::components::{Candidate, CommentInput, MentionRange, turn};
+use crate::components::{Attached, Candidate, CommentInput, Media, MentionRange, turn};
+use crate::pages::messages::stickers::{Choice, StickerPicker};
 use lk_api::CaptchaEvent;
 use lk_lang::tr;
 use lk_model::{Comment, Item, Mention};
 use std::collections::{HashMap, HashSet};
+use std::path::PathBuf;
 use std::time::Instant;
 
 struct Thread {
@@ -36,6 +38,17 @@ impl Thread {
     fn remaining(&self) -> i64 {
         (self.c.replies - self.visible() as i64).max(0)
     }
+}
+
+type Draft = (String, Option<Attached>);
+type Photo = (String, PathBuf);
+
+fn first_image(files: Vec<PathBuf>) -> Option<PathBuf> {
+    let known = |f: &PathBuf| {
+        let ext = f.extension().unwrap_or_default().to_string_lossy().to_lowercase();
+        lk_desktop::dialogs::IMAGES.extensions.contains(&ext.as_str())
+    };
+    files.into_iter().find(known)
 }
 
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -87,7 +100,8 @@ pub struct CommentsPanel {
     input: CommentInput,
     posting: bool,
     sent: Option<Reply>,
-    left: Option<(String, Option<String>)>,
+    sent_media: Option<Attached>,
+    left: Option<(String, Option<Draft>)>,
     reply: Option<Reply>,
     reply_input: CommentInput,
     reveal: bool,
@@ -99,6 +113,9 @@ pub struct CommentsPanel {
 
     card: UserCard,
     share: SharePopup,
+    stickers: StickerPicker,
+    stickers_at: (egui::Rect, bool),
+    picked: (crossbeam_channel::Sender<Photo>, crossbeam_channel::Receiver<Photo>),
 
     track: bool,
     opened: Instant,
@@ -123,6 +140,7 @@ impl CommentsPanel {
             input: CommentInput::default(),
             posting: false,
             sent: None,
+            sent_media: None,
             left: None,
             reply: None,
             reply_input: CommentInput::default(),
@@ -134,6 +152,9 @@ impl CommentsPanel {
             translations: HashMap::new(),
             card: UserCard::default(),
             share: SharePopup::default(),
+            stickers: StickerPicker::default(),
+            stickers_at: (egui::Rect::NOTHING, false),
+            picked: crossbeam_channel::unbounded(),
             track: false,
             opened: Instant::now(),
             scrolled: false,
@@ -159,8 +180,8 @@ impl CommentsPanel {
 
     pub(super) fn follow(&mut self, item: &Item, cx: &AppCtx) {
         if self.posting {
-            let text = self.sent.take().is_none().then(|| self.input.text.clone());
-            self.left = Some((self.video_id.clone(), text));
+            let draft = self.sent.take().is_none().then(|| (self.input.text.clone(), self.input.attached.clone()));
+            self.left = Some((self.video_id.clone(), draft));
         }
         (self.video_id, self.total) = (item.id.clone(), item.stats.comments);
         self.first.clear();
@@ -234,18 +255,95 @@ impl CommentsPanel {
     fn stop_reply(&mut self) {
         self.reply = None;
         self.reply_input = CommentInput::default();
+        if self.stickers_at.1 {
+            self.stickers.close();
+        }
+    }
+
+    pub(super) fn menu_open(&self) -> bool {
+        self.stickers.is_open() || self.input.menu_open() || self.reply_input.menu_open()
+    }
+
+    fn close_menus(&mut self) {
+        self.stickers.close();
+        self.input.close_menu();
+        self.reply_input.close_menu();
+    }
+
+    fn ask_photo(&self, reply: bool, cx: &AppCtx) {
+        let to = self.reply.as_ref().filter(|_| reply).map_or(String::new(), |r| r.at().to_owned());
+        let (tx, wake) = (self.picked.0.clone(), cx.clients.wake.clone());
+        lk_desktop::dialogs::pick_file(lk_desktop::window::in_front(), tr!("Foto"), lk_desktop::dialogs::IMAGES, move |f| {
+            let _ = tx.send((to, f));
+            wake();
+        });
+    }
+
+    fn paste(&self, reply: bool, cx: &AppCtx) {
+        let to = self.reply.as_ref().filter(|_| reply).map_or(String::new(), |r| r.at().to_owned());
+        let (dm, tx, wake) = (cx.clients.dm.clone(), self.picked.0.clone(), cx.clients.wake.clone());
+        std::thread::spawn(move || {
+            if let Some(f) = first_image(dm.clipboard_media()) {
+                let _ = tx.send((to, f));
+                wake();
+            }
+        });
+    }
+
+    fn ask_sticker(&mut self, at: egui::Rect, reply: bool, cx: &AppCtx) {
+        self.stickers_at = (at, reply);
+        self.stickers.open(cx);
+    }
+
+    fn take_picked(&mut self) {
+        while let Ok((to, file)) = self.picked.1.try_recv() {
+            let input = match self.reply.as_ref().map(|r| r.at()) {
+                _ if to.is_empty() => &mut self.input,
+                Some(at) if at == to => {
+                    self.reveal = true;
+                    &mut self.reply_input
+                }
+                _ => continue,
+            };
+            input.attached = Some(Attached { image: crate::images::local(&file), what: Media::Photo(file) });
+            input.focus();
+        }
+    }
+
+    fn sticker_chosen(&mut self, choice: Choice, cx: &mut AppCtx) {
+        let found = match choice {
+            Choice::Saved(id) => cx.clients.dm.sticker(&id),
+            Choice::New(s) => Some((s.url.clone(), s)).map(|(url, s)| (*s, url)),
+        };
+        let Some((sticker, image)) = found else { return cx.toast(tr!("Sticker desconocido"), "alert") };
+        self.reveal |= self.stickers_at.1;
+        let input = if self.stickers_at.1 { &mut self.reply_input } else { &mut self.input };
+        input.attached = Some(Attached { image, what: Media::Sticker(sticker.into()) });
+        input.focus();
     }
 
     fn publish(&mut self, text: &str, mentions: &[MentionRange], reply: Option<Reply>, cx: &AppCtx) {
         if self.posting {
             return;
         }
+        let hooks = crate::dev::hooks();
+        if hooks.testing && hooks.comment != self.video_id {
+            return println!("dev: no se comenta");
+        }
         self.posting = true;
         let mentions: Vec<Mention> =
             mentions.iter().map(|m| Mention { start: m.start, end: m.end, uid: m.id.clone(), ..Default::default() }).collect();
         let (cid, to) = reply.as_ref().map_or(("", ""), |r| (&r.cid, &r.to));
-        cx.clients.api.post_comment(&self.video_id, text, &mentions, cid, to);
-        self.sent = reply;
+        let attached = if reply.is_some() { &self.reply_input } else { &self.input }.attached.clone();
+        let (dm, what) = (cx.clients.dm.clone(), attached.as_ref().map(|a| a.what.clone()));
+        cx.clients.api.post_comment_with(&self.video_id, text, &mentions, cid, to, async move {
+            match what {
+                Some(Media::Photo(file)) => dm.upload_comment_photo(&file).await.map(Some),
+                Some(Media::Sticker(s)) => dm.comment_sticker(&s).map(Some),
+                None => Ok(None),
+            }
+        });
+        (self.sent, self.sent_media) = (reply, attached);
     }
 
     fn like(&mut self, at: Place, cx: &AppCtx) {
@@ -293,7 +391,9 @@ impl CommentsPanel {
     pub fn event(&mut self, e: &Event, cx: &mut AppCtx) {
         self.card.event(e, cx);
         self.share.event(e, cx);
+        self.stickers.event(e);
         match e {
+            Event::Dm(lk_dm::Event::StickersChanged) => self.stickers.reload(cx),
             Event::Api(e) => self.api(e, cx),
             Event::Captcha(CaptchaEvent::Solved) if !self.error.is_empty() => self.reload(cx),
             _ => {}
@@ -340,9 +440,9 @@ impl CommentsPanel {
                 cx.toast(tr!("No se pudieron cargar las respuestas"), "alert");
             }
             CommentPosted { item_id, .. } if self.left.as_ref().is_some_and(|l| l.0 == *item_id) => {
-                let text = self.left.take().and_then(|l| l.1);
-                let said = if text.is_some() { tr!("Comentario publicado") } else { tr!("Respuesta publicada") };
-                if text.is_some_and(|t| t == self.input.text) {
+                let draft = self.left.take().and_then(|l| l.1);
+                let said = if draft.is_some() { tr!("Comentario publicado") } else { tr!("Respuesta publicada") };
+                if draft.is_some_and(|d| d.0 == self.input.text && d.1 == self.input.attached) {
                     self.input.clear();
                 }
                 cx.toast(said, "message");
@@ -396,7 +496,15 @@ impl CommentsPanel {
 
     fn posted(&mut self, comment: &Comment, cx: &mut AppCtx) {
         self.posting = false;
+        self.total += 1;
         let sent = self.sent.take();
+        let mut comment = comment.clone();
+        if let Some(Attached { image, what: Media::Sticker(s) }) = self.sent_media.take()
+            && comment.sticker.is_empty()
+        {
+            (comment.sticker, comment.media_w, comment.media_h) = (image, s.w.max(0) as u32, s.h.max(0) as u32);
+            comment.sticker_json = serde_json::to_string(&s).unwrap_or_default();
+        }
         if sent.is_none() {
             self.input.clear();
         } else if self.reply == sent {
@@ -404,11 +512,11 @@ impl CommentsPanel {
         }
         let thread = self.threads.iter_mut().find(|t| !comment.reply_id.is_empty() && t.c.id == comment.reply_id);
         let Some(t) = thread else {
-            self.threads.insert(0, comment.clone().into());
+            self.threads.insert(0, comment.into());
             self.to_top = true;
             return cx.toast(tr!("Comentario publicado"), "message");
         };
-        let mut c = comment.clone();
+        let mut c = comment;
         if let Some(to) = sent.filter(|s| !s.to.is_empty() && c.reply_to_nick.is_empty() && c.reply_to.is_empty()) {
             (c.reply_to_nick, c.reply_to_cid) = (to.name, to.to);
         }
@@ -424,6 +532,8 @@ impl CommentsPanel {
         match name {
             "say" => self.reply_input.text = arg.into(),
             "below" => self.input.text = arg.into(),
+            "attach" => self.picked.0.send((String::new(), arg.into())).ok()?,
+            "attach-reply" => self.picked.0.send((self.reply.as_ref()?.at().to_owned(), arg.into())).ok()?,
             "cancel" => self.stop_reply(),
             "translate-comments" => {
                 let all = |(i, t): (usize, &Thread)| {
@@ -495,7 +605,7 @@ mod tests {
         assert_eq!(p.get((1, None)).map(|c| (c.liked, c.likes)), Some((false, 5)));
 
         p.event(&Event::Api(lk_api::Event::CommentDeleted { cid: "r1".into(), ok: true, error: String::new() }), &mut cx);
-        assert_eq!((p.threads[0].replies.len(), p.threads[0].shown, p.threads[0].c.replies, p.total), (2, 0, 5, 2));
+        assert_eq!((p.threads[0].replies.len(), p.threads[0].shown, p.threads[0].c.replies, p.total), (2, 0, 5, 3));
     }
 
     #[test]
@@ -543,6 +653,56 @@ mod tests {
             received(&mut p, vec![comment("a", 0, &[]), comment("b", 0, &[])], &mut cx);
         }
         assert_eq!(p.threads.len(), 2);
+    }
+
+    #[test]
+    fn con_un_sticker() {
+        let ctx = egui::Context::default();
+        let mut cx = AppCtx::offline(&ctx);
+        let mut p = panel(&cx);
+        let s = lk_dm::Sticker { id: "7".into(), uri: "u".into(), w: 300, h: 150, url: "https://a/s.webp".into(), ..Default::default() };
+        p.sticker_chosen(Choice::New(s.clone().into()), &mut cx);
+        assert!(p.input.attached.is_some() && p.reply_input.attached.is_none());
+        p.publish("", &[], None, &cx);
+        p.event(&Event::Api(lk_api::Event::CommentPosted { item_id: "1".into(), comment: comment("x", 0, &[]).into() }), &mut cx);
+        let c = &p.threads[0].c;
+        assert_eq!((c.sticker.as_str(), c.media_w, c.media_h, p.input.attached.is_none()), ("https://a/s.webp", 300, 150, true));
+        assert_eq!(serde_json::from_str::<lk_dm::Sticker>(&c.sticker_json).unwrap(), s);
+        p.publish("hola", &[], None, &cx);
+        p.event(&Event::Api(lk_api::Event::CommentPosted { item_id: "1".into(), comment: comment("y", 0, &[]).into() }), &mut cx);
+        assert!(p.threads[0].c.sticker.is_empty());
+        p.sticker_chosen(Choice::New(s.into()), &mut cx);
+        p.publish("", &[], None, &cx);
+        p.event(&Event::Api(lk_api::Event::CommentPostError { item_id: "1".into(), message: "no".into() }), &mut cx);
+        assert!(p.input.attached.is_some() && !p.posting);
+    }
+
+    #[test]
+    fn la_foto_va_a_la_caja_que_la_pidio() {
+        let ctx = egui::Context::default();
+        let mut cx = AppCtx::offline(&ctx);
+        let mut p = panel(&cx);
+        received(&mut p, vec![comment("a", 0, &[]), comment("b", 0, &[])], &mut cx);
+        p.start_reply((0, None));
+        for to in ["a", "b"] {
+            p.picked.0.send((to.into(), "f.jpg".into())).unwrap();
+            p.take_picked();
+            assert!(p.input.attached.is_none());
+        }
+        assert_eq!(p.reply_input.attached.take().map(|a| a.what), Some(Media::Photo("f.jpg".into())));
+        p.picked.0.send(("b".into(), "g.jpg".into())).unwrap();
+        p.take_picked();
+        assert!(p.reply_input.attached.is_none());
+        p.picked.0.send((String::new(), "h.jpg".into())).unwrap();
+        p.take_picked();
+        assert!(p.input.attached.is_some());
+    }
+
+    #[test]
+    fn de_lo_pegado_solo_una_imagen() {
+        let pick = |l: &[&str]| first_image(l.iter().map(Into::into).collect());
+        assert_eq!(pick(&["a.txt", "b.PNG", "c.jpg"]), Some("b.PNG".into()));
+        assert_eq!(pick(&["a.mp4", "sin"]), None);
     }
 
     #[test]

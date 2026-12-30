@@ -58,7 +58,7 @@ And also:
 - **Sign in** with a QR code, or with the cookies of your browser in whatever format you have them.
 - **Made for the desktop:** notifications, tray icon, keyboard shortcuts, `Ctrl+K` to jump anywhere, and a limit for the space it uses.
 
-**Not there yet:** voice messages and calls (TikTok only allows them from its phone app), uploading videos, reposting, collections and playlists, reporting, posting stickers or pictures in comments, voting in polls, buying coins, sending gifts, and macOS.
+**Not there yet:** voice messages and calls (TikTok only allows them from its phone app), uploading videos, reposting, collections and playlists, reporting, voting in polls, buying coins, sending gifts, and macOS.
 
 ## Install
 

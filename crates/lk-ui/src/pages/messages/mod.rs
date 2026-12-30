@@ -14,7 +14,7 @@ mod panel;
 mod peek;
 mod people;
 mod row;
-mod stickers;
+pub(crate) mod stickers;
 mod streak;
 mod viewer;
 mod when;

@@ -58,7 +58,7 @@ Y además:
 - **Inicia sesión** con un código QR o con las cookies de tu navegador, en el formato que las tengas.
 - **Hecho para el escritorio:** avisos, icono junto al reloj, atajos de teclado, `Ctrl+K` para ir a cualquier parte y un límite para el espacio que ocupa.
 
-**Lo que falta:** notas de voz y llamadas (TikTok solo las permite desde su app del teléfono), subir videos, republicar, colecciones y listas, denunciar, publicar stickers o imágenes en los comentarios, votar en encuestas, comprar monedas, mandar regalos y macOS.
+**Lo que falta:** notas de voz y llamadas (TikTok solo las permite desde su app del teléfono), subir videos, republicar, colecciones y listas, denunciar, votar en encuestas, comprar monedas, mandar regalos y macOS.
 
 ## Instalar
 

@@ -58,6 +58,18 @@ impl Api {
     }
 
     pub fn post_comment(&self, item_id: &str, text: &str, mentions: &[Mention], reply_id: &str, reply_to_reply_id: &str) {
+        self.post_comment_with(item_id, text, mentions, reply_id, reply_to_reply_id, async { Ok(None) });
+    }
+
+    pub fn post_comment_with(
+        &self,
+        item_id: &str,
+        text: &str,
+        mentions: &[Mention],
+        reply_id: &str,
+        reply_to_reply_id: &str,
+        media: impl Future<Output = lk_net::Result<Option<(&'static str, Value)>>> + Send + 'static,
+    ) {
         let item_id = item_id.to_owned();
         if !self.has_session() {
             return self.emit(Event::CommentPostError { item_id, message: lk_lang::text(NO_SESSION).into() });
@@ -69,6 +81,11 @@ impl Api {
             q.extend(query!["reply_id" => reply_id, "reply_to_reply_id" => inner]);
         }
         self.run(move |api| async move {
+            match media.await {
+                Ok(Some((field, value))) => q.push((field, enc(&json::compact(&value)))),
+                Ok(None) => {}
+                Err(message) => return api.emit(Event::CommentPostError { item_id, message }),
+            }
             api.emit(match api.sec_post("/api/comment/publish/", &q, &video_page(&item_id)).await {
                 Ok(o) => Event::CommentPosted { item_id, comment: parse_comment(o.at("comment")).into() },
                 Err((_, message)) => Event::CommentPostError { item_id, message },

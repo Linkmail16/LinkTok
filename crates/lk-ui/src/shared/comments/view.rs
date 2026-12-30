@@ -169,7 +169,12 @@ impl CommentsPanel {
         let b = IconButton::new("x").size(30.0).icon_size(14.0).color(t.text).fill(t.surface_hi, t.surface_hover);
         let mut close = b.ui(&mut ui.new_child(UiBuilder::new().scope_id(id.with("cerrar")).max_rect(x))).clicked();
 
-        let foot = card.bottom() - 66.0;
+        self.take_picked();
+        if self.menu_open() && ui.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::Escape)) {
+            self.close_menus();
+        }
+        let tall = self.input.height();
+        let foot = card.bottom() - 24.0 - tall;
         let mut top = card.top() + 54.0;
         if !self.search_word.is_empty() {
             let r = Rect::from_min_max(pos2(card.left() + 1.0, top), pos2(card.right() - 1.0, top + 40.0));
@@ -189,16 +194,22 @@ impl CommentsPanel {
         let y = card.bottom() - 33.0;
         let me = cx.me.as_ref().map_or("", |m| &m.avatar);
         Avatar::new(me).size(36.0).paint(ui.painter(), pos2(card.left() + 32.0, y), cx);
-        let r = Rect::from_min_max(pos2(card.left() + 60.0, y - 21.0), pos2(card.right() - 12.0, y + 21.0));
+        let r = Rect::from_min_max(pos2(card.left() + 60.0, y + 21.0 - tall), pos2(card.right() - 12.0, y + 21.0));
         let mut child = ui.new_child(UiBuilder::new().scope_id(id.with("escribir")).max_rect(r));
         let busy = self.posting && self.sent.is_none();
         match self.input.show(&mut child, cx, tr!("Añadir comentario…"), false, busy) {
             Some(Submitted::Text(text, mentions)) => self.publish(&text, &mentions, None, cx),
             Some(Submitted::Cancelled) => close = true,
+            Some(Submitted::AskPhoto) => self.ask_photo(false, cx),
+            Some(Submitted::Pasted) => self.paste(false, cx),
+            Some(Submitted::AskSticker(at)) => self.ask_sticker(at, false, cx),
             None => {}
         }
         if (self.input.wants_candidates || self.reply_input.wants_candidates) && !std::mem::replace(&mut self.candidates_asked, true) {
             cx.clients.api.fetch_mention_candidates();
+        }
+        if let Some(choice) = self.stickers.show(ui.ctx(), self.stickers_at.0, cx) {
+            self.sticker_chosen(choice, cx);
         }
         self.card.show(ui.ctx(), cx);
         self.share.show(ui.ctx(), cx);
@@ -295,6 +306,9 @@ impl CommentsPanel {
             }
             Act::Delete => self.deleting = Some((cid, Instant::now())),
             Act::Post(Submitted::Cancelled) => self.stop_reply(),
+            Act::Post(Submitted::AskPhoto) => self.ask_photo(true, cx),
+            Act::Post(Submitted::Pasted) => self.paste(true, cx),
+            Act::Post(Submitted::AskSticker(at)) => self.ask_sticker(at, true, cx),
             Act::Post(Submitted::Text(text, mentions)) => {
                 let reply = self.reply.clone();
                 self.publish(&text, &mentions, reply, cx);

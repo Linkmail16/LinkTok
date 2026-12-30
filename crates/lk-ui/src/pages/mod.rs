@@ -13,7 +13,7 @@ mod list_feed;
 mod live;
 mod live_room;
 mod login;
-mod messages;
+pub(crate) mod messages;
 mod music;
 mod notifications;
 mod profile;

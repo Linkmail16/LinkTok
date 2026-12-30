@@ -88,6 +88,8 @@ group!(Playback playback set_playback "playback" {
     skip_flashing "skipFlashing": bool = false,
     hide_lives "hideLives": bool = false,
     translate "translateVideos": bool = false,
+    volume "volume": i32 = 80,
+    muted "muted": bool = false,
 });
 group!(AppPrefs app set_app "app" {
     close_to_tray "closeToTray": bool = false,

@@ -349,6 +349,7 @@ impl Shell {
     }
 
     fn update(&mut self, ctx: &Context) {
+        self.cx.keep_volume();
         for e in self.cx.clients.poll() {
             if matches!(e, crate::clients::Event::Language) {
                 crate::text::reload(ctx);
@@ -743,6 +744,7 @@ impl eframe::App for Shell {
     }
 
     fn on_exit(&mut self, _: Option<&eframe::glow::Context>) {
+        self.cx.keep_volume();
         self.cx.media.save_speed();
         self.cx.clients.captcha.dismiss();
     }

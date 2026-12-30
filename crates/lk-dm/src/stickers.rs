@@ -225,6 +225,17 @@ fn card(x: &Sticker) -> Pb {
         .bytes(200, Pb::new().bytes(1, meta))
 }
 
+fn comment_info(x: &Sticker) -> Value {
+    let mut o = json!({
+        "id": x.id, "uri": x.uri, "url": x.url, "width": x.w, "height": x.h, "sticker_type": x.kind, "creator_name": "",
+        "recommend_sub_type": 0,
+    });
+    if let Some(set) = x.set.parse::<u64>().ok().filter(|s| *s > 0) {
+        o["source_sticker_set_id"] = set.into();
+    }
+    o
+}
+
 fn strings(v: &Value) -> Vec<String> {
     v.list().iter().map(Js::text).collect()
 }
@@ -481,6 +492,22 @@ impl Dm {
         }
         out.retain(|s| !s.stickers.is_empty());
         out
+    }
+
+    pub fn sticker(&self, id: &str) -> Option<(Sticker, String)> {
+        let me = &self.0;
+        let f = &mut *me.favorites.lock();
+        let x = me.find_sticker(f, &me.own(), id)?;
+        let image = me.sticker_image(f, &x);
+        Some((x, image))
+    }
+
+    pub fn comment_sticker(&self, x: &Sticker) -> Result<(&'static str, Value)> {
+        if !valid(&x.id) || x.uri.is_empty() {
+            return Err(tr!("Sticker desconocido").into());
+        }
+        self.0.remember_sticker(x);
+        Ok(("sticker_info", comment_info(x)))
     }
 
     pub fn send_sticker_id(&self, conv_id: &str, id: &str, reply_to: Option<&crate::Message>) -> String {

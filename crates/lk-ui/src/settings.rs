@@ -125,6 +125,23 @@ mod tests {
     use super::*;
 
     #[test]
+    fn el_volumen_se_recuerda() {
+        let ctx = egui::Context::default();
+        let mut cx = crate::app::AppCtx::offline(&ctx);
+        let saved = |cx: &crate::app::AppCtx| {
+            let p = Settings::new(cx.clients.api.prefs().clone()).playback;
+            (p.volume, p.muted)
+        };
+        assert_eq!((saved(&cx), cx.state.volume, cx.state.muted), ((80, false), 0.8, false));
+        cx.state.nudge_volume(-0.55);
+        cx.keep_volume();
+        assert_eq!(saved(&cx), (25, false));
+        cx.state.toggle_mute();
+        cx.keep_volume();
+        assert_eq!(saved(&cx), (25, true));
+    }
+
+    #[test]
     fn elegir_tema_y_busquedas() {
         let prefs = Prefs::memory();
         let mut s = Settings::new(prefs.clone());

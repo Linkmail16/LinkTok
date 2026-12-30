@@ -15,7 +15,7 @@ pub use avatar::{Avatar, story_ring};
 pub use buttons::{ActionButton, FollowButton, IconButton, LkButton, Toggle, pop};
 pub use cover_glow::CoverGlow;
 pub use emoji::{EmojiPicker, GROUPS as EMOJI_GROUPS};
-pub use input::{Candidate, CommentInput, LkInput, MentionRange, Submitted, escaped, field, type_in};
+pub use input::{Attached, Candidate, CommentInput, LkInput, Media, MentionRange, Submitted, escaped, field, pastes_media, type_in};
 pub use language::LanguagePicker;
 pub use list::{Grid, List, is_new, scroll, turn};
 pub use popup::{MenuItem, Modal, Popup, Side, menu};

@@ -2,11 +2,13 @@ use super::{Avatar, EmojiPicker, IconButton, Popup, Side, Spinner, at, touch_as}
 use crate::anim;
 use crate::app::AppCtx;
 use crate::icons::Icon;
+use crate::images::Img;
 use crate::text::{self, Regular, SemiBold};
 use crate::theme::theme;
 use egui::text::{CCursor, CCursorRange, CharIndex};
 use egui::text_edit::TextEditState;
-use egui::{Align2, Color32, Frame, Id, Key, Margin, Modifiers, Rect, Response, Sense, Stroke, TextEdit, Ui, pos2, vec2};
+use egui::{Align2, Color32, Event, Frame, Id, Key, Margin, Modifiers, Rect, Response, Sense, Stroke, TextEdit, Ui, pos2, vec2};
+use lk_lang::tr;
 
 pub fn field<'a>(text: &'a mut String, id: Id, hint: &str, size: f32) -> TextEdit<'a> {
     let t = theme();
@@ -40,6 +42,34 @@ pub fn escaped(ui: &Ui, id: Id) -> bool {
     let now = ui.memory(|m| m.has_focus(id));
     let had = ui.data_mut(|d| std::mem::replace(d.get_temp_mut_or_default::<bool>(key), now));
     had && ui.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Escape))
+}
+
+pub fn pastes_media(ui: &Ui, v_down: &mut bool) -> bool {
+    let mut paste = false;
+    ui.input_mut(|i| {
+        let mut told = false;
+        i.events.retain(|e| match e {
+            Event::Paste(_) => {
+                told = true;
+                let media = lk_desktop::clipboard::has_media();
+                paste |= media;
+                !media
+            }
+            Event::PasteImage(_) => {
+                (told, paste) = (true, true);
+                false
+            }
+            _ => true,
+        });
+        *v_down |= told;
+        for e in &i.events {
+            if let Event::Key { key: Key::V, pressed, .. } = e {
+                paste |= !*pressed && !*v_down;
+                *v_down = *pressed;
+            }
+        }
+    });
+    paste
 }
 
 fn byte_at(text: &str, chars: usize) -> usize {
@@ -155,14 +185,30 @@ pub struct MentionRange {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+pub struct Attached {
+    pub image: String,
+    pub what: Media,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum Media {
+    Photo(std::path::PathBuf),
+    Sticker(Box<lk_dm::Sticker>),
+}
+
+#[derive(Clone, Debug, PartialEq)]
 pub enum Submitted {
     Text(String, Vec<MentionRange>),
+    AskPhoto,
+    AskSticker(Rect),
+    Pasted,
     Cancelled,
 }
 
 #[derive(Default)]
 pub struct CommentInput {
     pub text: String,
+    pub attached: Option<Attached>,
     pub candidates: Vec<Candidate>,
     pub wants_candidates: bool,
     picked: Vec<(String, String)>,
@@ -170,9 +216,13 @@ pub struct CommentInput {
     query: Option<(String, usize)>,
     emojis: EmojiPicker,
     pop: Popup,
+    more: Popup,
     focus: bool,
+    v_down: bool,
     id: Option<Id>,
 }
+
+const PREVIEW: f32 = 80.0;
 
 impl CommentInput {
     pub fn with_text(text: &str) -> Self {
@@ -185,8 +235,21 @@ impl CommentInput {
 
     pub fn clear(&mut self) {
         self.text.clear();
+        self.attached = None;
         self.picked.clear();
         self.query = None;
+    }
+
+    pub fn height(&self) -> f32 {
+        if self.attached.is_some() { 42.0 + PREVIEW } else { 42.0 }
+    }
+
+    pub fn menu_open(&self) -> bool {
+        self.more.is_open()
+    }
+
+    pub fn close_menu(&mut self) {
+        self.more.close();
     }
 
     fn update_query(&mut self, at: Option<usize>, focused: bool) {
@@ -236,9 +299,67 @@ impl CommentInput {
         self.focus = true;
     }
 
+    fn preview(&mut self, ui: &mut Ui, at: egui::Pos2, busy: bool, cx: &AppCtx) {
+        let Some(a) = &self.attached else { return };
+        let t = theme();
+        let r = Rect::from_min_size(at + vec2(4.0, 2.0), vec2(PREVIEW - 10.0, PREVIEW - 10.0));
+        let p = ui.painter();
+        p.rect_filled(r, 10.0, t.surface_hi);
+        match cx.images.cover(&a.image, r.size()) {
+            Img::Ready(i) => {
+                let k = (r.width() / i.natural.x).min(r.height() / i.natural.y);
+                let fit = Rect::from_center_size(r.center(), i.natural * k);
+                crate::paint::image(p, fit, 8.0, i.texture.id(), i.texture.size_vec2(), Color32::WHITE);
+            }
+            Img::Loading => Spinner::new().size(18.0).paint(p, r.center()),
+            Img::Failed => Icon::new("alert").size(18.0).color(t.text_mute).paint(p, r.center()),
+        }
+        if busy {
+            return;
+        }
+        let c = r.right_top() + vec2(-2.0, 4.0);
+        let x = touch_as(ui, Rect::from_center_size(c, vec2(24.0, 24.0)), "quitar lo puesto");
+        ui.painter().circle_filled(c, 10.0, if x.hovered() { t.text } else { t.text_dim });
+        Icon::new("x").size(11.0).stroke(2.6).color(t.surface).paint(ui.painter(), c);
+        if x.clicked() {
+            self.attached = None;
+            self.focus = true;
+        }
+    }
+
+    fn more_menu(&mut self, ui: &Ui, anchor: Rect) -> Option<Submitted> {
+        let t = theme();
+        let items = [("images", tr!("Foto")), ("sticker", tr!("Stickers"))];
+        let font = text::font(14.0, Regular);
+        let wide = items.iter().map(|i| text::width(ui.painter(), i.1, font.clone())).fold(0.0, f32::max).ceil();
+        self.more.width((wide + 64.0).clamp(150.0, 260.0)).style(6.0, 14.0);
+        let picked = self.more.show(ui.ctx(), anchor, Side::AboveRight, |ui| {
+            let mut picked = None;
+            for (i, (icon, label)) in items.iter().enumerate() {
+                let (r, _) = ui.allocate_exact_size(vec2(ui.available_width(), 40.0), Sense::hover());
+                let m = touch_as(ui, r, i);
+                if m.hovered() {
+                    ui.painter().rect_filled(r, 8.0, t.surface_hover);
+                }
+                Icon::new(icon).size(18.0).color(t.text).paint(ui.painter(), pos2(r.left() + 20.0, r.center().y));
+                let at = pos2(r.left() + 40.0, r.center().y);
+                text::elide(ui.painter(), at, Align2::LEFT_CENTER, label, font.clone(), t.text, r.width() - 48.0);
+                if m.clicked() {
+                    picked = Some(i);
+                }
+            }
+            picked
+        });
+        let i = picked.flatten()?;
+        self.more.close();
+        Some(if i == 0 { Submitted::AskPhoto } else { Submitted::AskSticker(anchor) })
+    }
+
     pub fn show(&mut self, ui: &mut Ui, cx: &AppCtx, hint: &str, reply: bool, busy: bool) -> Option<Submitted> {
         let t = theme();
-        let (row, _) = ui.allocate_exact_size(vec2(ui.available_width(), 42.0), Sense::hover());
+        let (all, _) = ui.allocate_exact_size(vec2(ui.available_width(), self.height()), Sense::hover());
+        let row = all.with_min_y(all.bottom() - 42.0);
+        self.preview(ui, all.min, busy, cx);
         let id = *self.id.get_or_insert_with(|| ui.unique_id().with("comentario"));
         let mut out = None;
         let cy = row.center().y;
@@ -261,15 +382,22 @@ impl CommentInput {
                 None => go = true,
             }
         }
+        if focused && pastes_media(ui, &mut self.v_down) && !busy {
+            out = Some(Submitted::Pasted);
+        }
         if escaped(ui, id) {
             if self.emojis.is_open() {
                 self.emojis.close();
+            } else if self.more.is_open() {
+                self.more.close();
             } else if self.query.take().is_none() {
                 out = Some(Submitted::Cancelled);
             }
             self.focus = true;
         }
-        let inner = Rect::from_min_max(pos2(bx.left() + 16.0, cy - 9.0), pos2(bx.right() - 70.0, cy + 9.0));
+        let at_button = bx.width() >= 200.0;
+        let slots = if at_button { 3.0 } else { 2.0 };
+        let inner = Rect::from_min_max(pos2(bx.left() + 16.0, cy - 9.0), pos2(bx.right() - 10.0 - 30.0 * slots, cy + 9.0));
         let r = type_in(ui, inner, field(&mut self.text, id, hint, 14.0).char_limit(150));
         if std::mem::take(&mut self.focus) {
             r.request_focus();
@@ -281,20 +409,35 @@ impl CommentInput {
         }
 
         let slot = |n: f32| Rect::from_center_size(pos2(bx.right() - 6.0 - 30.0 * n + 15.0, cy), vec2(30.0, 32.0));
-        let a = touch_as(ui, slot(2.0), "arroba");
-        text::draw(
-            ui.painter(),
-            slot(2.0).center() - vec2(0.0, 1.0),
-            Align2::CENTER_CENTER,
-            "@",
-            text::font(20.0, SemiBold),
-            if a.hovered() { t.text } else { t.text_dim },
-        );
-        if a.clicked() {
-            let c = cursor(ui.ctx(), id).unwrap_or(self.text.chars().count());
-            let spaced = c > 0 && self.text.chars().nth(c - 1) != Some(' ');
-            self.insert(ui.ctx(), id, if spaced { " @" } else { "@" });
+        if at_button {
+            let a = touch_as(ui, slot(3.0), "arroba");
+            text::draw(
+                ui.painter(),
+                slot(3.0).center() - vec2(0.0, 1.0),
+                Align2::CENTER_CENTER,
+                "@",
+                text::font(20.0, SemiBold),
+                if a.hovered() { t.text } else { t.text_dim },
+            );
+            if a.clicked() {
+                let c = cursor(ui.ctx(), id).unwrap_or(self.text.chars().count());
+                let spaced = c > 0 && self.text.chars().nth(c - 1) != Some(' ');
+                self.insert(ui.ctx(), id, if spaced { " @" } else { "@" });
+            }
         }
+        let m = touch_as(ui, slot(2.0), "añadir");
+        let color = if busy {
+            t.text_mute
+        } else if m.hovered() || self.more.is_open() {
+            t.text
+        } else {
+            t.text_dim
+        };
+        Icon::new("plus").size(19.0).color(color).paint(ui.painter(), slot(2.0).center());
+        if m.clicked() && !busy {
+            self.more.toggle(ui.ctx());
+        }
+        out = self.more_menu(ui, slot(2.0)).or(out);
         let e = touch_as(ui, slot(1.0), "emojis");
         Icon::new("smile")
             .size(19.0)
@@ -353,7 +496,7 @@ impl CommentInput {
             self.focus = true;
         }
 
-        let ready = !self.text.trim().is_empty() && !busy;
+        let ready = (!self.text.trim().is_empty() || self.attached.is_some()) && !busy;
         let b = IconButton::new("arrow-up")
             .size(32.0)
             .icon_size(18.0)
@@ -426,6 +569,28 @@ mod tests {
         assert_eq!(show(None), (false, None), "no vuelve sola");
         assert!(ctx.text_edit_focused());
         assert_eq!(show(Some(Key::Escape)), (false, Some(Submitted::Cancelled)));
+    }
+
+    #[test]
+    fn pegar_una_imagen_la_pide() {
+        let ctx = egui::Context::default();
+        crate::install(&ctx);
+        let cx = AppCtx::offline(&ctx);
+        let mut c = CommentInput::default();
+        c.focus();
+        let mut show = |events: Vec<Event>, busy| {
+            let mut out = None;
+            ctx.run_ui(egui::RawInput { events, ..Default::default() }, |ui| out = out.take().or(c.show(ui, &cx, "", false, busy)))
+                .drop_without_applying_deltas();
+            out
+        };
+        let v = |pressed| Event::Key { key: Key::V, physical_key: None, pressed, repeat: false, modifiers: Modifiers::NONE };
+        show(vec![], false);
+        show(vec![], false);
+        assert_eq!(show(vec![v(true)], false), None);
+        assert_eq!(show(vec![v(false)], false), None);
+        assert_eq!(show(vec![v(false)], false), Some(Submitted::Pasted));
+        assert_eq!(show(vec![v(false)], true), None, "publicando no se cambia lo puesto");
     }
 
     #[test]

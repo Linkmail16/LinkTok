@@ -157,11 +157,14 @@ pub struct AppCtx {
 impl AppCtx {
     pub fn new(ctx: &egui::Context, images: Images, clients: Clients) -> Self {
         clients.serve(&images);
+        let settings = Settings::new(clients.api.prefs().clone());
+        let mut state = AppState::default();
+        (state.volume, state.muted) = (settings.playback.volume.clamp(0, 100) as f32 / 100.0, settings.playback.muted);
         Self {
             ctx: ctx.clone(),
             images,
-            settings: Settings::new(clients.api.prefs().clone()),
-            state: AppState::default(),
+            settings,
+            state,
             media: Media::new(clients.sender(), clients.wake.clone()),
             clients,
             alerts: Alerts::default(),
@@ -184,6 +187,15 @@ impl AppCtx {
             toast: None,
             confirm: None,
             answers: HashMap::new(),
+        }
+    }
+
+    pub(crate) fn keep_volume(&mut self) {
+        let now = ((self.state.volume * 100.0).round() as i32, self.state.muted);
+        let p = &mut self.settings.playback;
+        if (p.volume, p.muted) != now && !self.ctx.input(|i| i.pointer.any_down()) {
+            (p.volume, p.muted) = now;
+            self.settings.save();
         }
     }
 

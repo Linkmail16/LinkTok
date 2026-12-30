@@ -16,6 +16,7 @@ use lk_lang::tr;
 use lk_model::Item;
 
 pub(super) const RADIUS: f32 = 16.0;
+const JUMPED: std::time::Duration = std::time::Duration::from_millis(900);
 
 pub(crate) fn fade(p: &Painter, rect: Rect, top: f32, bottom: f32, stops: &[(f32, Color32)]) {
     let mut ys: Vec<f32> = stops.iter().map(|s| rect.top() + rect.height() * s.0).collect();
@@ -298,6 +299,13 @@ impl VideoCard {
         p.circle_filled(pos2(x, bar.center().y), 6.0 * k, Color32::WHITE);
     }
 
+    pub(super) fn fast_label(&self, p: &Painter, stage: Rect) {
+        let g = text::galley(p, "2x", text::font(13.0, SemiBold), Color32::WHITE, 100.0, 1);
+        let r = Rect::from_center_size(pos2(stage.center().x, stage.top() + 30.0), g.size() + vec2(28.0, 12.0));
+        p.rect_filled(r, r.height() / 2.0, theme().glass_dark);
+        text::put(p, r.center(), Align2::CENTER_CENTER, g);
+    }
+
     pub(super) fn progress(&mut self, ui: &mut Ui, stage: Rect, id: Id) {
         let Some((duration, seekable)) = self.player.as_ref().map(|p| (p.duration(), p.seekable())) else { return };
         let bar = Rect::from_min_max(pos2(stage.left() + 12.0, stage.bottom() - 24.0), pos2(stage.right() - 12.0, stage.bottom() - 6.0));
@@ -332,6 +340,10 @@ impl VideoCard {
                 player.seek((k as f64 * jump as f64).round() as i64);
             }
             hot = r.hovered() || self.drag.is_some();
+            if let Some(left) = self.jumped.and_then(|t| JUMPED.checked_sub(t.elapsed())) {
+                hot = true;
+                ctx.request_repaint_after(left);
+            }
         } else {
             self.drag = None;
         }

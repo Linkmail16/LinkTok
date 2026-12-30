@@ -275,6 +275,14 @@ impl VideoFeed {
         if [Key::ArrowUp, Key::K, Key::PageUp].into_iter().any(|k| cx.key(k)) {
             self.step(false, "keyboard", cx, out);
         }
+        for (key, forward) in [(Key::ArrowRight, true), (Key::ArrowLeft, false)] {
+            if cx.key(key)
+                && let Some(item) = self.item().cloned()
+                && let Some(c) = self.card()
+            {
+                c.jump(forward, &item);
+            }
+        }
         if cx.key(Key::Space)
             && let Some(c) = self.card()
         {
@@ -292,7 +300,8 @@ impl VideoFeed {
             }
             self.like(&id, on, cx);
         }
-        if self.comments_open && !self.menu.is_open() && !cx.typing && cx.key(Key::Escape) {
+        let theirs = self.comments.as_ref().is_some_and(CommentsPanel::menu_open);
+        if self.comments_open && !theirs && !self.menu.is_open() && !cx.typing && cx.key(Key::Escape) {
             self.close_comments(cx);
         }
     }
