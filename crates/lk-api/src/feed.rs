@@ -283,6 +283,15 @@ impl Api {
         }
     }
 
+    pub async fn item(&self, item_id: &str) -> Result<lk_model::Item, String> {
+        let q = query!["coverFormat" => 2, "itemId" => item_id, "language" => lk_lang::server(), "video_encoding" => "mp4"];
+        let obj = self.get_json("/api/item/detail/", &q, HOME).await?;
+        match status_of(&obj, -1) {
+            0 => parse_item(obj.at("itemInfo").at("itemStruct"), false).ok_or_else(|| tr!("Video no disponible").into()),
+            _ => Err(tr!("Video no disponible").into()),
+        }
+    }
+
     pub fn fetch_item_detail(&self, item_id: &str) {
         let item_id = item_id.to_owned();
         if !self.has_session() {

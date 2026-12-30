@@ -52,6 +52,8 @@ pub struct PlayerError {
     pub message: String,
 }
 
+pub type Cookies = Arc<dyn Fn() -> String + Send + Sync>;
+
 pub type Look = Box<dyn FnOnce(usize) -> Option<(usize, usize, Vec<u8>)> + Send>;
 
 pub trait Playback {
@@ -79,7 +81,7 @@ pub trait Playback {
 
 pub trait Engine {
     fn player(&self, input: Input, options: Options) -> Box<dyn Playback>;
-    fn set_cookies(&self, header: &str);
+    fn set_cookies(&self, source: Cookies);
     fn is_cached(&self, url: &str) -> bool;
     fn note_slow(&self);
     fn pick_variant<'a>(&self, list: &'a [Quality], quality: u32, below: Option<u32>) -> Option<&'a Quality>;
@@ -162,8 +164,8 @@ impl Media {
         self.0.open.borrow().iter().filter_map(|p| Some(p.upgrade()?.report())).collect()
     }
 
-    pub(crate) fn set_cookies(&self, header: &str) {
-        self.0.engine.set_cookies(header);
+    pub(crate) fn set_cookies(&self, source: Cookies) {
+        self.0.engine.set_cookies(source);
     }
 
     pub(crate) fn save_speed(&self) {
@@ -269,7 +271,7 @@ impl Engine for Nothing {
         Box::new(Silence)
     }
 
-    fn set_cookies(&self, _: &str) {}
+    fn set_cookies(&self, _: Cookies) {}
     fn is_cached(&self, _: &str) -> bool {
         false
     }
@@ -390,8 +392,8 @@ mod real {
             Box::new(self.0.player(input, options))
         }
 
-        fn set_cookies(&self, header: &str) {
-            self.0.set_cookies(header);
+        fn set_cookies(&self, source: Cookies) {
+            self.0.set_cookies(source);
         }
 
         fn is_cached(&self, url: &str) -> bool {

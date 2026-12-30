@@ -71,7 +71,7 @@ pub fn is_tiktok(url: &Url) -> bool {
     ["tiktok.com", "tiktok.me"].iter().any(|d| h.strip_suffix(d).is_some_and(|rest| rest.is_empty() || rest.ends_with('.')))
 }
 
-fn is_short(url: &Url) -> bool {
+pub(crate) fn is_short(url: &Url) -> bool {
     let h = host(url);
     h == "vm.tiktok.com"
         || h == "vt.tiktok.com"
@@ -168,7 +168,7 @@ pub(crate) fn open(link: &str, cx: &mut AppCtx) {
     });
 }
 
-async fn follow(original: Url) -> Target {
+pub(crate) async fn follow(original: Url) -> Target {
     let mut url = original.clone();
     for _ in 0..5 {
         let _ = url.set_scheme("https");

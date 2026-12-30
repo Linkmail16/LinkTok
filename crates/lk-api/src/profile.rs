@@ -458,35 +458,41 @@ impl Api {
     pub fn fetch_music(&self, music_id: &str) {
         let music_id = music_id.to_owned();
         self.run(move |api| async move {
-            let q = query!["language" => lk_lang::server(), "musicId" => music_id];
-            let page = format!("https://www.tiktok.com/music/sound-{music_id}");
-            let obj = match api.signed("GET", "/api/music/detail/", &q, &page).await {
-                Ok(o) if status_of(&o, 0) == 0 => o,
-                Ok(o) => {
-                    let message = o.str_or("status_msg", tr!("No se pudo cargar el sonido")).into();
-                    return api.emit(Event::MusicError { music_id, message });
-                }
-                Err(message) => return api.emit(Event::MusicError { music_id, message }),
-            };
-            let info = obj.at("musicInfo");
-            let (m, a) = (info.at("music"), info.at("author"));
-            let cover = m.str_or("coverLarge", m.str_or("coverMedium", "")).to_owned();
-            let music = Music {
-                id: m.str_or("id", &music_id).into(),
-                title: m.text("title"),
-                author: m.text("authorName"),
-                cover_large: cover.clone(),
-                cover,
-                play_url: m.text("playUrl"),
-                duration: m.int("duration").max(0) as u32,
-                original: m.flag("original"),
-                video_count: info.at("stats").num("videoCount"),
-                author_username: a.text("uniqueId"),
-                author_nickname: a.text("nickname"),
-                author_avatar: a.text("avatarThumb"),
-            };
-            api.emit(Event::MusicReceived { music_id, music });
+            api.emit(match api.music(&music_id).await {
+                Ok(music) => Event::MusicReceived { music_id, music },
+                Err(message) => Event::MusicError { music_id, message },
+            });
         });
+    }
+
+    pub async fn music(&self, music_id: &str) -> Result<Music, String> {
+        let q = query!["language" => lk_lang::server(), "musicId" => music_id];
+        let page = format!("https://www.tiktok.com/music/sound-{music_id}");
+        let obj = self.signed("GET", "/api/music/detail/", &q, &page).await?;
+        if status_of(&obj, 0) != 0 {
+            return Err(obj.str_or("status_msg", tr!("No se pudo cargar el sonido")).into());
+        }
+        let info = obj.at("musicInfo");
+        let (m, a) = (info.at("music"), info.at("author"));
+        let cover = m.str_or("coverLarge", m.str_or("coverMedium", "")).to_owned();
+        Ok(Music {
+            id: m.str_or("id", music_id).into(),
+            title: m.text("title"),
+            author: m.text("authorName"),
+            cover_large: cover.clone(),
+            cover,
+            play_url: m.text("playUrl"),
+            duration: m.int("duration").max(0) as u32,
+            original: m.flag("original"),
+            video_count: info.at("stats").num("videoCount"),
+            author_username: a.text("uniqueId"),
+            author_nickname: a.text("nickname"),
+            author_avatar: a.text("avatarThumb"),
+        })
+    }
+
+    pub async fn profile(&self, username: &str) -> Result<Profile, String> {
+        self.profile_via_api(username, "").await.map_err(|e| e.message)
     }
 
     pub fn fetch_artist_music(&self, uid: &str, sec_uid: &str) {

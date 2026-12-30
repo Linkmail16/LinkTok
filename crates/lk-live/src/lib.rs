@@ -318,6 +318,14 @@ impl Live {
         lk_net::rt().spawn(async move { core.like(&room_id, &anchor_id, count.min(15)).await });
     }
 
+    pub async fn user_room(&self, username: &str) -> Result<Option<LiveRoom>, String> {
+        match self.core().user_room(username).await {
+            Ok(room) => Ok(Some(room)),
+            Err(e) if e == lk_lang::tr!("No está en vivo") => Ok(None),
+            Err(e) => Err(e),
+        }
+    }
+
     pub fn fetch_user_room(&self, username: &str) {
         let (core, username) = (self.core(), username.to_owned());
         lk_net::rt().spawn(async move {

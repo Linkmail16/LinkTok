@@ -9,13 +9,16 @@ use std::collections::HashMap;
 use std::io::{Read, Seek, SeekFrom, Write};
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
-use std::sync::atomic::{AtomicU32, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
 use std::time::{Duration, Instant, SystemTime};
 
 const REFERER: &str = "https://www.tiktok.com/";
 const DIR_PREFIX: &str = "LinkTok-videos-";
 
+const PLAY: &str = "/aweme/v1/play/";
+
 pub type Wake = Arc<dyn Fn() + Send + Sync>;
+pub type Cookies = Arc<dyn Fn() -> String + Send + Sync>;
 pub type Fetch = Arc<dyn Fn(String, Vec<(String, String)>, String) -> lk_net::BoxFuture<'static, lk_net::Result<Download>> + Send + Sync>;
 
 #[derive(Clone, Debug, PartialEq)]
@@ -48,7 +51,8 @@ impl Cache {
 pub(crate) struct MediaInner {
     pub meter: Mutex<meter::Meter>,
     cache: Mutex<Cache>,
-    cookies: Mutex<String>,
+    cookies: Mutex<Option<Cookies>>,
+    pages: AtomicBool,
     dir: Option<PathBuf>,
     part_seq: AtomicU32,
     fetch: Fetch,
@@ -58,6 +62,7 @@ pub(crate) struct MediaInner {
     pub slow_kbps: u64,
     expire: u64,
     no_cache: bool,
+    europe: bool,
 }
 
 #[derive(Clone)]
@@ -91,6 +96,7 @@ impl Media {
             meter: Mutex::new(meter::Meter::new(meter::load_speed())),
             cache: Mutex::default(),
             cookies: Mutex::default(),
+            pages: AtomicBool::new(false),
             dir: make_dir(),
             part_seq: AtomicU32::new(0),
             fetch,
@@ -100,11 +106,12 @@ impl Media {
             slow_kbps: env_number("LK_DEV_SLOW"),
             expire: env_number("LK_DEV_EXPIRE"),
             no_cache: std::env::var_os("LK_DEV_NOCACHE").is_some(),
+            europe: std::env::var_os("LK_DEV_PAGE").is_some(),
         }))
     }
 
-    pub fn set_cookies(&self, header: &str) {
-        *self.0.cookies.lock() = header.to_owned();
+    pub fn set_cookies(&self, source: Cookies) {
+        *self.0.cookies.lock() = Some(source);
     }
 
     pub fn cache_bytes(&self) -> u64 {
@@ -355,13 +362,40 @@ impl MediaInner {
         if let Some(range) = range {
             headers.push(("Range".into(), range));
         }
-        self.follow(url, headers).await
+        self.open_any(url, headers).await
+    }
+
+    async fn open_any(&self, url: &str, headers: Vec<(String, String)>) -> lk_net::Result<Download> {
+        let mut urls = lk_net::spare::others(url);
+        let first = if self.pages.load(Ordering::Relaxed) && url.contains(PLAY) { urls.len() } else { 0 };
+        urls.insert(first, url.to_owned());
+        let mut refused = None;
+        for u in urls {
+            let mut reply = self.follow(&u, headers.clone()).await?;
+            let kind = reply.headers.iter().find(|(k, _)| k.eq_ignore_ascii_case("content-type")).map_or("", |(_, v)| v.as_str());
+            let page = kind.to_ascii_lowercase().starts_with("text/html") || self.europe && u.contains(PLAY);
+            if u.contains(PLAY) && reply.status < 400 {
+                self.pages.store(page, Ordering::Relaxed);
+            }
+            if !page && reply.status < 400 {
+                return Ok(reply);
+            }
+            log::info!("dirección sin video: {} {}", reply.status, u.split('?').next().unwrap_or_default());
+            reply.status = reply.status.max(403);
+            refused = Some(reply);
+        }
+        refused.ok_or_else(|| "No hay dirección".into())
+    }
+
+    fn cookies(&self) -> String {
+        let source = self.cookies.lock().clone();
+        source.map(|f| f()).unwrap_or_default()
     }
 
     async fn follow(&self, url: &str, headers: Vec<(String, String)>) -> lk_net::Result<Download> {
         let mut url = url.to_owned();
         for _ in 0..10 {
-            let cookie = if is_tiktok(&url) { self.cookies.lock().clone() } else { String::new() };
+            let cookie = if is_tiktok(&url) { self.cookies() } else { String::new() };
             let reply = (self.fetch)(url.clone(), headers.clone(), cookie).await?;
             let to = reply.headers.iter().find(|(k, _)| k.eq_ignore_ascii_case("location")).map(|(_, v)| v.clone());
             match to {
@@ -405,7 +439,7 @@ impl MediaInner {
         let unwritable = |_| format!("No se pudo escribir en {}", downloads_dir().display());
         let mut file = std::fs::File::options().read(true).write(true).create(true).truncate(true).open(part).map_err(unwritable)?;
         let headers = vec![("Referer".to_owned(), REFERER.to_owned()), ("User-Agent".to_owned(), lk_net::USER_AGENT.to_owned())];
-        let mut reply = self.follow(url, headers).await?;
+        let mut reply = self.open_any(url, headers).await?;
         let header =
             |name: &str| reply.headers.iter().find(|(k, _)| k.eq_ignore_ascii_case(name)).map_or("", |(_, v)| v.as_str()).to_owned();
         let (total, kind) = (header("content-length").parse::<u64>().unwrap_or(0), header("content-type"));

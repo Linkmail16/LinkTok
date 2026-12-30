@@ -35,7 +35,7 @@ fn slow() -> &'static str {
     lk_lang::tr!("TikTok no respondió")
 }
 
-fn failure(e: wreq::Error) -> Failure {
+pub(crate) fn failure(e: wreq::Error) -> Failure {
     let kind = if e.is_timeout() {
         Kind::Slow
     } else if e.is_builder() || e.is_tls() {

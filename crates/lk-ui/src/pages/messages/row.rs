@@ -3,6 +3,7 @@ use super::card::{self, CardTap};
 use super::kit::{Canvas, italic, over_photo, put_centered, selectable};
 use super::model::{Row, Status, or, thumb};
 use super::peek::Peeks;
+use super::preview::{self, Previews};
 use super::when;
 use crate::anim::{self, Ease};
 use crate::app::{AppCtx, Go};
@@ -33,6 +34,7 @@ pub enum Act {
     Read(usize),
     Mention(String, String),
     Link(String),
+    Preview(String),
     Sound(String),
     Seen,
     Restore(i32, i64),
@@ -61,6 +63,7 @@ pub struct View<'a> {
     pub sound: Sound<'a>,
     pub moving: bool,
     pub peer_read: i64,
+    pub previews: &'a Previews,
     pub seen: &'a Seen,
     pub last_streak: &'a str,
     pub flash: &'a str,
@@ -215,6 +218,10 @@ pub fn show(
             }
             out.size
         });
+        if let Some(url) = preview::pick(&links) {
+            let (mine, ready) = (m.mine, !v.conv.request);
+            part(c, &mut |c, at| fade(c, faded, |c| v.previews.show(c, at, url, mine, ready, cx, acts)));
+        }
     }
     if card::is_card(m.kind) {
         let mut tap = None;

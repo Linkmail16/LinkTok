@@ -247,6 +247,7 @@ impl Messages {
             sound: self.listener.state(),
             moving: self.active,
             peer_read: self.peer_read,
+            previews: &self.previews,
             seen: &self.seen,
             last_streak: if self.streak.pending(&self.conv_id) { self.thread.last_streak() } else { "" },
             flash,

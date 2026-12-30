@@ -54,6 +54,7 @@ And also:
 - **A floating player** that keeps a video or a LIVE on top while you do something else.
 - **Sounds:** their pages, the ones you saved and the Music tab of artists, to listen to and download.
 - **Protection for your account:** if your connection moves to another country, with a VPN for example, LinkTok pauses and asks before going on. TikTok may take that for a stolen account and sign you out everywhere.
+- **Link previews** in chats. TikTok profiles, LIVEs, videos and sounds get their own card and open inside LinkTok.
 - **Several accounts:** switch between them without signing in again. Only the open one gets messages and notifications.
 - **Sign in** with a QR code, or with the cookies of your browser in whatever format you have them.
 - **Made for the desktop:** notifications, tray icon, keyboard shortcuts, `Ctrl+K` to jump anywhere, and a limit for the space it uses.
@@ -105,6 +106,7 @@ If TikTok asks for a captcha, you solve it yourself: inside LinkTok on Windows, 
 ## Privacy
 
 - There is no LinkTok server. The app talks to TikTok directly, and to GitHub to look for updates. If WebView2 is missing and you choose to install it, it is downloaded from Microsoft.
+- Link previews in chats ask that website for its title and picture, without your cookies. If someone sends you a link to a site that is not well known, nothing is requested until you press *Load preview*.
 - Nothing is sent to me: no analytics, no crash reports.
 - Your session is stored on your computer only, encrypted with Windows DPAPI, or with a key from the system keyring on Linux (without a keyring it is a plain file only your user can read). Signing out deletes it, along with the saved messages. Saved messages and settings are plain files on your computer.
 - Like its website, LinkTok tells TikTok which videos you play. That is what your For You feed is built from.

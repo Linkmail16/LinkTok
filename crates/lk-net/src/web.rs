@@ -14,6 +14,7 @@ use std::time::{Duration, SystemTime, UNIX_EPOCH};
 pub const SITE: &str = "https://www.tiktok.com";
 const HOST: &str = "www.tiktok.com";
 const TOKEN: &str = "msToken";
+const CHAIN: &str = "tt_chain_token";
 const FORM: &str = "application/x-www-form-urlencoded";
 pub const REJECTED: &str = lk_lang::key!("TikTok rechazó la petición (respuesta vacía)");
 const CAPTCHA: &str = lk_lang::key!("TikTok pide resolver un captcha");
@@ -214,6 +215,7 @@ pub struct WebSession {
     known: RwLock<Known>,
     ahead: AtomicI64,
     learning: tokio::sync::watch::Sender<bool>,
+    visited: tokio::sync::OnceCell<()>,
     patience: OnceLock<tokio::time::Instant>,
 }
 
@@ -238,6 +240,7 @@ impl WebSession {
             known: RwLock::default(),
             ahead: AtomicI64::new(0),
             learning: tokio::sync::watch::Sender::new(false),
+            visited: tokio::sync::OnceCell::new(),
             patience: OnceLock::new(),
             jar: RwLock::new(jar),
             series: AtomicU64::new(0),
@@ -399,6 +402,23 @@ impl WebSession {
             let until = *self.patience.get_or_init(|| tokio::time::Instant::now() + SERVERS_WAIT);
             let _ = tokio::time::timeout_at(until, self.learning.subscribe().wait_for(|busy| !busy)).await;
         }
+    }
+
+    pub fn has_page_cookie(&self) -> bool {
+        !self.cookie(CHAIN).is_empty()
+    }
+
+    pub async fn page_cookie(&self) {
+        if self.has_page_cookie() {
+            return;
+        }
+        let visit = || async {
+            let _ = tokio::time::timeout(SERVERS_WAIT, self.learning.subscribe().wait_for(|busy| !busy)).await;
+            if !self.has_page_cookie() {
+                let _ = tokio::time::timeout(SERVERS_WAIT, self.learn_servers()).await;
+            }
+        };
+        self.visited.get_or_init(visit).await;
     }
 
     async fn learn_servers(&self) -> bool {
@@ -623,10 +643,15 @@ impl WebSession {
         headers: &[(&str, String)],
         mut retries: u32,
     ) -> Result<Response> {
+        let mut extra = extra.to_vec();
+        if method == "GET" && (url.contains("/item") || url.contains("/api/search/")) {
+            self.page_cookie().await;
+            extra.push(("device_id", "<omit>".into()));
+        }
         let (mut fresh, mut refused) = (false, String::new());
         loop {
             let token = if fresh { String::new() } else { self.ms_token() };
-            let url = self.signed_with(url, extra, &token);
+            let url = self.signed_with(url, &extra, &token);
             let r = self.request_as(method, &url, referer, headers, Vec::new(), TIMEOUT, None, fresh).await?;
             if retries == 0 || method != "GET" || r.status != 200 || !r.body.is_empty() || !captcha(&r).is_empty() {
                 return Ok(r);
@@ -1115,6 +1140,35 @@ mod tests {
             assert!(s.signed_get("/otra", &[], SITE).await.is_ok());
             assert_eq!(*asked.lock(), ["bueno"]);
         });
+    }
+
+    #[test]
+    fn la_pagina_va_antes_que_los_videos() {
+        let run = |gives: bool, first: &[(&str, &str)]| {
+            let s = Arc::new(session(first));
+            let asked = Arc::new(parking_lot::Mutex::new(Vec::<(bool, bool)>::new()));
+            let log = asked.clone();
+            s.set_transport(Arc::new(move |r| {
+                let page = r.url == PAGE;
+                assert_eq!(r.url.contains("device_id="), r.url.contains("/api/otra/"));
+                log.lock().push((page, r.cookie.contains("tt_chain_token=c")));
+                let set_cookies = if page && gives { vec!["tt_chain_token=c; Domain=.tiktok.com; Path=/".into()] } else { Vec::new() };
+                Box::pin(async { Ok(Response { status: 200, body: "{\"a\":1}".into(), set_cookies, ..Default::default() }) })
+            }));
+            crate::rt().block_on(async {
+                s.signed_get("/api/otra/", &[], SITE).await.unwrap();
+                let (a, b) = tokio::join!(
+                    s.signed_get("/api/recommend/item_list/", &[], SITE),
+                    s.signed_get("/api/following/item_list/", &[], SITE)
+                );
+                assert!(a.is_ok() && b.is_ok());
+            });
+            std::mem::take(&mut *asked.lock())
+        };
+        let login = [("sessionid", "g"), ("msToken", "t")];
+        assert_eq!(run(true, &login), [(false, false), (true, false), (false, true), (false, true)]);
+        assert_eq!(run(false, &login), [(false, false), (true, false), (false, false), (false, false)]);
+        assert_eq!(run(true, &[("sessionid", "g"), ("msToken", "t"), (CHAIN, "c")]), [(false, true); 3]);
     }
 
     #[test]

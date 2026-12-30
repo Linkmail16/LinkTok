@@ -143,6 +143,7 @@ impl Api {
     pub fn load_saved_session(&self) -> bool {
         if self.load_session(&self.session_file()) && self.has_session() {
             self.settle(&self.uid());
+            self.run(|api| async move { api.keep_page_cookie(api.web()).await });
             return true;
         }
         self.state().has_session = false;
@@ -168,6 +169,17 @@ impl Api {
         let saved = tokio::task::spawn_blocking(move || lk_data::vault::save(&file, &data)).await;
         if !matches!(saved, Ok(Ok(_))) {
             log::warn!("no se pudo guardar la sesión: habrá que iniciarla otra vez");
+        }
+    }
+
+    async fn keep_page_cookie(&self, web: Arc<WebSession>) {
+        if web.has_page_cookie() {
+            return;
+        }
+        web.page_cookie().await;
+        if web.has_page_cookie() && self.has_session() && self.is_current(&web) {
+            let name = self.state().session_name.clone();
+            self.save_session(&name).await;
         }
     }
 
@@ -233,6 +245,7 @@ impl Api {
         cleanup::relogged(self.prefs());
         self.save_session(&name).await;
         self.emit(Event::LoginSuccess { user });
+        self.keep_page_cookie(web).await;
     }
 
     pub fn import_browser_session(&self, text: &str) -> Result<(), String> {

@@ -10,9 +10,14 @@ fn size(v: &Value, key: &str) -> u32 {
 }
 
 fn pick_url(addr: &Value) -> String {
-    let list = addr.list("UrlList");
-    let play = list.iter().filter_map(Value::as_str).find(|u| u.contains("/aweme/v1/play/"));
-    play.or_else(|| list.first().and_then(Value::as_str)).unwrap_or_default().to_owned()
+    pick_play(addr.list("UrlList"))
+}
+
+fn pick_play(list: &[Value]) -> String {
+    let all = || list.iter().filter_map(Value::as_str);
+    let url = all().find(|u| u.contains("/aweme/v1/play/")).or_else(|| all().next()).unwrap_or_default();
+    lk_net::spare::remember(url, all());
+    url.to_owned()
 }
 
 fn ends_with(url: &str, ext: &str) -> bool {
@@ -621,10 +626,7 @@ pub(crate) fn parse_app_item(a: &Value) -> Option<Item> {
         item.video.play_url = first(music.at("play_url"));
         item.video.duration = size(music, "duration");
     } else {
-        let url = |addr: &Value| {
-            let list = || addr.list("url_list").iter().filter_map(Value::as_str);
-            list().find(|u| u.contains("/aweme/v1/play/")).or_else(|| list().next()).unwrap_or_default().to_owned()
-        };
+        let url = |addr: &Value| pick_play(addr.list("url_list"));
         let qualities: Vec<Value> = video
             .list("bit_rate")
             .iter()

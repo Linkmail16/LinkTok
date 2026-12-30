@@ -7,7 +7,6 @@ use crate::state::{BLOCKED, format_clock, format_left};
 use lk_api::CaptchaEvent;
 use lk_lang::tr;
 use lk_model::{Notice, NoticeKind};
-use lk_net::Account;
 use std::collections::HashSet;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
@@ -83,7 +82,6 @@ impl Hub {
                 }
                 cx.me = Some(me.clone());
                 own(cx);
-                cx.media.set_cookies(&cx.clients.api.cookie_header());
                 self.arrive();
             }
             MeError(why) => log::warn!("cuenta no reconocida: {why}"),
@@ -99,7 +97,6 @@ impl Hub {
             AccountRemoved(uid, others) => _ = cx.clients.forget_account(uid, *others, &cx.images),
             AccountForgotten(uid) => _ = cx.clients.storage.as_ref().map(|s| s.clear_of(uid)),
             AccountError(why) => cx.toast(why, "alert"),
-            HasSessionChanged => cx.media.set_cookies(&cx.clients.api.cookie_header()),
             LoggedOut => {
                 lk_net::guard::disarm();
                 cx.replies.clear();

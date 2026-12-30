@@ -433,18 +433,25 @@ fn call(api: &Api, c: &[Value], log: &dyn Fn(Value)) {
     }
 }
 
-fn plain_url(url: &str) -> String {
+fn plain_url(url: &str, get: bool) -> String {
     let (base, qs) = url.split_once('?').unwrap_or((url, ""));
+    let videos = get && (base.contains("/item") || base.contains("/api/search/"));
     let now = ["day_of_week", "time_of_day", "date", "timezone_offset"];
-    let params = qs.split('&').filter(|p| !p.starts_with("X-")).map(|p| match p.split_once('=') {
-        Some((k, _)) if now.contains(&k) => format!("{k}=*"),
-        Some(("filters", v)) => format!(
-            "filters={}",
-            v.replace("%7B", "{").replace("%7D", "}").replace("%22", "\"").replace("%3A", ":").replace("%20", " ").replace("%C3%B1", "ñ")
-        ),
-        Some(("count", _)) if base.ends_with("/screen_time/list/") => "count=*".into(),
-        _ => p.to_owned(),
-    });
+    let params =
+        qs.split('&').filter(|p| !p.starts_with("X-") && !(videos && p.starts_with("device_id="))).map(|p| match p.split_once('=') {
+            Some((k, _)) if now.contains(&k) => format!("{k}=*"),
+            Some(("filters", v)) => format!(
+                "filters={}",
+                v.replace("%7B", "{")
+                    .replace("%7D", "}")
+                    .replace("%22", "\"")
+                    .replace("%3A", ":")
+                    .replace("%20", " ")
+                    .replace("%C3%B1", "ñ")
+            ),
+            Some(("count", _)) if base.ends_with("/screen_time/list/") => "count=*".into(),
+            _ => p.to_owned(),
+        });
     format!("{base}?{}", params.collect::<Vec<_>>().join("&"))
 }
 
@@ -480,7 +487,7 @@ fn plain_request(r: &Value, tea: bool) -> Value {
     let url = r["url"].as_str().unwrap();
     let body = r["body"].as_str().unwrap_or("");
     let body = if tea { plain_tea(body) } else { plain_text(body).into() };
-    json!({ "method": r["method"], "url": plain_text(&plain_url(url)), "headers": headers, "cookie": plain_text(r["cookie"].as_str().unwrap()), "body": body })
+    json!({ "method": r["method"], "url": plain_text(&plain_url(url, r["method"] == "GET")), "headers": headers, "cookie": plain_text(r["cookie"].as_str().unwrap()), "body": body })
 }
 
 fn plain_tea(body: &str) -> Value {

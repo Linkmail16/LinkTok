@@ -1166,5 +1166,6 @@
  ],
  "En alguno eres el dueño: si quieres elegir quién se queda con el grupo, pásaselo antes.": "あなたがオーナーのグループが含まれています。引き継ぐ人を選びたい場合は、先に譲渡してください。",
  "No se pudo con %1 de %2": "%2件中%1件で失敗しました",
- "Salir de los grupos": "グループから退出"
+ "Salir de los grupos": "グループから退出",
+ "Cargar vista previa": "プレビューを読み込む"
 }

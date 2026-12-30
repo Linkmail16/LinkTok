@@ -54,6 +54,7 @@ Y además:
 - **Reproductor flotante:** un video o un LIVE encima de todo mientras haces otra cosa.
 - **Sonidos:** sus páginas, los que guardaste y la pestaña Música de los artistas, para escucharlos y descargarlos.
 - **Protección para tu cuenta:** si tu conexión pasa a otro país, por una VPN por ejemplo, LinkTok se pone en pausa y pregunta antes de seguir. TikTok puede creer que robaron la cuenta y cerrar tu sesión en todas partes.
+- **Vista previa de los enlaces** en los chats. Los perfiles, LIVE, videos y sonidos de TikTok tienen su propia tarjeta y se abren dentro de LinkTok.
 - **Varias cuentas:** cambia de una a otra sin volver a iniciar sesión. Solo la abierta recibe mensajes y avisos.
 - **Inicia sesión** con un código QR o con las cookies de tu navegador, en el formato que las tengas.
 - **Hecho para el escritorio:** avisos, icono junto al reloj, atajos de teclado, `Ctrl+K` para ir a cualquier parte y un límite para el espacio que ocupa.
@@ -105,6 +106,7 @@ Si TikTok pide un captcha, lo resuelves tú: dentro de LinkTok en Windows y en u
 ## Privacidad
 
 - No hay ningún servidor de LinkTok. La app habla con TikTok directamente, y con GitHub para buscar actualizaciones. Si falta WebView2 y decides instalarlo, se baja de Microsoft.
+- Las vistas previas de los enlaces de los chats piden a esa página su título y su imagen, sin tus cookies. Si alguien te manda un enlace a una página poco conocida, no se pide nada hasta que pulses *Cargar vista previa*.
 - A mí no me llega nada: ni estadísticas ni informes de errores.
 - Tu sesión se guarda solo en tu equipo, cifrada con DPAPI en Windows o con una clave del llavero del sistema en Linux (sin llavero es un archivo sin cifrar que solo tu usuario puede leer). Al cerrarla se borra, junto con los mensajes guardados. Los mensajes y los ajustes no van cifrados.
 - Igual que su web, LinkTok le dice a TikTok qué videos reproduces. Con eso se hace tu Para ti.

@@ -422,3 +422,50 @@ fn golpes() {
         assert_eq!(p.error(), None);
     }
 }
+
+#[test]
+fn si_da_una_pagina_se_usan_las_otras() {
+    static RT: std::sync::OnceLock<tokio::runtime::Runtime> = std::sync::OnceLock::new();
+    let rt = RT.get_or_init(|| tokio::runtime::Builder::new_multi_thread().worker_threads(2).enable_all().build().unwrap());
+    let asked: Arc<Mutex<Vec<String>>> = Arc::default();
+    let log = asked.clone();
+    let fetch: Fetch = Arc::new(move |url, _, cookie| {
+        log.lock().unwrap().push(url.split('?').next().unwrap().to_owned());
+        Box::pin(async move {
+            let (status, kind, body) = if url.contains("/aweme/v1/play/") {
+                (200, "text/html; charset=utf-8", b"<!doctype html>".to_vec())
+            } else if cookie == "tt_chain_token=ahora" {
+                (200, "video/mp4", CLIP.to_vec())
+            } else {
+                (403, "text/html", Vec::new())
+            };
+            let (tx, chunks) = tokio::sync::mpsc::channel(4);
+            let headers = vec![("content-type".to_owned(), kind.to_owned()), ("content-length".to_owned(), body.len().to_string())];
+            tokio::spawn(async move { tx.send(Ok(body.into())).await });
+            Ok(Download { status, headers, chunks })
+        })
+    });
+    unsafe { std::env::set_var("LK_DEV_NOSAVE", "1") };
+    let (tx, _events) = crossbeam_channel::unbounded();
+    let m = Media::with_fetch(tx, Arc::new(|| {}), fetch, Some(rt.handle().clone()));
+    let cookie = Arc::new(Mutex::new("tt_chain_token=antes".to_owned()));
+    let now = cookie.clone();
+    m.set_cookies(Arc::new(move || now.lock().unwrap().clone()));
+
+    let link = |n: u32| (format!("https://www.tiktok.com/aweme/v1/play/?v={n}"), format!("https://v16-webapp-prime.tiktok.com/{n}"));
+    let open = |n: u32| {
+        let (play, direct) = link(n);
+        lk_net::spare::remember(&play, [direct.as_str(), play.as_str()].into_iter());
+        m.player(Input::Url(play), quiet())
+    };
+    let p = open(1);
+    wait("error", 3000, || p.error().is_some());
+    assert_eq!(p.error().map(|e| e.kind), Some(ErrorKind::AccessDenied));
+
+    *cookie.lock().unwrap() = "tt_chain_token=ahora".into();
+    asked.lock().unwrap().clear();
+    let p = open(2);
+    wait("primer cuadro", 3000, || p.has_frame());
+    fine(&p);
+    assert_eq!(asked.lock().unwrap().first(), Some(&link(2).1));
+}

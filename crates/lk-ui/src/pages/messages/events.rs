@@ -35,6 +35,9 @@ impl Messages {
         if matches!(e, Event::Language) {
             return self.relabel(cx);
         }
+        if matches!(e, Event::Recovered) {
+            self.previews.retry();
+        }
         if matches!(e, Event::Recovered) && !self.conv_id.is_empty() && !self.error.is_empty() {
             self.error.clear();
             (self.loading, self.stalled) = (true, false);

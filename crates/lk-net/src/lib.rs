@@ -17,9 +17,11 @@ mod chrome;
 pub mod guard;
 mod http;
 mod link;
+pub mod outside;
 mod proxy;
 pub mod servers;
 pub mod sign;
+pub mod spare;
 pub mod web;
 #[cfg(debug_assertions)]
 #[doc(hidden)]

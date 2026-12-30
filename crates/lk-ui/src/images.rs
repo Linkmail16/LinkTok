@@ -400,6 +400,7 @@ pub fn dm_bubble(id: &str) -> String {
 const LOCAL: &str = "file:///";
 pub(crate) const DM_PHOTO: &str = "dmimg:";
 pub(crate) const DM_BUBBLE: &str = "bubble:";
+pub(crate) const WEB_IMAGE: &str = "web:";
 
 fn host(url: &str) -> Option<&str> {
     url.strip_prefix("https://")?.split(['/', '?']).next()

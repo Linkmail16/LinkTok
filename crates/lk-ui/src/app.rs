@@ -160,12 +160,15 @@ impl AppCtx {
         let settings = Settings::new(clients.api.prefs().clone());
         let mut state = AppState::default();
         (state.volume, state.muted) = (settings.playback.volume.clamp(0, 100) as f32 / 100.0, settings.playback.muted);
+        let media = Media::new(clients.sender(), clients.wake.clone());
+        let api = clients.api.clone();
+        media.set_cookies(std::sync::Arc::new(move || lk_net::Account::cookie_header(&api)));
         Self {
             ctx: ctx.clone(),
             images,
             settings,
             state,
-            media: Media::new(clients.sender(), clients.wake.clone()),
+            media,
             clients,
             alerts: Alerts::default(),
             me: None,

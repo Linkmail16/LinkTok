@@ -463,7 +463,6 @@ ecolor 0.37.0 — MIT OR Apache-2.0 — Emil Ernerfeldt <emil.ernerfeldt@gmail.c
 eframe 0.37.0 — MIT OR Apache-2.0 — Emil Ernerfeldt <emil.ernerfeldt@gmail.com>
 egui 0.37.0 — MIT OR Apache-2.0 — Emil Ernerfeldt <emil.ernerfeldt@gmail.com>
 egui-wgpu 0.37.0 — MIT OR Apache-2.0 — Nils Hasenbanck <nils@hasenbanck.de>, embotech <opensource@embotech.com>, Emil Ernerfeldt <emil.ernerfeldt@gmail.com>
-egui-winit 0.37.0 — MIT OR Apache-2.0 — Emil Ernerfeldt <emil.ernerfeldt@gmail.com>
 egui_system_font_provider 0.37.0 — MIT OR Apache-2.0 — Emil Ernerfeldt <emil.ernerfeldt@gmail.com>
 emath 0.37.0 — MIT OR Apache-2.0 — Emil Ernerfeldt <emil.ernerfeldt@gmail.com>
 profiling 1.0.18 — MIT OR Apache-2.0 — Philip Degarmo <aclysma@gmail.com>
@@ -5755,7 +5754,7 @@ have been licensed under extremely permissive terms.
 ------------------------------------------------------------------------------
 
 ====================================================================================================
-egui_glow 0.37.0, epaint 0.37.0
+egui-winit 0.37.0, egui_glow 0.37.0, epaint 0.37.0
 ====================================================================================================
 
 Copyright (c) 2018-2021 Emil Ernerfeldt <emil.ernerfeldt@gmail.com>

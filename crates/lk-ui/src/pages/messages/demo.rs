@@ -40,6 +40,11 @@ impl Messages {
                 return Some(5000);
             }
             "say" => self.dev_say(arg, cx),
+            "got" => {
+                let (id, index) = (format!("dev{}", self.thread.rows.len()), self.thread.rows.front().map_or(1, |r| r.m.index + 1));
+                let time = super::when::now_ms();
+                self.thread.add_synced(&[Message { id, index, time, kind: Kind::Text, text: arg.into(), ..Default::default() }]);
+            }
             "text" | "send" => {
                 self.dev_say(arg, cx);
                 self.send(cx);

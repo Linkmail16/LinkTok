@@ -210,6 +210,16 @@ impl Clients {
                 Box::pin(async move { dm.bubble_image(&name[images::DM_BUBBLE.len()..]).await })
             }),
         );
+        images.register(
+            images::WEB_IMAGE,
+            Arc::new(|name| {
+                Box::pin(async move { Ok(lk_net::outside::outside(&name[images::WEB_IMAGE.len()..], true, |_| true).await?.body.into()) })
+            }),
+        );
+    }
+
+    pub(crate) fn online(&self) -> bool {
+        self.online
     }
 
     pub fn sender(&self) -> Sender<Event> {

@@ -1166,5 +1166,6 @@
  ],
  "En alguno eres el dueño: si quieres elegir quién se queda con el grupo, pásaselo antes.": "คุณเป็นเจ้าของอย่างน้อยหนึ่งกลุ่ม หากต้องการเลือกคนที่จะดูแลต่อ ให้โอนกลุ่มก่อน",
  "No se pudo con %1 de %2": "ไม่สำเร็จ %1 จาก %2",
- "Salir de los grupos": "ออกจากกลุ่มที่เลือก"
+ "Salir de los grupos": "ออกจากกลุ่มที่เลือก",
+ "Cargar vista previa": "โหลดตัวอย่าง"
 }

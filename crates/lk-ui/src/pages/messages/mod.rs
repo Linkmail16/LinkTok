@@ -13,6 +13,7 @@ mod model;
 mod panel;
 mod peek;
 mod people;
+mod preview;
 mod row;
 pub(crate) mod stickers;
 mod streak;
@@ -160,6 +161,7 @@ struct Messages {
     input: Composer,
     quick: input::Quick,
     peeks: Peeks,
+    previews: preview::Previews,
 
     chat_menu: ChatMenu,
     marked: many::Marked,
@@ -224,6 +226,7 @@ impl Default for Messages {
             input: Composer::default(),
             quick: Default::default(),
             peeks: Peeks::default(),
+            previews: Default::default(),
             chat_menu: ChatMenu::default(),
             marked: Default::default(),
             msg_menu: MsgMenu::default(),
@@ -487,6 +490,7 @@ impl Messages {
             Act::Restore(days, before) => self.streak.ask(&self.conv, days, before),
             Act::Seen => self.readers = Some(self.seen.by.clone()),
             Act::Link(url) => cx.go(Go::Link(url)),
+            Act::Preview(url) => self.previews.ask(&url),
             Act::Sound(id) => self.listener.toggle(&id, cx),
             Act::Go(to) => cx.go(to),
         }
