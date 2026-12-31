@@ -5,7 +5,7 @@ use std::ffi::c_void;
 use std::sync::Arc;
 use windows::Win32::Foundation::E_FAIL;
 use windows::Win32::Graphics::Direct3D11::*;
-use windows::Win32::Graphics::Dxgi::Common::{DXGI_FORMAT_NV12, DXGI_SAMPLE_DESC};
+use windows::Win32::Graphics::Dxgi::Common::{DXGI_FORMAT_NV12, DXGI_FORMAT_P010, DXGI_SAMPLE_DESC};
 use windows::core::{Error, HRESULT, Result};
 
 const E_PENDING: HRESULT = HRESULT(0x8000_000a_u32 as i32);
@@ -232,6 +232,7 @@ fn bytes<T>(v: &T) -> &[u8] {
 pub(crate) struct Hardware {
     gpu: Arc<Gpu>,
     size: (u32, u32),
+    deep: bool,
     room: u32,
     decoder: ID3D11VideoDecoder,
     texture: ID3D11Texture2D,
@@ -244,15 +245,20 @@ unsafe impl Send for Hardware {}
 
 impl Hardware {
     pub(super) fn open(gpu: &Arc<Gpu>, sps: &Sps) -> Result<Self> {
-        let fits = |h: &Hardware| Arc::ptr_eq(&h.gpu, gpu) && h.size == (sps.width, sps.height) && h.room >= sps.max_dec;
+        let fits =
+            |h: &Hardware| Arc::ptr_eq(&h.gpu, gpu) && (h.size, h.deep) == ((sps.width, sps.height), sps.deep()) && h.room >= sps.max_dec;
         crate::spare::take_hevc(fits).map_or_else(|| Self::new(gpu.clone(), sps), Ok)
     }
 
     fn new(gpu: Arc<Gpu>, sps: &Sps) -> Result<Self> {
         let count = sps.max_dec + EXTRA;
-        let guid = D3D11_DECODER_PROFILE_HEVC_VLD_MAIN;
-        let desc =
-            D3D11_VIDEO_DECODER_DESC { Guid: guid, SampleWidth: sps.width, SampleHeight: sps.height, OutputFormat: DXGI_FORMAT_NV12 };
+        let deep = sps.deep();
+        let (guid, format) = if deep {
+            (D3D11_DECODER_PROFILE_HEVC_VLD_MAIN10, DXGI_FORMAT_P010)
+        } else {
+            (D3D11_DECODER_PROFILE_HEVC_VLD_MAIN, DXGI_FORMAT_NV12)
+        };
+        let desc = D3D11_VIDEO_DECODER_DESC { Guid: guid, SampleWidth: sps.width, SampleHeight: sps.height, OutputFormat: format };
         unsafe {
             let mut config = None;
             for i in 0..gpu.video.GetVideoDecoderConfigCount(&desc)? {
@@ -270,7 +276,7 @@ impl Hardware {
                 Height: sps.height.next_multiple_of(128),
                 MipLevels: 1,
                 ArraySize: count,
-                Format: DXGI_FORMAT_NV12,
+                Format: format,
                 SampleDesc: DXGI_SAMPLE_DESC { Count: 1, Quality: 0 },
                 Usage: D3D11_USAGE_DEFAULT,
                 BindFlags: D3D11_BIND_DECODER.0 as u32,
@@ -294,6 +300,7 @@ impl Hardware {
             Ok(Self {
                 gpu,
                 size: (sps.width, sps.height),
+                deep,
                 room: sps.max_dec,
                 decoder,
                 texture,

@@ -13,9 +13,17 @@ pub(crate) enum Matrix {
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub(crate) enum Curve {
+    Normal,
+    Hlg,
+    Pq,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub(crate) struct Color {
     pub matrix: Matrix,
     pub full: bool,
+    pub curve: Curve,
 }
 
 impl Color {
@@ -27,7 +35,42 @@ impl Color {
             _ if height > 576 => Matrix::Bt709,
             _ => Matrix::Bt601,
         };
-        Self { matrix, full }
+        Self { matrix, full, curve: Curve::Normal }
+    }
+
+    pub fn with_curve(mut self, code: u8) -> Self {
+        self.curve = match code {
+            18 if self.matrix == Matrix::Bt2020 => Curve::Hlg,
+            16 if self.matrix == Matrix::Bt2020 => Curve::Pq,
+            _ => Curve::Normal,
+        };
+        self
+    }
+
+    pub fn to_screen(self, rgb: [f32; 3]) -> [f32; 3] {
+        let e = rgb.map(|v| v.clamp(0.0, 1.0));
+        let (light, peak) = match self.curve {
+            Curve::Normal => return rgb,
+            Curve::Hlg => {
+                let scene =
+                    e.map(|v| if v <= 0.5 { v * v / 3.0 } else { (((v - 0.559_910_7) / 0.178_832_77).exp() + 0.284_668_92) / 12.0 });
+                let y = scene[0] * 0.2627 + scene[1] * 0.678 + scene[2] * 0.0593;
+                let k = 1000.0 / 203.0 * y.max(1e-6).powf(0.2);
+                (scene.map(|v| v * k), 1000.0 / 203.0)
+            }
+            Curve::Pq => {
+                let one = |v: f32| {
+                    let p = v.powf(1.0 / 78.84375);
+                    10000.0 / 203.0 * ((p - 0.8359375).max(0.0) / (18.851_563 - 18.6875 * p)).powf(1.0 / 0.159_301_76)
+                };
+                (e.map(one), 1000.0 / 203.0)
+            }
+        };
+        let top = light[0].max(light[1]).max(light[2]);
+        let k = (1.0 + top / (peak * peak)) / (1.0 + top);
+        let [r, g, b] = light.map(|v| v * k);
+        let row = |x: f32, y: f32, z: f32| (x * r + y * g + z * b).clamp(0.0, 1.0).powf(1.0 / 2.2);
+        [row(1.660_491, -0.587_641, -0.072_85), row(-0.124_55, 1.1329, -0.008_349), row(-0.018_151, -0.100_579, 1.11873)]
     }
 
     pub fn to_rgb(self) -> [[f32; 4]; 3] {
@@ -192,5 +235,27 @@ mod tests {
         assert_eq!(Color::new(2, false, 1024).matrix, Matrix::Bt709);
         assert_eq!(Color::new(2, false, 576).matrix, Matrix::Bt601);
         assert_eq!(Color::new(6, false, 1920).matrix, Matrix::Bt601);
+    }
+
+    #[test]
+    fn hdr_a_pantalla_normal() {
+        let screen = |c: Color, v: [f32; 3]| c.to_screen(v).map(|v| (v * 255.0).round() as i32);
+        let hdr = Color::new(9, false, 2560);
+        let (hlg, pq) = (hdr.with_curve(18), hdr.with_curve(16));
+        assert_eq!((hlg.curve, pq.curve, hdr.with_curve(1).curve), (Curve::Hlg, Curve::Pq, Curve::Normal));
+        assert_eq!(Color::new(1, false, 2560).with_curve(18).curve, Curve::Normal);
+        assert_eq!(hdr.to_screen([0.3, 1.5, -0.2]), [0.3, 1.5, -0.2]);
+        for c in [hlg, pq] {
+            assert_eq!(screen(c, [0.0; 3]), [0; 3]);
+            let mut last = 0;
+            for i in 1..=20 {
+                let [r, g, b] = screen(c, [i as f32 / 20.0; 3]);
+                assert!(r >= last && (r - g).abs() <= 1 && (r - b).abs() <= 1, "{c:?} {i}: {r} {g} {b}");
+                last = r;
+            }
+            assert_eq!(last, 255);
+        }
+        let (a, b) = (screen(hlg, [0.75; 3])[0], screen(pq, [0.5807; 3])[0]);
+        assert!((a - b).abs() <= 2 && (185..=195).contains(&a), "{a} {b}");
     }
 }

@@ -95,12 +95,16 @@ impl Decoder {
         if self.active.as_ref().is_some_and(|a| Arc::ptr_eq(a, sps) || **a == **sps) && self.hw.is_some() {
             return Ok(());
         }
-        if sps.chroma != 1 || sps.depth_luma != 8 || sps.depth_chroma != 8 {
+        let depth = sps.depth_luma == sps.depth_chroma && (sps.depth_luma == 8 || sps.deep() && self.gpu.hevc_main10());
+        if sps.chroma != 1 || !depth {
             return Err("Este video usa un formato de H.265 que no se puede reproducir aquí".into());
         }
         self.output_all(out);
         self.dpb.clear();
-        let same = self.active.as_ref().is_some_and(|a| (a.width, a.height) == (sps.width, sps.height) && a.max_dec >= sps.max_dec);
+        let same = self
+            .active
+            .as_ref()
+            .is_some_and(|a| (a.width, a.height, a.deep()) == (sps.width, sps.height, sps.deep()) && a.max_dec >= sps.max_dec);
         self.active = Some(sps.clone());
         if !same || self.hw.is_none() {
             self.recycle();
@@ -127,7 +131,7 @@ impl Decoder {
             y: sps.crop[2],
             width,
             height,
-            color: Color::new(sps.matrix, sps.full_range, height),
+            color: Color::new(sps.matrix, sps.full_range, height).with_curve(sps.transfer),
             rotation: self.rotation,
             notes: Vec::new(),
             hardware: true,

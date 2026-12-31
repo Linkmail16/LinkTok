@@ -87,8 +87,9 @@ pub(crate) fn to_rgba(frame: &Frame, max_side: u32) -> Result<(u32, u32, Vec<u8>
                 270 => (y, w - 1 - x),
                 _ => (x, y),
             };
-            for (o, r) in rgba[(oy * ow + ox) * 4..].iter_mut().zip(&k) {
-                *o = (((r[0] * l + r[1] * u + r[2] * v) / area + r[3]) * 255.0 + 0.5) as u8;
+            let screen = frame.color.to_screen(k.map(|r| (r[0] * l + r[1] * u + r[2] * v) / area + r[3]));
+            for (o, c) in rgba[(oy * ow + ox) * 4..].iter_mut().zip(screen) {
+                *o = (c * 255.0 + 0.5) as u8;
             }
         }
     }

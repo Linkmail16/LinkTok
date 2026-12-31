@@ -79,10 +79,14 @@ impl Gpu {
         }
     }
 
-    fn decodes(&self, profile: &windows::core::GUID) -> bool {
+    pub fn hevc_main10(&self) -> bool {
+        self.decodes(&D3D11_DECODER_PROFILE_HEVC_VLD_MAIN10, DXGI_FORMAT_P010)
+    }
+
+    fn decodes(&self, profile: &windows::core::GUID, format: DXGI_FORMAT) -> bool {
         unsafe {
             (0..self.video.GetVideoDecoderProfileCount()).any(|i| self.video.GetVideoDecoderProfile(i).is_ok_and(|p| p == *profile))
-                && self.video.CheckVideoDecoderFormat(profile, DXGI_FORMAT_NV12).is_ok_and(|ok| ok.as_bool())
+                && self.video.CheckVideoDecoderFormat(profile, format).is_ok_and(|ok| ok.as_bool())
         }
     }
 
@@ -93,7 +97,7 @@ impl Gpu {
             let same = reuse.as_ref().is_some_and(|t| {
                 let mut d = D3D11_TEXTURE2D_DESC::default();
                 t.GetDesc(&mut d);
-                (d.Width, d.Height) == (desc.Width, desc.Height)
+                (d.Width, d.Height, d.Format) == (desc.Width, desc.Height, desc.Format)
             });
             if !same {
                 let want = D3D11_TEXTURE2D_DESC {
@@ -126,7 +130,10 @@ impl Gpu {
             }
             let stride = map.RowPitch as usize;
             let size = stride * desc.Height as usize * 3 / 2;
-            let data = std::slice::from_raw_parts(map.pData as *const u8, size).to_vec();
+            let data = std::slice::from_raw_parts(map.pData as *const u8, size);
+            let deep = desc.Format == DXGI_FORMAT_P010;
+            let (data, stride) =
+                if deep { (data.as_chunks::<2>().0.iter().map(|b| b[1]).collect(), stride / 2) } else { (data.to_vec(), stride) };
             self.context.Unmap(staging, 0);
             Ok(Nv12 { data, stride, height: desc.Height as usize })
         }
@@ -136,6 +143,7 @@ impl Gpu {
 pub(crate) fn hardware_hevc() -> bool {
     static YES: OnceLock<bool> = OnceLock::new();
     *YES.get_or_init(|| {
-        std::env::var_os("LK_DEV_NOHEVC").is_none() && Gpu::get().is_some_and(|g| g.decodes(&D3D11_DECODER_PROFILE_HEVC_VLD_MAIN))
+        std::env::var_os("LK_DEV_NOHEVC").is_none()
+            && Gpu::get().is_some_and(|g| g.decodes(&D3D11_DECODER_PROFILE_HEVC_VLD_MAIN, DXGI_FORMAT_NV12))
     })
 }

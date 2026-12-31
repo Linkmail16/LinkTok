@@ -280,7 +280,7 @@ impl Decoder {
             y,
             width: w,
             height: h,
-            color: Color::new(f.colorspace as u8, full, h),
+            color: Color::new(f.colorspace as u8, full, h).with_curve(f.color_trc as u8),
             rotation: self.info.rotation,
             notes: Vec::new(),
             hardware: f.format == VAAPI,

@@ -1,7 +1,7 @@
 use super::decode::{Picture, Planes};
 use super::egl;
 use crate::frame::{Frame, Pixels};
-use crate::place::{Settings, plane};
+use crate::place::{Settings, TONE, plane};
 use crate::player::Texture;
 use glow::HasContext;
 use std::sync::Arc;
@@ -31,7 +31,7 @@ void main() {
     vec2 q = clamp(p + shift, chroma_clip.xy, chroma_clip.zw);
     vec2 uv = apart ? vec2(texture(chroma, q).r, texture(other, q).r) : texture(chroma, q).rg;
     vec4 yuv = vec4(vec3(texture(luma, p).r, uv) * level, 1.0);
-    color = vec4(dot(to_rgb[0], yuv), dot(to_rgb[1], yuv), dot(to_rgb[2], yuv), 1.0);
+    color = vec4(to_screen(vec3(dot(to_rgb[0], yuv), dot(to_rgb[1], yuv), dot(to_rgb[2], yuv))), 1.0);
 }";
 
 struct Tools {
@@ -52,7 +52,7 @@ impl Tools {
                 "#version 330 core"
             };
             let program = gl.create_program()?;
-            for (kind, text) in [(glow::VERTEX_SHADER, VERTEX), (glow::FRAGMENT_SHADER, FRAGMENT)] {
+            for (kind, text) in [(glow::VERTEX_SHADER, VERTEX), (glow::FRAGMENT_SHADER, &format!("{TONE}{FRAGMENT}"))] {
                 let shader = gl.create_shader(kind)?;
                 gl.shader_source(shader, &format!("{version}{text}"));
                 gl.compile_shader(shader);
@@ -137,6 +137,7 @@ impl Tools {
             gl.uniform_4_f32_slice(at("clip").as_ref(), &set.clip);
             gl.uniform_4_f32_slice(at("chroma_clip").as_ref(), &set.chroma_clip);
             gl.uniform_2_f32_slice(at("shift").as_ref(), &set.shift);
+            gl.uniform_1_f32(at("curve").as_ref(), set.curve[0]);
             gl.bind_vertex_array(Some(self.array));
             gl.draw_arrays(glow::TRIANGLES, 0, 3);
             gl.bind_vertex_array(None);

@@ -1,6 +1,6 @@
 use crate::frame::{Frame, Nv12, Pixels};
 use crate::gpu::Gpu;
-use crate::place::{Settings, blank, plane};
+use crate::place::{Settings, TONE, blank, plane};
 use crate::player::Texture;
 use glow::HasContext;
 use std::cell::RefCell;
@@ -57,6 +57,7 @@ struct Bridge {
 struct Tools {
     vertex: ID3D11VertexShader,
     pixel: ID3D11PixelShader,
+    pixel_hdr: ID3D11PixelShader,
     sampler: ID3D11SamplerState,
     settings: ID3D11Buffer,
     copy: Option<Copied>,
@@ -69,6 +70,7 @@ struct Copied {
     texture: ID3D11Texture2D,
     planes: [Option<ID3D11ShaderResourceView>; 2],
     size: (u32, u32),
+    format: DXGI_FORMAT,
 }
 
 struct Shared {
@@ -130,6 +132,7 @@ impl Tools {
             Ok(Self {
                 vertex: made(|o| device.CreateVertexShader(include_bytes!("shaders/vertex.cso"), None, o))?,
                 pixel: made(|o| device.CreatePixelShader(include_bytes!("shaders/pixel.cso"), None, o))?,
+                pixel_hdr: made(|o| device.CreatePixelShader(include_bytes!("shaders/pixel_hdr.cso"), None, o))?,
                 sampler: made(|o| device.CreateSamplerState(&sampler, o))?,
                 settings: made(|o| device.CreateBuffer(&settings, None, o))?,
                 copy: None,
@@ -142,10 +145,10 @@ impl Tools {
 }
 
 impl Copied {
-    fn new(device: &ID3D11Device, size: (u32, u32)) -> windows::core::Result<Self> {
+    fn new(device: &ID3D11Device, size: (u32, u32), format: DXGI_FORMAT) -> windows::core::Result<Self> {
         unsafe {
             let texture: ID3D11Texture2D =
-                made(|o| device.CreateTexture2D(&texture_desc(size, DXGI_FORMAT_NV12, D3D11_BIND_SHADER_RESOURCE), None, o))?;
+                made(|o| device.CreateTexture2D(&texture_desc(size, format, D3D11_BIND_SHADER_RESOURCE), None, o))?;
             let plane = |format| {
                 let desc = D3D11_SHADER_RESOURCE_VIEW_DESC {
                     Format: format,
@@ -154,7 +157,12 @@ impl Copied {
                 };
                 made(|o| device.CreateShaderResourceView(&texture, Some(&desc), o)).map(Some)
             };
-            Ok(Self { planes: [plane(DXGI_FORMAT_R8_UNORM)?, plane(DXGI_FORMAT_R8G8_UNORM)?], texture, size })
+            let (luma, chroma) = if format == DXGI_FORMAT_P010 {
+                (DXGI_FORMAT_R16_UNORM, DXGI_FORMAT_R16G16_UNORM)
+            } else {
+                (DXGI_FORMAT_R8_UNORM, DXGI_FORMAT_R8G8_UNORM)
+            };
+            Ok(Self { planes: [plane(luma)?, plane(chroma)?], texture, size, format })
         }
     }
 }
@@ -242,13 +250,17 @@ impl Bridge {
         (s.used, s.frame) = (tools.turn, 0);
 
         let area = ((frame.x + frame.width).next_multiple_of(2), (frame.y + frame.height).next_multiple_of(2));
-        let size = tools.copy.as_ref().map_or((0, 0), |c| c.size);
+        let mut from = D3D11_TEXTURE2D_DESC::default();
+        unsafe { texture.GetDesc(&mut from) };
+        let size = tools.copy.as_ref().filter(|c| c.format == from.Format).map_or((0, 0), |c| c.size);
         if area.0 > size.0 || area.1 > size.1 {
             tools.copy = None;
-            tools.copy = Some(Copied::new(&self.gpu.device, (area.0.max(size.0), area.1.max(size.1)))?);
+            tools.copy = Some(Copied::new(&self.gpu.device, (area.0.max(size.0), area.1.max(size.1)), from.Format)?);
         }
         let Some(copy) = &tools.copy else { return Err(missing()) };
-        let settings = Settings::new(frame, copy.size.0, copy.size.1);
+        let level = if from.Format == DXGI_FORMAT_P010 { 65535.0 / (255.0 * 256.0) } else { 1.0 };
+        let settings = Settings::new(frame, copy.size.0, copy.size.1).scaled(level);
+        let pixel = if settings.curve[0] > 0.0 { &tools.pixel_hdr } else { &tools.pixel };
         unsafe {
             let _guard = self.gpu.lock();
             let ctx = &self.gpu.context;
@@ -258,7 +270,7 @@ impl Bridge {
             ctx.IASetInputLayout(None);
             ctx.IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
             ctx.VSSetShader(&tools.vertex, None);
-            ctx.PSSetShader(&tools.pixel, None);
+            ctx.PSSetShader(pixel, None);
             ctx.GSSetShader(None, None);
             let settings = [Some(tools.settings.clone())];
             ctx.VSSetConstantBuffers(0, Some(&settings));
@@ -330,7 +342,7 @@ struct Upload {
     rows: usize,
 }
 
-const VERTEX: &str = "#version 330 core
+const VERTEX: &str = "
 out vec2 at;
 uniform mat3x2 place;
 void main() {
@@ -338,7 +350,7 @@ void main() {
     at = place * vec3(p, 1.0);
     gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0);
 }";
-const FRAGMENT: &str = "#version 330 core
+const FRAGMENT: &str = "
 in vec2 at;
 out vec4 color;
 uniform sampler2D luma;
@@ -350,16 +362,16 @@ uniform vec2 shift;
 void main() {
     vec2 p = clamp(at, clip.xy, clip.zw);
     vec4 yuv = vec4(texture(luma, p).r, texture(chroma, clamp(p + shift, chroma_clip.xy, chroma_clip.zw)).rg, 1.0);
-    color = vec4(dot(to_rgb[0], yuv), dot(to_rgb[1], yuv), dot(to_rgb[2], yuv), 1.0);
+    color = vec4(to_screen(vec3(dot(to_rgb[0], yuv), dot(to_rgb[1], yuv), dot(to_rgb[2], yuv))), 1.0);
 }";
 
 impl Upload {
     fn new(gl: &glow::Context, nv12: &Nv12) -> windows::core::Result<Self> {
         unsafe {
             let program = gl.create_program().map_err(|_| missing())?;
-            for (kind, text) in [(glow::VERTEX_SHADER, VERTEX), (glow::FRAGMENT_SHADER, FRAGMENT)] {
+            for (kind, text) in [(glow::VERTEX_SHADER, VERTEX), (glow::FRAGMENT_SHADER, &format!("{TONE}{FRAGMENT}"))] {
                 let shader = gl.create_shader(kind).map_err(|_| missing())?;
-                gl.shader_source(shader, text);
+                gl.shader_source(shader, &format!("#version 330 core{text}"));
                 gl.compile_shader(shader);
                 if !gl.get_shader_compile_status(shader) {
                     log::warn!("shader de video: {}", gl.get_shader_info_log(shader));
@@ -419,6 +431,7 @@ impl Upload {
             gl.uniform_4_f32_slice(at("clip").as_ref(), &set.clip);
             gl.uniform_4_f32_slice(at("chroma_clip").as_ref(), &set.chroma_clip);
             gl.uniform_2_f32_slice(at("shift").as_ref(), &set.shift);
+            gl.uniform_1_f32(at("curve").as_ref(), set.curve[0]);
             gl.bind_vertex_array(Some(self.array));
             gl.draw_arrays(glow::TRIANGLES, 0, 3);
             gl.bind_vertex_array(None);

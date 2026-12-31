@@ -63,8 +63,9 @@ fn small(f: &Frame, n: &Nv12, short: usize) -> (usize, usize, Vec<u8>) {
                 270 => (y, w - 1 - x),
                 _ => (x, y),
             };
-            for (o, r) in rgb[(oy * ow + ox) * 3..].iter_mut().zip(&m) {
-                *o = ((r[0] * l + r[1] * u + r[2] * v + r[3]) * 255.0 + 0.5) as u8;
+            let screen = f.color.to_screen(m.map(|r| r[0] * l + r[1] * u + r[2] * v + r[3]));
+            for (o, c) in rgb[(oy * ow + ox) * 3..].iter_mut().zip(screen) {
+                *o = (c * 255.0 + 0.5) as u8;
             }
         }
     }

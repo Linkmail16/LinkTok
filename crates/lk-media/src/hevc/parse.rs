@@ -103,6 +103,7 @@ pub struct Sps {
     pub temporal_mvp: bool,
     pub strong_intra: bool,
     pub matrix: u8,
+    pub transfer: u8,
     pub full_range: bool,
 }
 
@@ -186,7 +187,7 @@ impl Sps {
     pub fn parse(nal: &[u8]) -> Option<Self> {
         let d = unescape(nal, usize::MAX);
         let mut r = Bits::new(&d);
-        let mut s = Sps { matrix: 2, ..Default::default() };
+        let mut s = Sps { matrix: 2, transfer: 2, ..Default::default() };
         r.skip(16 + 4);
         let layers = r.u(3);
         r.skip(1);
@@ -256,7 +257,8 @@ impl Sps {
                 r.skip(3);
                 s.full_range = r.bit();
                 if r.bit() {
-                    r.skip(16);
+                    r.skip(8);
+                    s.transfer = r.u(8) as u8;
                     s.matrix = r.u(8) as u8;
                 }
             }
@@ -271,6 +273,10 @@ impl Sps {
             && s.crop[0] + s.crop[1] < s.width
             && s.crop[2] + s.crop[3] < s.height;
         sane.then_some(s)
+    }
+
+    pub fn deep(&self) -> bool {
+        self.depth_luma == 10
     }
 
     pub fn visible(&self) -> (u32, u32) {
@@ -496,7 +502,7 @@ mod tests {
     fn cabeceras_de_un_video() {
         let s = Sps::parse(SPS).unwrap();
         assert_eq!((s.visible(), s.chroma, s.depth_luma, s.depth_chroma), ((320, 240), 1, 8, 8));
-        assert_eq!((s.matrix, s.full_range), (2, false));
+        assert_eq!((s.matrix, s.transfer, s.full_range), (2, 2, false));
         assert!(Pps::parse(PPS).is_some());
     }
 

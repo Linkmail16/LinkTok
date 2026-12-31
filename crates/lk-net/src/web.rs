@@ -646,7 +646,7 @@ impl WebSession {
         let mut extra = extra.to_vec();
         if method == "GET" && (url.contains("/item") || url.contains("/api/search/")) {
             self.page_cookie().await;
-            extra.push(("device_id", "<omit>".into()));
+            extra.push(("device_id", String::new()));
         }
         let (mut fresh, mut refused) = (false, String::new());
         loop {
@@ -1150,7 +1150,7 @@ mod tests {
             let log = asked.clone();
             s.set_transport(Arc::new(move |r| {
                 let page = r.url == PAGE;
-                assert_eq!(r.url.contains("device_id="), r.url.contains("/api/otra/"));
+                assert!(page || r.url.contains("&device_id=&") != r.url.contains("/api/otra/"));
                 log.lock().push((page, r.cookie.contains("tt_chain_token=c")));
                 let set_cookies = if page && gives { vec!["tt_chain_token=c; Domain=.tiktok.com; Path=/".into()] } else { Vec::new() };
                 Box::pin(async { Ok(Response { status: 200, body: "{\"a\":1}".into(), set_cookies, ..Default::default() }) })
