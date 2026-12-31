@@ -1199,5 +1199,10 @@
  "En alguno eres el dueño: si quieres elegir quién se queda con el grupo, pásaselo antes.": "Legalább az egyiknek te vagy a tulajdonosa: ha szeretnéd eldönteni, kié legyen a csoport, előbb add át.",
  "No se pudo con %1 de %2": "Nem sikerült: %1 / %2",
  "Salir de los grupos": "Kilépés a csoportokból",
- "Cargar vista previa": "Előnézet betöltése"
+ "Cargar vista previa": "Előnézet betöltése",
+ "Repostear": "Újraközlés",
+ "Quitar repost": "Újraközlés eltávolítása",
+ "Video reposteado": "Újraközölve",
+ "Repost quitado": "Újraközlés eltávolítva",
+ "No se pudo repostear": "Nem sikerült az újraközlés"
 }

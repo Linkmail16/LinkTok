@@ -293,6 +293,9 @@ impl Api {
             if kind == "saved" {
                 items.iter_mut().for_each(|i| i.saved = true);
             }
+            if kind == "reposts" {
+                api.mark_own(&sec_uid, &mut items);
+            }
             api.emit(Event::UserVideosReceived {
                 sec_uid,
                 kind,
@@ -329,10 +332,21 @@ impl Api {
                 }
             };
             api.emit(match page {
-                Ok((items, next_cursor, has_more)) => Event::UserVideosReceived { sec_uid, kind, items, next_cursor, has_more },
+                Ok((mut items, next_cursor, has_more)) => {
+                    api.mark_own(&sec_uid, &mut items);
+                    Event::UserVideosReceived { sec_uid, kind, items, next_cursor, has_more }
+                }
                 Err(message) => Event::UserVideosError { sec_uid, kind, message },
             });
         });
+    }
+
+    fn mark_own(&self, sec_uid: &str, items: &mut [Item]) {
+        if !sec_uid.is_empty() && self.me().sec_uid == sec_uid {
+            for i in items.iter_mut().filter(|i| !i.reposters.iter().any(|u| u == sec_uid)) {
+                i.reposters.push(sec_uid.into());
+            }
+        }
     }
 
     async fn phone_reposts(&self, uid: &str, sec_uid: &str, offset: i64) -> Result<(Vec<Item>, String, bool), String> {
@@ -735,6 +749,62 @@ mod tests {
         let (items, _, more) = page(&next);
         assert!(items.is_empty() && !more);
         assert_eq!(*asked.lock(), [true, false]);
+    }
+
+    #[test]
+    fn repostear() {
+        let asked = std::sync::Arc::new(parking_lot::Mutex::new(Vec::new()));
+        let log = asked.clone();
+        let transport: lk_net::web::Transport = std::sync::Arc::new(move |r: lk_net::Request| {
+            if r.method == "POST" {
+                log.lock().push(
+                    r.url.split('&').next().unwrap().replace("https://www.tiktok.com", "")
+                        + if r.url.contains("item_id=5") { " 5" } else { "" },
+                );
+            }
+            let video = |id: &str| json!({ "id": id, "video": { "playAddr": "https://v/1", "duration": 5 }, "item_control": { "can_repost": id == "1" } });
+            let body = if r.url.contains("/api/repost/item_list/") {
+                json!({ "statusCode": 0, "itemList": [video("1"), video("2")] })
+            } else if r.url.contains("/upvote/delete") {
+                json!({ "status_code": 4, "status_msg": "no" })
+            } else {
+                json!({ "status_code": 0 })
+            };
+            Box::pin(async move { Ok(lk_net::Response { status: 200, body: body.to_string().into(), ..Default::default() }) })
+        });
+        let (tx, rx) = crossbeam_channel::unbounded();
+        let config = crate::Config { session_dir: std::env::temp_dir().join("lk-api-nada"), prefs: crate::Prefs::memory(), transport };
+        let api = Api::with(tx, std::sync::Arc::new(|| ()), config);
+        api.set_me(&User { uid: "7".into(), sec_uid: "yo".into(), ..Default::default() });
+        api.state().has_session = true;
+        let wait = || loop {
+            match rx.recv_timeout(Duration::from_secs(10)).unwrap() {
+                Event::RepostResult { item_id, reposted, ok, error } => return (item_id, reposted, ok, error),
+                _ => continue,
+            }
+        };
+        api.set_repost("5", true);
+        assert_eq!(wait(), ("5".into(), true, true, String::new()));
+        api.set_repost("5", false);
+        assert_eq!(wait(), ("5".into(), false, false, "no".into()));
+        let asked = asked.lock().clone();
+        assert!(asked[0].starts_with("/tiktok/v1/upvote/publish?") && asked[1].starts_with("/tiktok/v1/upvote/delete?"), "{asked:?}");
+        assert!(asked.iter().all(|a| a.ends_with(" 5")), "{asked:?}");
+
+        for (uid, sec_uid, mine) in [("7", "yo", true), ("8", "otro", false)] {
+            api.fetch_reposts(uid, sec_uid, "0");
+            let items = loop {
+                if let Event::UserVideosReceived { items, .. } = rx.recv_timeout(Duration::from_secs(10)).unwrap() {
+                    break items;
+                }
+            };
+            assert_eq!(items.iter().map(|i| i.no_repost).collect::<Vec<_>>(), [false, true]);
+            assert!(items.iter().all(|i| (i.reposters == ["yo"]) == mine));
+            let again = crate::compat::item_from_map(&crate::compat::item_to_map(&items[1]));
+            assert_eq!((&again.reposters, again.no_repost), (&items[1].reposters, true));
+        }
+        let raw = json!({ "id": "1", "video": { "playAddr": "https://v/1" }, "repostList": [{ "secUid": "a" }, { "secUid": "yo" }] });
+        assert_eq!(crate::parse_item(&raw, false).unwrap().reposters, ["a", "yo"]);
     }
 
     #[test]

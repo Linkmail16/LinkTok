@@ -353,4 +353,13 @@ impl Api {
             api.emit(Event::SaveResult { item_id, saved, ok });
         });
     }
+
+    pub fn set_repost(&self, item_id: &str, reposted: bool) {
+        let item_id = item_id.to_owned();
+        self.run(move |api| async move {
+            let path = if reposted { "/tiktok/v1/upvote/publish" } else { "/tiktok/v1/upvote/delete" };
+            let error = api.sec_post(path, &query!["item_id" => item_id], HOME).await.err().map(|e| e.1);
+            api.emit(Event::RepostResult { item_id, reposted, ok: error.is_none(), error: error.unwrap_or_default() });
+        });
+    }
 }

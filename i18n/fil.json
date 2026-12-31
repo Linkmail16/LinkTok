@@ -1199,5 +1199,10 @@
  "En alguno eres el dueño: si quieres elegir quién se queda con el grupo, pásaselo antes.": "Ikaw ang may-ari ng kahit isa sa mga ito: kung gusto mong piliin kung kanino mapupunta ang grupo, ilipat muna ito.",
  "No se pudo con %1 de %2": "Hindi nagawa sa %1 sa %2",
  "Salir de los grupos": "Umalis sa mga grupo",
- "Cargar vista previa": "I-load ang preview"
+ "Cargar vista previa": "I-load ang preview",
+ "Repostear": "I-repost",
+ "Quitar repost": "Alisin ang repost",
+ "Video reposteado": "Na-repost",
+ "Repost quitado": "Inalis ang repost",
+ "No se pudo repostear": "Hindi ma-repost"
 }

@@ -1199,5 +1199,10 @@
  "En alguno eres el dueño: si quieres elegir quién se queda con el grupo, pásaselo antes.": "En az birinin sahibisiniz: kime kalacağını seçmek için önce grubu devredin.",
  "No se pudo con %1 de %2": "Başarısız: %1/%2",
  "Salir de los grupos": "Gruplardan ayrıl",
- "Cargar vista previa": "Önizlemeyi yükle"
+ "Cargar vista previa": "Önizlemeyi yükle",
+ "Repostear": "Tekrar paylaş",
+ "Quitar repost": "Tekrar paylaşımı kaldır",
+ "Video reposteado": "Tekrar paylaşıldı",
+ "Repost quitado": "Tekrar paylaşım kaldırıldı",
+ "No se pudo repostear": "Tekrar paylaşılamadı"
 }

@@ -1199,5 +1199,10 @@
  "En alguno eres el dueño: si quieres elegir quién se queda con el grupo, pásaselo antes.": "इनमें से कम से कम एक के मालिक आप हैं: अगर तय करना चाहते हैं कि ग्रुप किसे मिले, तो पहले उन्हें सौंप दें।",
  "No se pudo con %1 de %2": "%2 में से %1 में नहीं हो सका",
  "Salir de los grupos": "ग्रुप छोड़ें",
- "Cargar vista previa": "प्रीव्यू लोड करें"
+ "Cargar vista previa": "प्रीव्यू लोड करें",
+ "Repostear": "फिर से पोस्ट करें",
+ "Quitar repost": "फिर से किए गए पोस्ट को निकालें",
+ "Video reposteado": "फिर से पोस्ट किया गया",
+ "Repost quitado": "फिर से किए गए पोस्ट को निकाला गया",
+ "No se pudo repostear": "फिर से पोस्ट नहीं किया जा सका"
 }

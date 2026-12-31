@@ -139,6 +139,8 @@ pub struct Item {
     pub liked: bool,
     pub saved: bool,
     pub pinned: bool,
+    pub reposters: Vec<String>,
+    pub no_repost: bool,
     pub extra: serde_json::Value,
 }
 

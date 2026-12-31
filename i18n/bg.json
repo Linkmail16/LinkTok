@@ -1199,5 +1199,10 @@
  "En alguno eres el dueño: si quieres elegir quién se queda con el grupo, pásaselo antes.": "Собственик си на поне една от тях: ако искаш да избереш кой да поеме групата, първо я прехвърли.",
  "No se pudo con %1 de %2": "Неуспешно за %1 от %2",
  "Salir de los grupos": "Напускане на групите",
- "Cargar vista previa": "Зареждане на визуализацията"
+ "Cargar vista previa": "Зареждане на визуализацията",
+ "Repostear": "Препубликуване",
+ "Quitar repost": "Премахване на препубликацията",
+ "Video reposteado": "Препубликувано",
+ "Repost quitado": "Препубликацията е премахната",
+ "No se pudo repostear": "Неуспешно препубликуване"
 }

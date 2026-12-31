@@ -1199,5 +1199,10 @@
  "En alguno eres el dueño: si quieres elegir quién se queda con el grupo, pásaselo antes.": "مالک دست‌کم یکی از آن‌ها هستید: اگر می‌خواهید مالک بعدی را خودتان انتخاب کنید، اول گروه را واگذار کنید.",
  "No se pudo con %1 de %2": "برای %1 از %2 انجام نشد",
  "Salir de los grupos": "ترک گروه‌ها",
- "Cargar vista previa": "بارگیری پیش‌نمایش"
+ "Cargar vista previa": "بارگیری پیش‌نمایش",
+ "Repostear": "بازنشر",
+ "Quitar repost": "حذف بازنشر",
+ "Video reposteado": "بازنشر شد",
+ "Repost quitado": "بازنشر حذف شد",
+ "No se pudo repostear": "بازنشر انجام نشد"
 }

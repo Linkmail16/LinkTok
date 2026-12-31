@@ -101,6 +101,12 @@ pub fn item_to_map(i: &Item) -> Value {
             "playUrl": i.music.play_url, "duration": i.music.duration, "original": i.music.original,
         });
     }
+    if !i.reposters.is_empty() {
+        m["reposters"] = json!(i.reposters);
+    }
+    if i.no_repost {
+        m["noRepost"] = true.into();
+    }
     m["author"] = author;
     m
 }
@@ -215,6 +221,8 @@ pub fn item_from_map(m: &Value) -> Item {
         liked: m.flag("liked"),
         saved: m.flag("saved"),
         pinned: m.flag("pinned"),
+        reposters: m.list("reposters").iter().filter_map(Value::as_str).map(str::to_owned).collect(),
+        no_repost: m.flag("noRepost"),
         extra: Value::Null,
     }
 }

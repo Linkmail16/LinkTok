@@ -1167,5 +1167,10 @@
  "En alguno eres el dueño: si quieres elegir quién se queda con el grupo, pásaselo antes.": "Bạn là chủ của ít nhất một nhóm: nếu muốn chọn người tiếp quản, hãy chuyển nhóm trước.",
  "No se pudo con %1 de %2": "Không thực hiện được với %1 trong %2",
  "Salir de los grupos": "Rời các nhóm",
- "Cargar vista previa": "Tải bản xem trước"
+ "Cargar vista previa": "Tải bản xem trước",
+ "Repostear": "Đăng lại",
+ "Quitar repost": "Xóa video đăng lại",
+ "Video reposteado": "Đã đăng lại",
+ "Repost quitado": "Đã xóa video đăng lại",
+ "No se pudo repostear": "Không thể đăng lại"
 }

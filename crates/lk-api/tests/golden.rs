@@ -163,6 +163,7 @@ fn signal(e: &Event) -> Value {
         Event::DislikeResult { item_id, ok } => s!("dislikeResult", item_id, ok),
         Event::FollowResult { user_id, ok, follow_status, error } => s!("followResult", user_id, ok, follow_status, error),
         Event::SaveResult { item_id, saved, ok } => s!("saveResult", item_id, saved, ok),
+        Event::RepostResult { item_id, reposted, ok, error } => s!("repostResult", item_id, reposted, ok, error),
         Event::CommentsReceived { item_id, comments: l, next_cursor, has_more } => s!("commentsReceived", item_id, comments(l), next_cursor, has_more),
         Event::CommentHistoryReceived { request, items, offset, more, error } => {
             let l: Value = items

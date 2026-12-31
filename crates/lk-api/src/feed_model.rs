@@ -47,6 +47,15 @@ impl FeedModel {
         }
     }
 
+    pub fn set_reposted(&mut self, id: &str, me: &str, reposted: bool) {
+        if let Some(v) = self.find(id) {
+            v.reposters.retain(|u| u != me);
+            if reposted {
+                v.reposters.insert(0, me.into());
+            }
+        }
+    }
+
     pub fn update_video(&mut self, id: &str, item: Item) {
         if let Some(v) = self.find(id) {
             *v = item;

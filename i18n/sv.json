@@ -1199,5 +1199,10 @@
  "En alguno eres el dueño: si quieres elegir quién se queda con el grupo, pásaselo antes.": "Du äger minst en av dem: om du vill välja vem som tar över gruppen, överlåt den först.",
  "No se pudo con %1 de %2": "Misslyckades för %1 av %2",
  "Salir de los grupos": "Lämna grupperna",
- "Cargar vista previa": "Läs in förhandsvisning"
+ "Cargar vista previa": "Läs in förhandsvisning",
+ "Repostear": "Återpublicera",
+ "Quitar repost": "Ta bort återpublicering",
+ "Video reposteado": "Har återpublicerats",
+ "Repost quitado": "Återpublicering borttagen",
+ "No se pudo repostear": "Det gick inte att återpublicera"
 }

@@ -35,7 +35,7 @@ TikTok in its own window, without a browser behind it. LinkTok has its own video
 | Downloads sounds | **Yes** | No |
 | `Ctrl+K` to jump to any chat, page or setting | **Yes** | No |
 | Pauses if your connection changes country, to protect your account | **Yes** | No |
-| Uploading, reposting, collections, sending gifts | Not yet | **Yes** |
+| Uploading, collections, sending gifts | Not yet | **Yes** |
 
 
 <table>
@@ -59,7 +59,7 @@ And also:
 - **Sign in** with a QR code, or with the cookies of your browser in whatever format you have them.
 - **Made for the desktop:** notifications, tray icon, keyboard shortcuts, `Ctrl+K` to jump anywhere, and a limit for the space it uses.
 
-**Not there yet:** voice messages and calls (TikTok only allows them from its phone app), uploading videos, reposting, collections and playlists, reporting, voting in polls, buying coins, sending gifts, and macOS.
+**Not there yet:** voice messages and calls (TikTok only allows them from its phone app), uploading videos, collections and playlists, reporting, voting in polls, buying coins, sending gifts, and macOS.
 
 ## Install
 

@@ -1199,5 +1199,10 @@
  "En alguno eres el dueño: si quieres elegir quién se queda con el grupo, pásaselo antes.": "You own at least one of them: to choose who takes over the group, transfer it first.",
  "No se pudo con %1 de %2": "Failed for %1 of %2",
  "Salir de los grupos": "Leave groups",
- "Cargar vista previa": "Load preview"
+ "Cargar vista previa": "Load preview",
+ "Repostear": "Repost",
+ "Quitar repost": "Remove repost",
+ "Video reposteado": "Reposted",
+ "Repost quitado": "Repost removed",
+ "No se pudo repostear": "Couldn't repost"
 }

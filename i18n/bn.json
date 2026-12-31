@@ -1199,5 +1199,10 @@
  "En alguno eres el dueño: si quieres elegir quién se queda con el grupo, pásaselo antes.": "এর অন্তত একটির মালিক আপনি: গ্রুপটি কে পাবে তা বেছে নিতে চাইলে আগে হস্তান্তর করুন।",
  "No se pudo con %1 de %2": "%2টির মধ্যে %1টিতে করা যায়নি",
  "Salir de los grupos": "গ্রুপগুলো ছাড়ুন",
- "Cargar vista previa": "প্রিভিউ লোড করুন"
+ "Cargar vista previa": "প্রিভিউ লোড করুন",
+ "Repostear": "রিপোস্ট করুন",
+ "Quitar repost": "রিপোস্ট অপসারণ করুন",
+ "Video reposteado": "রিপোস্ট করা হয়েছে",
+ "Repost quitado": "রিপোস্ট অপসারণ করা হয়েছে",
+ "No se pudo repostear": "রিপোস্ট করা যায়নি"
 }

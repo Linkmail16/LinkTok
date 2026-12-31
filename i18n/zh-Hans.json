@@ -1167,5 +1167,10 @@
  "En alguno eres el dueño: si quieres elegir quién se queda con el grupo, pásaselo antes.": "其中至少有一个群组由你拥有：如果想选择由谁接管，请先转让。",
  "No se pudo con %1 de %2": "%2 个中有 %1 个失败",
  "Salir de los grupos": "退出群组",
- "Cargar vista previa": "加载预览"
+ "Cargar vista previa": "加载预览",
+ "Repostear": "转发",
+ "Quitar repost": "移除转发",
+ "Video reposteado": "已转发",
+ "Repost quitado": "转发已移除",
+ "No se pudo repostear": "转发失败"
 }

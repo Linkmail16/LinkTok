@@ -1231,5 +1231,10 @@
  "En alguno eres el dueño: si quieres elegir quién se queda con el grupo, pásaselo antes.": "Aspoň jednu z nich vlastníš: pokud chceš vybrat nástupce, nejdřív skupinu předej.",
  "No se pudo con %1 de %2": "Nepodařilo se u %1 z %2",
  "Salir de los grupos": "Opustit skupiny",
- "Cargar vista previa": "Načíst náhled"
+ "Cargar vista previa": "Načíst náhled",
+ "Repostear": "Repost",
+ "Quitar repost": "Odebrat repost",
+ "Video reposteado": "Repostováno",
+ "Repost quitado": "Repost odstraněn",
+ "No se pudo repostear": "Repost se nezdařil"
 }

@@ -1167,5 +1167,10 @@
  "En alguno eres el dueño: si quieres elegir quién se queda con el grupo, pásaselo antes.": "Kamu pemilik setidaknya satu grup: jika ingin memilih siapa yang mengambil alih, serahkan dulu grupnya.",
  "No se pudo con %1 de %2": "Gagal untuk %1 dari %2",
  "Salir de los grupos": "Keluar dari grup-grup",
- "Cargar vista previa": "Muat pratinjau"
+ "Cargar vista previa": "Muat pratinjau",
+ "Repostear": "Posting ulang",
+ "Quitar repost": "Hapus postingan ulang",
+ "Video reposteado": "Diposting ulang",
+ "Repost quitado": "Postingan ulang dihapus",
+ "No se pudo repostear": "Gagal memposting ulang"
 }

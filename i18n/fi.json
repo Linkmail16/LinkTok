@@ -1199,5 +1199,10 @@
  "En alguno eres el dueño: si quieres elegir quién se queda con el grupo, pásaselo antes.": "Omistat niistä ainakin yhden: jos haluat valita, kuka saa ryhmän, siirrä se ensin.",
  "No se pudo con %1 de %2": "Epäonnistui: %1/%2",
  "Salir de los grupos": "Poistu ryhmistä",
- "Cargar vista previa": "Lataa esikatselu"
+ "Cargar vista previa": "Lataa esikatselu",
+ "Repostear": "Julkaise uudelleen",
+ "Quitar repost": "Poista uudelleenjulkaisu",
+ "Video reposteado": "Julkaistu uudelleen",
+ "Repost quitado": "Julkaisu poistettiin",
+ "No se pudo repostear": "Uudelleenjulkaisu epäonnistui"
 }

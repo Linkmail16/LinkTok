@@ -1199,5 +1199,10 @@
  "En alguno eres el dueño: si quieres elegir quién se queda con el grupo, pásaselo antes.": "Você é dono de pelo menos um: se quiser escolher quem fica com o grupo, transfira-o antes.",
  "No se pudo con %1 de %2": "Falhou em %1 de %2",
  "Salir de los grupos": "Sair dos grupos",
- "Cargar vista previa": "Carregar prévia"
+ "Cargar vista previa": "Carregar prévia",
+ "Repostear": "Republicar",
+ "Quitar repost": "Remover republicação",
+ "Video reposteado": "Republicado",
+ "Repost quitado": "Republicação removida",
+ "No se pudo repostear": "Não foi possível republicar"
 }

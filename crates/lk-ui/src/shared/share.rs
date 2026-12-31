@@ -55,6 +55,9 @@ pub struct SharePopup {
     what: Option<Share>,
     filter: String,
     turn: u64,
+    repost: Option<bool>,
+    busy: bool,
+    tapped: Option<bool>,
     chats: Vec<Chat>,
     picked: Vec<String>,
     states: HashMap<String, Sent>,
@@ -87,6 +90,14 @@ impl SharePopup {
 
     pub fn is_open(&self) -> bool {
         self.open
+    }
+
+    pub fn offer_repost(&mut self, on: bool, busy: bool) {
+        (self.repost, self.busy) = (Some(on), busy);
+    }
+
+    pub fn take_repost(&mut self) -> Option<bool> {
+        self.tapped.take()
     }
 
     pub fn event(&mut self, e: &Event, cx: &mut AppCtx) {
@@ -190,6 +201,29 @@ impl SharePopup {
             elide_middle(&p, pos2(x, row.center().y + 9.0), &self.link, 11.0, t.text_mute, w);
             if r.clicked() {
                 cx.copy_text(&self.link, tr!("Enlace copiado"));
+            }
+            y = row.bottom();
+        }
+        if let Some(on) = self.repost {
+            let row = Rect::from_min_size(pos2(body.left(), y + if self.link.is_empty() { 16.0 } else { 8.0 }), vec2(body.width(), 48.0));
+            let r = touch_as(ui, row, "repostear");
+            p.rect_filled(row, 10.0, if r.hovered() && !self.busy { t.surface_hover } else { t.surface_hi });
+            let c = pos2(row.left() + 25.0, row.center().y);
+            p.circle_filled(c, 15.0, if on { t.accent } else { t.border });
+            Icon::new("repeat").size(15.0).color(if on { Color32::WHITE } else { t.text }).paint(&p, c);
+            let label = if on { tr!("Quitar repost") } else { tr!("Repostear") };
+            text::elide(
+                &p,
+                pos2(row.left() + 50.0, c.y),
+                Align2::LEFT_CENTER,
+                label,
+                text::font(14.0, SemiBold),
+                t.text,
+                row.width() - 60.0,
+            );
+            if r.clicked() && !self.busy {
+                (self.repost, self.busy, self.tapped) = (Some(!on), true, Some(!on));
+                ui.ctx().request_repaint();
             }
             y = row.bottom();
         }

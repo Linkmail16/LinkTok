@@ -130,6 +130,8 @@ pub fn parse_item(raw: &Value, skip_ads: bool) -> Option<Item> {
         liked: raw.flag("digged"),
         saved: raw.flag("collected"),
         pinned: raw.flag("isPinnedItem"),
+        reposters: raw.list("repostList").iter().map(|u| u.text("secUid")).filter(|s| !s.is_empty()).collect(),
+        no_repost: raw.at("item_control").get("can_repost") == Some(&Value::Bool(false)),
         extra: Value::Null,
     })
 }

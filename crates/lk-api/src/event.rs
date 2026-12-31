@@ -38,6 +38,7 @@ pub enum Event {
     DislikeResult { item_id: String, ok: bool },
     FollowResult { user_id: String, ok: bool, follow_status: i32, error: String },
     SaveResult { item_id: String, saved: bool, ok: bool },
+    RepostResult { item_id: String, reposted: bool, ok: bool, error: String },
 
     CommentsReceived { item_id: String, comments: Vec<Comment>, next_cursor: i32, has_more: bool },
     CommentHistoryReceived { request: i32, items: Vec<HistoryComment>, offset: i32, more: bool, error: String },

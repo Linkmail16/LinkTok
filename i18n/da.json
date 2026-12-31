@@ -1199,5 +1199,10 @@
  "En alguno eres el dueño: si quieres elegir quién se queda con el grupo, pásaselo antes.": "Du ejer mindst én af dem: Hvis du vil vælge, hvem der overtager gruppen, så overdrag den først.",
  "No se pudo con %1 de %2": "Mislykkedes for %1 af %2",
  "Salir de los grupos": "Forlad grupperne",
- "Cargar vista previa": "Indlæs forhåndsvisning"
+ "Cargar vista previa": "Indlæs forhåndsvisning",
+ "Repostear": "Slå op igen",
+ "Quitar repost": "Fjern genopslag",
+ "Video reposteado": "Har slået op igen",
+ "Repost quitado": "Genopslag fjernet",
+ "No se pudo repostear": "Kunne ikke slå op igen"
 }

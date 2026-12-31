@@ -1167,5 +1167,10 @@
  "En alguno eres el dueño: si quieres elegir quién se queda con el grupo, pásaselo antes.": "회원님이 소유자인 그룹이 있습니다. 다음 소유자를 직접 정하려면 먼저 그룹을 넘기세요.",
  "No se pudo con %1 de %2": "%2개 중 %1개 실패",
  "Salir de los grupos": "그룹에서 나가기",
- "Cargar vista previa": "미리보기 불러오기"
+ "Cargar vista previa": "미리보기 불러오기",
+ "Repostear": "리포스트",
+ "Quitar repost": "리포스트 삭제",
+ "Video reposteado": "리포스트함",
+ "Repost quitado": "리포스트 삭제함",
+ "No se pudo repostear": "리포스트하지 못했습니다"
 }

@@ -1199,5 +1199,10 @@
  "En alguno eres el dueño: si quieres elegir quién se queda con el grupo, pásaselo antes.": "Sei proprietario di almeno uno: se vuoi scegliere a chi lasciare il gruppo, trasferiscilo prima.",
  "No se pudo con %1 de %2": "Non riuscito per %1 su %2",
  "Salir de los grupos": "Esci dai gruppi",
- "Cargar vista previa": "Carica anteprima"
+ "Cargar vista previa": "Carica anteprima",
+ "Repostear": "Ripubblica",
+ "Quitar repost": "Rimuovi repost",
+ "Video reposteado": "Ripubblicato",
+ "Repost quitado": "Repost rimosso",
+ "No se pudo repostear": "Impossibile ripubblicare"
 }

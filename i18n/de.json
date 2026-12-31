@@ -1199,5 +1199,10 @@
  "En alguno eres el dueño: si quieres elegir quién se queda con el grupo, pásaselo antes.": "Mindestens eine davon gehört dir: Wenn du bestimmen willst, wer sie bekommt, übergib sie vorher.",
  "No se pudo con %1 de %2": "Bei %1 von %2 fehlgeschlagen",
  "Salir de los grupos": "Gruppen verlassen",
- "Cargar vista previa": "Vorschau laden"
+ "Cargar vista previa": "Vorschau laden",
+ "Repostear": "Erneut veröffentlichen",
+ "Quitar repost": "Erneute Veröffentlichung entfernen",
+ "Video reposteado": "Erneut veröffentlicht",
+ "Repost quitado": "Erneute Veröffentlichung entfernt",
+ "No se pudo repostear": "Erneutes Veröffentlichen fehlgeschlagen"
 }

@@ -47,7 +47,13 @@ pub struct VideoFeed {
     opened: Option<Instant>,
     menu: VideoMenu,
     share: SharePopup,
+    reposting: Vec<String>,
+    shared: String,
     active: bool,
+}
+
+fn me(cx: &AppCtx) -> String {
+    cx.me.as_ref().map(|m| m.sec_uid.clone()).unwrap_or_default()
 }
 
 impl VideoFeed {
@@ -117,6 +123,7 @@ impl VideoFeed {
         match e {
             Event::Api(lk_api::Event::LikeResult { item_id, liked, ok }) => self.model.set_liked(item_id, *liked == *ok),
             Event::Api(lk_api::Event::SaveResult { item_id, saved, ok }) => self.model.set_saved(item_id, *saved == *ok),
+            Event::Api(lk_api::Event::RepostResult { item_id, reposted, ok, error }) => self.reposted(item_id, *reposted, *ok, error, cx),
             _ => {}
         }
         if let Some(c) = &mut self.comments {
@@ -253,6 +260,9 @@ impl VideoFeed {
             }
         }
         self.share.show(&ctx, cx);
+        if let Some(on) = self.share.take_repost() {
+            self.repost(on, cx);
+        }
         if ctx.time() < self.locked_until || self.offset(ctx.time()).is_some() {
             ctx.request_repaint();
         }
@@ -396,6 +406,42 @@ impl VideoFeed {
     fn open_share(&mut self, item: &Item, cx: &AppCtx) {
         let title = if item.video.kind == VideoKind::Images { tr!("Compartir publicación") } else { tr!("Compartir video") };
         self.share.open(title, &share_link(item), Share::Video(Box::new(item.clone())), cx);
+        self.shared.clone_from(&item.id);
+        let me = me(cx);
+        if item.video.kind != VideoKind::Live && !item.no_repost && !me.is_empty() {
+            self.share.offer_repost(item.reposters.contains(&me), self.reposting.contains(&item.id));
+        }
+    }
+
+    fn repost(&mut self, on: bool, cx: &AppCtx) {
+        let id = self.shared.clone();
+        self.model.set_reposted(&id, &me(cx), on);
+        let h = crate::dev::hooks();
+        if cfg!(test) || (h.testing && h.repost != id) {
+            let done = lk_api::Event::RepostResult { item_id: id.clone(), reposted: on, ok: true, error: String::new() };
+            let _ = cx.clients.sender().send(Event::Api(done));
+            cx.ctx.request_repaint();
+        } else {
+            cx.clients.api.set_repost(&id, on);
+        }
+        self.reposting.push(id);
+    }
+
+    fn reposted(&mut self, id: &str, on: bool, ok: bool, error: &str, cx: &mut AppCtx) {
+        let mine = self.reposting.iter().position(|i| i == id).map(|i| self.reposting.remove(i)).is_some();
+        let now = on == ok;
+        self.model.set_reposted(id, &me(cx), now);
+        if !mine {
+            return;
+        }
+        if self.shared == id && self.share.is_open() {
+            self.share.offer_repost(now, false);
+        }
+        if !ok {
+            cx.toast(if error.is_empty() { tr!("No se pudo repostear") } else { error }, "alert");
+        } else {
+            cx.toast(if on { tr!("Video reposteado") } else { tr!("Repost quitado") }, "repeat");
+        }
     }
 
     fn picked(&mut self, a: MenuAction, cx: &mut AppCtx) {
@@ -565,6 +611,66 @@ mod tests {
             assert_eq!(seen("No me gusta"), main);
             out.drop_without_applying_deltas();
         }
+    }
+
+    #[test]
+    fn repostear() {
+        let mut b = Bench::new(&["a", "b"]);
+        let texts = |b: &mut Bench, events: Vec<Input>| {
+            b.time += 0.2;
+            let screen_rect = Some(Rect::from_min_size(egui::Pos2::ZERO, vec2(1000.0, 700.0)));
+            let input = RawInput { time: Some(b.time), events, screen_rect, ..Default::default() };
+            let out = b.ctx.clone().run_ui(input, |ui| _ = b.feed.show(ui, &mut b.cx));
+            let all: Vec<(String, egui::Pos2)> = out
+                .shapes
+                .iter()
+                .filter_map(|x| match &x.shape {
+                    egui::Shape::Text(t) => Some((t.galley.job.text.clone(), t.pos)),
+                    _ => None,
+                })
+                .collect();
+            out.drop_without_applying_deltas();
+            all
+        };
+        let open = |b: &mut Bench| {
+            let item = b.feed.item().unwrap().clone();
+            b.feed.open_share(&item, &b.cx);
+            texts(b, vec![]);
+            texts(b, vec![])
+        };
+        let at = |l: &[(String, egui::Pos2)], s: &str| l.iter().find(|x| x.0 == s).map(|x| x.1);
+        let shown = open(&mut b);
+        assert!(at(&shown, "Copiar enlace").is_some() && at(&shown, "Repostear").is_none());
+
+        b.cx.me = Some(lk_model::User { uid: "7".into(), sec_uid: "yo".into(), ..Default::default() });
+        b.feed.model.videos[0].no_repost = true;
+        assert!(at(&open(&mut b), "Repostear").is_none());
+        b.feed.model.videos[0].no_repost = false;
+        let pos = at(&open(&mut b), "Repostear").unwrap() + vec2(5.0, 5.0);
+        let button = |pressed| Input::PointerButton { pos, button: egui::PointerButton::Primary, pressed, modifiers: Default::default() };
+        let click = |b: &mut Bench| {
+            texts(b, vec![Input::PointerMoved(pos)]);
+            texts(b, vec![button(true)]);
+            texts(b, vec![button(false)]);
+            texts(b, vec![])
+        };
+        assert!(at(&click(&mut b), "Quitar repost").is_some());
+        assert_eq!((b.feed.model.videos[0].reposters.as_slice(), b.feed.reposting.len()), (["yo".to_owned()].as_slice(), 1));
+        assert!(at(&click(&mut b), "Quitar repost").is_some());
+        assert_eq!(b.feed.reposting.len(), 1);
+
+        let done = |reposted, ok| lk_api::Event::RepostResult { item_id: "a".into(), reposted, ok, error: String::new() };
+        b.feed.event(&Event::Api(done(true, false)), &mut b.cx);
+        assert_eq!(b.cx.toast.as_ref().unwrap().text, "No se pudo repostear");
+        assert!(b.feed.model.videos[0].reposters.is_empty() && at(&texts(&mut b, vec![]), "Repostear").is_some());
+
+        click(&mut b);
+        b.feed.event(&Event::Api(done(true, true)), &mut b.cx);
+        assert_eq!(b.cx.toast.as_ref().unwrap().text, "Video reposteado");
+        click(&mut b);
+        b.feed.event(&Event::Api(done(false, true)), &mut b.cx);
+        assert_eq!(b.cx.toast.as_ref().unwrap().text, "Repost quitado");
+        assert!(b.feed.model.videos[0].reposters.is_empty() && b.feed.reposting.is_empty());
     }
 
     #[test]
